@@ -1,0 +1,106 @@
+name: Benchmark submission
+description: Submit a local-LLM benchmark result from your Mac for review and inclusion in the LLMCheck index.
+title: "[Benchmark] "
+labels: ["benchmark-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for contributing! Accepted results are merged into the LLMCheck index as **community** rows, credited to your GitHub handle. Please run with your Mac **plugged in** and **other apps closed** — see [CONTRIBUTING.md](https://github.com/Humanoid-Intel/llmcheck-data/blob/main/CONTRIBUTING.md).
+  - type: dropdown
+    id: mac-model
+    attributes:
+      label: Mac model
+      options:
+        - MacBook Air
+        - MacBook Pro
+        - Mac mini
+        - Mac Studio
+        - iMac
+        - Mac Pro
+    validations:
+      required: true
+  - type: input
+    id: chip
+    attributes:
+      label: Chip
+      description: Include the variant and, if known, core counts.
+      placeholder: "M4 Pro (14-core CPU, 20-core GPU)"
+    validations:
+      required: true
+  - type: input
+    id: ram
+    attributes:
+      label: Unified memory (GB)
+      placeholder: "24"
+    validations:
+      required: true
+  - type: input
+    id: model-quant
+    attributes:
+      label: Model name + quant
+      placeholder: "Qwen 3 8B Q4_K_M"
+    validations:
+      required: true
+  - type: input
+    id: runtime
+    attributes:
+      label: Runtime + version
+      placeholder: "Ollama 0.9.3"
+    validations:
+      required: true
+  - type: input
+    id: toks
+    attributes:
+      label: Eval rate (tok/s)
+      description: The generation/eval rate, not prompt processing.
+      placeholder: "48.2"
+    validations:
+      required: true
+  - type: input
+    id: ttft
+    attributes:
+      label: Time to first token (seconds, optional)
+      placeholder: "0.41"
+    validations:
+      required: false
+  - type: textarea
+    id: verbose-output
+    attributes:
+      label: Verbose output paste
+      description: "Paste the raw stats output (e.g. `ollama run --verbose`, LM Studio performance panel, llama.cpp timings). This is how we verify the numbers."
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+      placeholder: "macOS 16.1"
+    validations:
+      required: true
+  - type: dropdown
+    id: power
+    attributes:
+      label: Power source
+      options:
+        - Plugged in
+        - Battery
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: Context length used, thermal state, background load, multiple runs, etc.
+    validations:
+      required: false
+  - type: checkboxes
+    id: attestations
+    attributes:
+      label: Attestations
+      options:
+        - label: I ran this with other apps closed
+          required: false
+        - label: I agree this result is contributed under CC BY 4.0
+          required: true

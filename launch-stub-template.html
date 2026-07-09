@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- ═══════════════════════════════════════════════════════════════
+  LLMCheck LAUNCH STUB TEMPLATE
+  Replace every {{TOKEN}} before publishing. NEVER invent numbers:
+  publish with the "landing within days" notice and empty spec cells
+  ("—") until specs are announced / sources exist.
+  Tokens: {{CHIP}} e.g. "M6 Pro" · {{SLUG}} e.g. "m6-pro-local-llm"
+          {{ISO_DATE}} e.g. 2026-07-12 · {{MONTH_YEAR}} e.g. "July 2026"
+═══════════════════════════════════════════════════════════════ -->
+<title>Apple {{CHIP}} for Local LLMs — Analysis &amp; Estimated Performance | LLMCheck</title>
+<meta name="description" content="What the Apple {{CHIP}} means for running local LLMs on Mac: unified memory tiers, bandwidth, and estimated model performance via the LLMCheck methodology. Sourced benchmarks added as they publish.">
+<meta name="author" content="LLM Check">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://llmcheck.net/blog/{{SLUG}}/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<!-- Open Graph -->
+<meta property="og:title" content="Apple {{CHIP}} for Local LLMs — Analysis &amp; Estimated Performance">
+<meta property="og:description" content="What the {{CHIP}} means for local LLMs on Mac. Estimated via the LLMCheck methodology; sourced benchmarks added as they publish.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://llmcheck.net/blog/{{SLUG}}/">
+<meta property="og:image" content="https://llmcheck.net/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Apple {{CHIP}} for Local LLMs — Analysis &amp; Estimated Performance">
+<meta name="twitter:description" content="What the {{CHIP}} means for local LLMs on Mac. Estimated via the LLMCheck methodology.">
+<meta name="twitter:image" content="https://llmcheck.net/og-image.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Apple {{CHIP}} for Local LLMs — Analysis & Estimated Performance",
+  "description": "What the Apple {{CHIP}} means for running local LLMs on Mac: memory tiers, bandwidth, and estimated performance via the LLMCheck methodology.",
+  "url": "https://llmcheck.net/blog/{{SLUG}}/",
+  "datePublished": "{{ISO_DATE}}",
+  "dateModified": "{{ISO_DATE}}",
+  "author": { "@type": "Organization", "name": "LLM Check", "url": "https://llmcheck.net/about" },
+  "publisher": { "@type": "Organization", "name": "LLM Check", "url": "https://llmcheck.net", "logo": { "@type": "ImageObject", "url": "https://llmcheck.net/logo.svg" } },
+  "speakable": { "@type": "SpeakableSpecification", "cssSelector": [".answer-capsule", "h1"] }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://llmcheck.net" },
+    { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://llmcheck.net/blog/" },
+    { "@type": "ListItem", "position": 3, "name": "Apple {{CHIP}} for Local LLMs", "item": "https://llmcheck.net/blog/{{SLUG}}/" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Can the Apple {{CHIP}} run local LLMs?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Like all Apple Silicon, the {{CHIP}} runs local LLMs via Ollama, LM Studio, and MLX using unified memory. Which models fit depends on the RAM configuration; how fast they run depends primarily on memory bandwidth. Estimated per-model figures will appear in the LLMCheck index once specs are confirmed." } },
+    { "@type": "Question", "name": "How much faster is the {{CHIP}} for LLM inference?", "acceptedAnswer": { "@type": "Answer", "text": "LLM token generation is mostly memory-bandwidth-bound, so the {{CHIP}}'s bandwidth versus the prior generation is the best early predictor. LLMCheck publishes estimates from its methodology first, then replaces them with sourced third-party benchmarks as reviews publish." } },
+    { "@type": "Question", "name": "When will {{CHIP}} LLM benchmarks be available?", "acceptedAnswer": { "@type": "Answer", "text": "LLMCheck is an index, not a lab. Estimated figures (clearly labeled) arrive as soon as memory specs are announced; sourced rows linking to third-party benchmarks are added in the days after devices reach reviewers." } }
+  ]
+}
+</script>
+
+<link rel="stylesheet" href="/fonts.css">
+<style>
+:root {
+  --bg-base: #030303; --bg-surface: #0A0A0A; --bg-elevated: #121212;
+  --phosphor: #39FF14; --phosphor-dim: rgba(57,255,20,0.15);
+  --text-main: #EAEAEA; --text-muted: #777777; --border-subtle: rgba(255,255,255,0.08);
+  --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --radius: 12px; --radius-sm: 8px;
+}
+* { margin:0; padding:0; box-sizing:border-box; -webkit-font-smoothing:antialiased; }
+body {
+  font-family: var(--font-ui); background-color: var(--bg-base); color: var(--text-main); line-height:1.5; overflow-x:hidden;
+  background-image: linear-gradient(var(--border-subtle) 1px, transparent 1px), linear-gradient(90deg, var(--border-subtle) 1px, transparent 1px);
+  background-size: 32px 32px; background-position: center top; background-attachment: fixed;
+}
+body::before { content:" "; display:block; position:fixed; inset:0; background:linear-gradient(rgba(18,16,16,0) 50%, rgba(0,0,0,0.1) 50%); z-index:999; background-size:100% 2px; pointer-events:none; opacity:0.6; }
+.topnav { position:sticky; top:0; width:100%; border-bottom:1px solid var(--border-subtle); background:rgba(3,3,3,0.85); backdrop-filter:blur(12px); z-index:100; }
+.topnav-inner { max-width:1280px; margin:0 auto; padding:0 2rem; display:flex; justify-content:space-between; align-items:center; height:48px; }
+.topnav-logo { font-family:var(--font-mono); font-weight:700; font-size:0.85rem; display:flex; align-items:center; gap:8px; text-decoration:none; color:var(--text-main); }
+.status-dot { width:8px; height:8px; background-color:var(--phosphor); border-radius:50%; box-shadow:0 0 8px var(--phosphor); animation:pulse 2s infinite; }
+.topnav-right { display:flex; gap:24px; }
+.topnav-link { color:var(--text-muted); text-decoration:none; font-size:0.8rem; font-weight:500; font-family:var(--font-mono); transition:color 0.2s; }
+.topnav-link:hover { color:var(--text-main); }
+.topnav-more { position:relative; display:flex; align-items:center; }
+.topnav-more-btn { background:none; border:none; cursor:pointer; padding:0; font-family:var(--font-mono); font-size:0.8rem; font-weight:500; color:var(--text-muted); transition:color 0.2s; line-height:1; }
+.topnav-more-btn:hover { color:var(--text-main); }
+.topnav-dropdown { display:none; position:absolute; top:100%; right:0; min-width:180px; background:rgba(10,10,10,0.98); border:1px solid rgba(255,255,255,0.1); border-radius:8px; padding:6px 0; margin-top:8px; box-shadow:0 8px 32px rgba(0,0,0,0.6); backdrop-filter:blur(12px); z-index:200; }
+.topnav-more.open .topnav-dropdown { display:block; }
+.topnav-drop-link { display:block; padding:9px 18px; color:#999; text-decoration:none; font-size:0.8rem; font-family:var(--font-mono); transition:all 0.15s; }
+.topnav-drop-link:hover { color:#39FF14; background:rgba(57,255,20,0.06); }
+@media(max-width:520px){.topnav-inner{padding:0 0.75rem;}.topnav-right{gap:8px;}.topnav-link{font-size:0.6rem;}.topnav-logo{font-size:0.7rem;}}
+@keyframes pulse { 0%{box-shadow:0 0 0 0 rgba(57,255,20,0.4);} 70%{box-shadow:0 0 0 6px rgba(57,255,20,0);} 100%{box-shadow:0 0 0 0 rgba(57,255,20,0);} }
+.page-wrap { max-width:720px; margin:0 auto; padding:64px 24px 96px; }
+.kicker { font-family:var(--font-mono); font-size:12px; color:var(--phosphor); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:12px; }
+h1 { font-size:38px; font-weight:800; letter-spacing:-0.03em; line-height:1.1; margin-bottom:18px; }
+.answer-capsule { font-size:1.05rem; font-weight:500; color:var(--text-main); line-height:1.7; margin-bottom:24px; padding:16px 20px; background:rgba(57,255,20,0.04); border-radius:6px; border-left:3px solid var(--phosphor); }
+.pending-notice { display:flex; gap:10px; align-items:flex-start; font-family:var(--font-mono); font-size:13px; color:var(--text-muted); background:var(--bg-elevated); border:1px dashed var(--border-subtle); border-radius:var(--radius-sm); padding:14px 16px; margin-bottom:36px; }
+.pending-notice .dot { width:8px; height:8px; margin-top:4px; flex-shrink:0; background:var(--phosphor); border-radius:50%; animation:pulse 2s infinite; }
+section { margin-bottom:44px; }
+h2 { font-size:20px; font-weight:700; letter-spacing:-0.02em; margin-bottom:14px; }
+p { font-size:15px; color:var(--text-muted); line-height:1.7; margin-bottom:14px; }
+a { color:var(--phosphor); }
+.spec-table { width:100%; border-collapse:collapse; font-family:var(--font-mono); font-size:13px; margin-top:8px; }
+.spec-table th, .spec-table td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--border-subtle); }
+.spec-table th { color:var(--text-muted); font-weight:500; text-transform:uppercase; font-size:11px; letter-spacing:0.06em; }
+.spec-table td { color:var(--text-main); }
+.spec-table td.tbd { color:var(--text-muted); }
+.faq-item { border:1px solid var(--border-subtle); border-radius:var(--radius-sm); padding:18px 20px; margin-bottom:12px; background:var(--bg-surface); }
+.faq-item h3 { font-size:15px; font-weight:600; margin-bottom:8px; }
+.faq-item p { margin:0; font-size:14px; }
+.footer { text-align:center; padding:28px 24px; border-top:1px solid var(--border-subtle); font-size:13px; color:var(--text-muted); }
+.footer a { color:var(--text-muted); text-decoration:none; }
+.footer a:hover { color:var(--text-main); }
+@media (max-width:600px){ h1{font-size:28px;} }
+</style>
+</head>
+<body>
+
+<nav class="topnav"><div class="topnav-inner"><a href="/" class="topnav-logo"><div class="status-dot"></div><span>LLM_CHECK</span></a><div class="topnav-right"><a href="/leaderboard" class="topnav-link">LEADERBOARD</a><a href="/benchmarks" class="topnav-link">BENCHMARKS</a><a href="/best-llm/" class="topnav-link">BEST BY MAC</a><a href="/software" class="topnav-link">SOFTWARE</a><a href="/hardware" class="topnav-link">HARDWARE</a><a href="/guides/" class="topnav-link">GUIDES</a><a href="/blog/" class="topnav-link">BLOG</a><a href="/#wizard" class="nav-cta">&#9654; Check my Mac</a><div class="topnav-more"><button class="topnav-link topnav-more-btn" onclick="this.parentElement.classList.toggle('open')">MORE &#9662;</button><div class="topnav-dropdown"><a href="/compare/tool" class="topnav-drop-link">Compare Tool</a><a href="/methodology" class="topnav-drop-link">Methodology</a><a href="/data/" class="topnav-drop-link">Open Data</a><a href="/glossary/" class="topnav-drop-link">Glossary</a><a href="/about" class="topnav-drop-link">About</a></div></div></div></div></nav>
+
+<main class="page-wrap">
+  <div class="kicker">Launch analysis &middot; {{MONTH_YEAR}}</div>
+  <h1>New Apple {{CHIP}}: local LLM analysis</h1>
+
+  <!-- Answer capsule: 40–60 words, direct answer, no invented numbers -->
+  <div class="answer-capsule">
+    Apple has announced the {{CHIP}}. For local LLMs, the questions that matter are unified memory tiers and memory bandwidth — token generation is bandwidth-bound. This page tracks what the specs imply via the <a href="/methodology#estimation">LLMCheck estimation model</a>, then adds sourced third-party benchmarks as they publish.
+  </div>
+
+  <div class="pending-notice">
+    <div class="dot"></div>
+    <div>STATUS: Sourced benchmarks landing within days of first reviews. All early figures on this page are <a href="/methodology#estimation">estimated</a>, never measured by LLMCheck — we are an index, not a lab.</div>
+  </div>
+
+  <section>
+    <h2>Announced specs</h2>
+    <p>Filled in as Apple confirms them. Cells marked &mdash; are not yet announced.</p>
+    <table class="spec-table">
+      <thead><tr><th>Spec</th><th>{{CHIP}}</th><th>Prior gen</th></tr></thead>
+      <tbody>
+        <tr><td>Unified memory tiers</td><td class="tbd">&mdash;</td><td class="tbd">&mdash;</td></tr>
+        <tr><td>Memory bandwidth</td><td class="tbd">&mdash;</td><td class="tbd">&mdash;</td></tr>
+        <tr><td>GPU cores</td><td class="tbd">&mdash;</td><td class="tbd">&mdash;</td></tr>
+        <tr><td>Neural Engine</td><td class="tbd">&mdash;</td><td class="tbd">&mdash;</td></tr>
+        <tr><td>Max configuration</td><td class="tbd">&mdash;</td><td class="tbd">&mdash;</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>What this means for local LLMs</h2>
+    <p><!-- T-0: fill after keynote. What the RAM tiers unlock (which model sizes fit), what the bandwidth delta implies for tok/s via the estimation model. Label every figure "estimated". --></p>
+    <p>Until sourced numbers exist, per-model expectations come from the LLMCheck index estimation methodology &mdash; a transparent formula based on model size, quantization, and memory bandwidth. See <a href="/methodology#estimation">how estimates work</a>.</p>
+  </section>
+
+  <section>
+    <h2>Sourced benchmarks</h2>
+    <p><!-- T+1..7: replace with attributed third-party results, each linked to its source. --> None published yet. This section will aggregate the first third-party {{CHIP}} LLM benchmarks with attribution links as they appear.</p>
+  </section>
+
+  <section>
+    <h2>FAQ</h2>
+    <div class="faq-item">
+      <h3>Can the Apple {{CHIP}} run local LLMs?</h3>
+      <p>Yes. Like all Apple Silicon, the {{CHIP}} runs local LLMs via Ollama, LM Studio, and MLX using unified memory. Which models fit depends on the RAM configuration; how fast they run depends primarily on memory bandwidth. Estimated per-model figures will appear in the LLMCheck index once specs are confirmed.</p>
+    </div>
+    <div class="faq-item">
+      <h3>How much faster is the {{CHIP}} for LLM inference?</h3>
+      <p>LLM token generation is mostly memory-bandwidth-bound, so the {{CHIP}}'s bandwidth versus the prior generation is the best early predictor. LLMCheck publishes estimates from its methodology first, then replaces them with sourced third-party benchmarks as reviews publish.</p>
+    </div>
+    <div class="faq-item">
+      <h3>When will {{CHIP}} LLM benchmarks be available?</h3>
+      <p>LLMCheck is an index, not a lab. Estimated figures (clearly labeled) arrive as soon as memory specs are announced; sourced rows linking to third-party benchmarks are added in the days after devices reach reviewers.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer"><p>&copy; 2026 LLM Check &middot; <a href="/">Checker Tool</a> &middot; <a href="/leaderboard">Leaderboard</a> &middot; <a href="/benchmarks">Benchmarks</a> &middot; <a href="/about">About</a> &middot; <a href="/changelog">Changelog</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; Not affiliated with Apple Inc.</p></footer>
+
+<script>document.addEventListener('click',function(e){if(!e.target.closest('.topnav-more'))document.querySelectorAll('.topnav-more.open').forEach(function(m){m.classList.remove('open')})});</script>
+</body>
+</html>
