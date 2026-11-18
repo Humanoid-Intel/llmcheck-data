@@ -1,12 +1,16 @@
 name: Benchmark submission
-description: Submit a local-LLM benchmark result from your Mac for review and inclusion in the LLMCheck index.
+description: Submit a local-LLM speed result from your own Mac for review and inclusion in the LLMCheck index.
 title: "[Benchmark] "
 labels: ["benchmark-submission"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for contributing! Accepted results are merged into the LLMCheck index as **community** rows, credited to your GitHub handle. Please run with your Mac **plugged in** and **other apps closed** — see [CONTRIBUTING.md](https://github.com/Humanoid-Intel/llmcheck-data/blob/main/CONTRIBUTING.md).
+        Thanks for contributing. Accepted results join the LLMCheck index as **community** rows, credited to your GitHub handle, at the next data release.
+
+        **Shortcut:** [`tools/llmcheck-bench.sh`](https://github.com/Humanoid-Intel/llmcheck-data/blob/main/tools/llmcheck-bench.sh) runs llama-bench or mlx_lm.benchmark, detects your chip, GPU cores and RAM, and prints a link that fills in most of this form. It makes no network calls.
+
+        **The one rule that matters:** the main figure is **plain decode**, with speculative decoding, MTP and draft models **off**. A drafted speed is welcome too, in its own field below, from the same sitting. Full guide: [llmcheck.net/contribute](https://llmcheck.net/contribute).
   - type: dropdown
     id: mac-model
     attributes:
@@ -24,59 +28,30 @@ body:
     id: chip
     attributes:
       label: Chip
-      description: Include the variant and, if known, core counts.
-      placeholder: "M4 Pro (14-core CPU, 20-core GPU)"
+      description: As About This Mac shows it.
+      placeholder: "Apple M5 Max"
+    validations:
+      required: true
+  - type: input
+    id: gpu-cores
+    attributes:
+      label: GPU cores
+      description: "System Information > Graphics/Displays > Total Number of Cores, or `system_profiler SPDisplaysDataType | grep Cores`. Some configurations of the same chip have fewer GPU cores or less memory bandwidth, so this matters."
+      placeholder: "40"
     validations:
       required: true
   - type: input
     id: ram
     attributes:
       label: Unified memory (GB)
-      placeholder: "24"
-    validations:
-      required: true
-  - type: input
-    id: model-quant
-    attributes:
-      label: Model name + quant
-      placeholder: "Qwen 3 8B Q4_K_M"
-    validations:
-      required: true
-  - type: input
-    id: runtime
-    attributes:
-      label: Runtime + version
-      placeholder: "Ollama 0.9.3"
-    validations:
-      required: true
-  - type: input
-    id: toks
-    attributes:
-      label: Eval rate (tok/s)
-      description: The generation/eval rate, not prompt processing.
-      placeholder: "48.2"
-    validations:
-      required: true
-  - type: input
-    id: ttft
-    attributes:
-      label: Time to first token (seconds, optional)
-      placeholder: "0.41"
-    validations:
-      required: false
-  - type: textarea
-    id: verbose-output
-    attributes:
-      label: Verbose output paste
-      description: "Paste the raw stats output (e.g. `ollama run --verbose`, LM Studio performance panel, llama.cpp timings). This is how we verify the numbers."
-      render: text
+      placeholder: "64"
     validations:
       required: true
   - type: input
     id: macos
     attributes:
       label: macOS version
-      placeholder: "macOS 16.1"
+      description: "Output of `sw_vers -productVersion`."
     validations:
       required: true
   - type: dropdown
@@ -88,11 +63,118 @@ body:
         - Battery
     validations:
       required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model (exact file, repo or tag)
+      description: The exact checkpoint you ran, so the run can be tied to one build of the model.
+      placeholder: "Qwen3.6-35B-A3B-Q4_K_M.gguf, mlx-community/<repo>, or ollama qwen3.6:35b-a3b-q4_K_M"
+    validations:
+      required: true
+  - type: input
+    id: quant
+    attributes:
+      label: Quantization
+      description: As the file, repo or tag names it. Write "unstated" if you cannot tell; the index never guesses a quant.
+      placeholder: "Q4_K_M / MLX 4-bit (group size 64) / MXFP4 / unstated"
+    validations:
+      required: true
+  - type: input
+    id: runtime
+    attributes:
+      label: Runtime + exact version
+      description: "`ollama --version`, the build number llama-bench prints, `pip show mlx-lm`, or LM Studio's version plus its engine version."
+      placeholder: "llama.cpp b12521 / Ollama 0.40.16 / mlx-lm 0.32.2 / LM Studio 0.4.24 (MLX engine 1.13.1)"
+    validations:
+      required: true
+  - type: input
+    id: toks
+    attributes:
+      label: Plain decode speed (tok/s)
+      description: Generation speed with speculative decoding, MTP and draft models OFF, at the shortest context you ran. The median of your repeats; not the prompt-processing rate.
+      placeholder: "48.2"
+    validations:
+      required: true
+  - type: input
+    id: depth
+    attributes:
+      label: Prompt depth of that figure
+      description: How many tokens were already in the context when it was measured.
+      placeholder: "0 tokens (llama-bench tg128) / 512-token prompt / 41-token prompt"
+    validations:
+      required: true
+  - type: dropdown
+    id: spec
+    attributes:
+      label: Was speculative decoding, MTP or a draft model active for the figure above?
+      description: "Ollama has drafted Gemma 4 with MTP by default on Apple Silicon since 0.31.1, and its `-mtp` tags carry draft heads; `/set parameter draft_num_predict 0` turns drafting off on tags that name a GGUF quant (llama.cpp engine), while tags without a quant run on the MLX engine, which ignores it. llama-bench and mlx_lm.benchmark never draft."
+      options:
+        - "No: it was off (plain decode)"
+        - "Not sure (I left the runtime's default)"
+    validations:
+      required: true
+  - type: textarea
+    id: ctx-tps
+    attributes:
+      label: Plain decode at deeper context (optional)
+      description: The same model and sitting, drafting off, with more tokens already in the context. One depth per line.
+      placeholder: |
+        8K: 41.0
+        32K: 30.2
+    validations:
+      required: false
+  - type: input
+    id: prefill
+    attributes:
+      label: Prefill / prompt processing (optional)
+      description: Prompt-processing tok/s, with the prompt length it was measured at.
+      placeholder: "512 tokens: 1490; 8192 tokens: 1210"
+    validations:
+      required: false
+  - type: input
+    id: ttft
+    attributes:
+      label: Time to first token (seconds, optional)
+      description: With the prompt length it was measured at.
+      placeholder: "0.41 s at a 512-token prompt"
+    validations:
+      required: false
+  - type: textarea
+    id: spec-tps
+    attributes:
+      label: Same-sitting speed WITH drafting (optional)
+      description: "Only together with the plain figure above, same model, same sitting. Give the tok/s, the method (MTP heads / DFlash / EAGLE-3 / draft model name / n-gram) and the workload (code or chat): drafting helps code more than prose. Paste the draft acceptance line if your runtime prints one."
+      placeholder: "72.5 tok/s, MTP (llama-server --spec-type draft-mtp), code prompt, draft acceptance = 0.71"
+    validations:
+      required: false
+  - type: input
+    id: peak-memory
+    attributes:
+      label: Peak memory (GB, optional)
+      placeholder: "21.4"
+    validations:
+      required: false
+  - type: input
+    id: repeats
+    attributes:
+      label: Runs
+      description: How many timed runs the figures come from, and whether a warm-up run was dropped.
+      placeholder: "3 timed runs after one warm-up; medians"
+    validations:
+      required: false
+  - type: textarea
+    id: verbose-output
+    attributes:
+      label: Raw output
+      description: "The tool's own output: llama-bench's table, mlx_lm.benchmark's Trial lines, `ollama run --verbose` timings, `lms chat --stats` or LM Studio's stats. This is how the numbers are checked. Remove anything personal (user names in paths)."
+      render: text
+    validations:
+      required: true
   - type: textarea
     id: notes
     attributes:
       label: Anything else
-      description: Context length used, thermal state, background load, multiple runs, etc.
+      description: Context-length setting, KV-cache type, thinking mode on/off, thermal state, anything unusual.
     validations:
       required: false
   - type: checkboxes
@@ -100,7 +182,9 @@ body:
     attributes:
       label: Attestations
       options:
-        - label: I ran this with other apps closed
+        - label: I ran this myself, on the Mac described above (for a figure someone else published, email the link to llmcheck@protonmail.com instead)
+          required: true
+        - label: I closed other heavy apps while it ran
           required: false
         - label: I agree this result is contributed under CC BY 4.0
           required: true

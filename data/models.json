@@ -1,18 +1,18 @@
 {
- "version": "2026-07-11",
- "count": 79,
+ "version": "2026-11-18",
+ "count": 130,
  "models": [
   {
-   "id": "glm-52",
-   "name": "GLM 5.2",
-   "company": "Zhipu AI",
-   "params": 744,
+   "id": "qwen38-24t-a95b",
+   "name": "Qwen3.8-2.4T-A95B",
+   "company": "Alibaba",
+   "params": 2400,
    "isMoE": true,
-   "size": "744B MoE",
-   "context": 256,
-   "license": "MIT",
+   "size": "2.4T MoE",
+   "context": 262,
+   "license": "Qwen Custom",
    "capScore": 50,
-   "minRam": 390,
+   "minRam": 1310,
    "tps": null,
    "tpsProvenance": null,
    "tags": [
@@ -22,316 +22,160 @@
     "agentic",
     "frontier"
    ],
-   "desc": "Zhipu AI's landmark — the first open model to beat GPT-5 and Claude on SWE-Bench Pro (68.5%). MIT licensed, 744B-A40B MoE. Server-class; use GLM 5.2 Air on a Mac.",
-   "dl": "https://ollama.com/search?q=glm5.2",
-   "hf": "https://huggingface.co/models?search=GLM-5.2"
+   "desc": "Alibaba's 2.4T MoE model (server-class). Qwen Custom license, LLMCheck capability 50/50.",
+   "dl": "https://ollama.com/search?q=Qwen3.8-2.4T-A95B",
+   "hf": "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B",
+   "activeParams": 95,
+   "kv": {
+    "bytesPerToken": 94208,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B/blob/main/config.json",
+    "note": "hybrid: full attention on 23 of 92 layers; Gated DeltaNet layers keep a constant state"
+   }
   },
   {
-   "id": "deepseek-r3",
-   "name": "DeepSeek R3",
-   "company": "DeepSeek",
-   "params": 685,
+   "id": "inkling",
+   "name": "Inkling",
+   "company": "Thinking Machines",
+   "params": 975,
    "isMoE": true,
-   "size": "685B MoE",
-   "context": 256,
-   "license": "MIT",
-   "capScore": 50,
-   "minRam": 360,
-   "tps": null,
-   "tpsProvenance": null,
-   "tags": [
-    "reasoning",
-    "code",
-    "frontier"
-   ],
-   "desc": "DeepSeek's frontier reasoning successor — 95% AIME, MIT licensed. Server-class, not Mac-runnable.",
-   "dl": "https://huggingface.co/models?search=DeepSeek-R3",
-   "hf": "https://huggingface.co/models?search=DeepSeek-R3"
-  },
-  {
-   "id": "kimi-k3",
-   "name": "Kimi K3",
-   "company": "Moonshot AI",
-   "params": 1000,
-   "isMoE": true,
-   "size": "1T MoE",
-   "context": 256,
-   "license": "MIT",
-   "capScore": 49,
-   "minRam": 600,
+   "size": "975B MoE",
+   "context": 1000,
+   "license": "Apache 2.0",
+   "capScore": 47,
+   "minRam": 550,
    "tps": null,
    "tpsProvenance": null,
    "tags": [
     "chat",
-    "code",
     "reasoning",
-    "agentic"
+    "multimodal",
+    "frontier"
    ],
-   "desc": "Moonshot's agentic-coding leader — ~1T-A32B MoE, MIT. Server-class, not Mac-runnable.",
-   "dl": "https://huggingface.co/models?search=Kimi-K3",
-   "hf": "https://huggingface.co/models?search=Kimi-K3"
+   "desc": "Thinking Machines's 975B MoE model (server-class). Apache 2.0 license, LLMCheck capability 47/50.",
+   "dl": "https://ollama.com/search?q=Inkling",
+   "hf": "https://huggingface.co/thinkingmachines/Inkling",
+   "activeParams": 41,
+   "runtimeCaveat": "llama.cpp support is the unmerged PR #25731 and stock mlx-lm cannot load it; the MLX builds bundle their own loader.",
+   "kv": {
+    "bytesPerToken": 45056,
+    "slidingBytesPerToken": 450560,
+    "slidingWindow": 512,
+    "source": "https://huggingface.co/thinkingmachines/Inkling/blob/main/config.json",
+    "note": "11 global layers + 55 sliding-window layers (window 512); short-conv state constant"
+   }
   },
   {
-   "id": "qwen-41-32b-a3b",
-   "name": "Qwen 4.1 32B-A3B",
-   "company": "Alibaba",
-   "params": 32,
+   "id": "deepseek-v4-flash",
+   "name": "DeepSeek V4 Flash",
+   "company": "DeepSeek",
+   "params": 284,
    "isMoE": true,
-   "size": "32B MoE",
-   "context": 256,
+   "size": "284B MoE",
+   "context": 1000,
+   "license": "MIT",
+   "capScore": 47,
+   "minRam": 120,
+   "tps": 39,
+   "tpsProvenance": "community",
+   "tags": [
+    "chat",
+    "code",
+    "reasoning",
+    "agentic",
+    "frontier"
+   ],
+   "desc": "DeepSeek's 284B MoE model, ~39 tok/s on M5 Max. MIT license, LLMCheck capability 47/50.",
+   "dl": "https://ollama.com/search?q=DeepSeek+V4+Flash",
+   "hf": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731",
+   "activeParams": 13,
+   "tpsQuant": "Q2_K",
+   "kv": {
+    "bytesPerToken": 6880,
+    "slidingBytesPerToken": 44032,
+    "slidingWindow": 128,
+    "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731/blob/main/config.json",
+    "note": "DeepSeek V4 compressed attention (repo inference/model.py): 21 layers keep 1/4-compressed latents (+ indexer keys), 20 keep 1/128, every layer a 128-token raw window; one 512-d latent per position, K and V shared"
+   }
+  },
+  {
+   "id": "qwen38-27b",
+   "name": "Qwen3.8-27B",
+   "company": "Alibaba",
+   "params": 27.8,
+   "isMoE": false,
+   "size": "27.8B",
+   "context": 262,
    "license": "Apache 2.0",
    "capScore": 46,
-   "minRam": 18,
-   "tps": 62,
-   "tpsProvenance": "estimated",
+   "minRam": 19,
+   "tps": 31,
+   "tpsProvenance": "community",
    "tags": [
     "chat",
     "code",
     "reasoning",
-    "frontier"
+    "agentic",
+    "multimodal"
    ],
-   "desc": "Alibaba's refined flagship — NEW Mac-runnable #1 (July 2026). 80% SWE-Verified, Apache 2.0, ~62 tok/s on a 24 GB Mac.",
-   "dl": "https://ollama.com/search?q=qwen4.1",
-   "hf": "https://huggingface.co/models?search=Qwen4.1-32B-A3B"
+   "desc": "Alibaba's Apache 2.0 27.8B dense vision-language model (2026-08-14): image and video input, 262K context (1M with YaRN), thinking mode with reasoning_effort. Runs 4-bit in ~19 GB, so it fits a 24 GB Mac; ~29 tok/s estimated on M5 Max, and BGR's review measured ~55 on an M5 Ultra and ~40 on an M3 Ultra — within 4% of the index's estimates. Model card: SWE-Bench Pro 61.7 (vendor scaffold), Terminal-Bench 2.1 73.0, LiveCodeBench v6 90.3, GPQA 89.2. 1,000+ GGUF quants; Ollama, llama.cpp and LM Studio supported.",
+   "dl": "https://ollama.com/library/qwen3.8",
+   "hf": "https://huggingface.co/Qwen/Qwen3.8-27B",
+   "tpsQuant": "4-bit",
+   "kv": {
+    "bytesPerToken": 65536,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/config.json",
+    "note": "hybrid: full attention on 16 of 64 layers; Gated DeltaNet layers keep a constant state"
+   }
   },
   {
-   "id": "llama-5-405b",
-   "name": "Llama 5 405B",
-   "company": "Meta",
-   "params": 405,
-   "isMoE": false,
-   "size": "405B",
-   "context": 256,
-   "license": "Llama 5",
-   "capScore": 44,
-   "minRam": 220,
-   "tps": null,
-   "tpsProvenance": null,
-   "tags": [
-    "chat",
-    "code",
-    "reasoning",
-    "frontier"
-   ],
-   "desc": "Meta's dense frontier — MMLU 91%. Needs ~220 GB at Q4; only touchable on a Mac via heavy Q2 on M4 Ultra (~5 tok/s). Llama 5 license.",
-   "dl": "https://ollama.com/search?q=llama5",
-   "hf": "https://huggingface.co/models?search=Llama-5-405B"
-  },
-  {
-   "id": "glm-52-air",
-   "name": "GLM 5.2 Air",
-   "company": "Zhipu AI",
-   "params": 106,
+   "id": "inkling-small",
+   "name": "Inkling-Small",
+   "company": "Thinking Machines",
+   "params": 276,
    "isMoE": true,
-   "size": "106B MoE",
-   "context": 256,
-   "license": "MIT",
-   "capScore": 40,
-   "minRam": 56,
-   "tps": 30,
-   "tpsProvenance": "estimated",
-   "tags": [
-    "chat",
-    "reasoning",
-    "code",
-    "agentic"
-   ],
-   "desc": "GLM 5.2 distilled for Apple Silicon — 106B-A12B, MIT, 58% SWE-Bench Pro. Runs frontier-adjacent reasoning on a 64 GB Mac at ~30 tok/s.",
-   "dl": "https://ollama.com/search?q=glm5.2-air",
-   "hf": "https://huggingface.co/models?search=GLM-5.2-Air"
-  },
-  {
-   "id": "phi-5-large-28b",
-   "name": "Phi-5 Large 28B",
-   "company": "Microsoft",
-   "params": 28,
-   "isMoE": false,
-   "size": "28B",
-   "context": 256,
-   "license": "MIT",
-   "capScore": 36,
-   "minRam": 16,
-   "tps": 38,
-   "tpsProvenance": "estimated",
-   "tags": [
-    "chat",
-    "reasoning",
-    "code"
-   ],
-   "desc": "Microsoft's 28B dense — MMLU 88%, AIME 80%, MIT. Best dense model for a 32 GB Mac at ~38 tok/s.",
-   "dl": "https://ollama.com/search?q=phi5-large",
-   "hf": "https://huggingface.co/models?search=Phi-5-large"
-  },
-  {
-   "id": "mistral-medium-4",
-   "name": "Mistral Medium 4",
-   "company": "Mistral",
-   "params": 41,
-   "isMoE": true,
-   "size": "41B MoE",
-   "context": 256,
-   "license": "Apache 2.0",
-   "capScore": 34,
-   "minRam": 24,
-   "tps": 48,
-   "tpsProvenance": "estimated",
-   "tags": [
-    "chat",
-    "code",
-    "reasoning",
-    "agentic"
-   ],
-   "desc": "Mistral's 41B-A13B MoE — SWE-V 70%, Apache 2.0, ~48 tok/s on a 32 GB Mac.",
-   "dl": "https://ollama.com/search?q=mistral-medium4",
-   "hf": "https://huggingface.co/models?search=Mistral-Medium-4"
-  },
-  {
-   "id": "gemma-45-27b",
-   "name": "Gemma 4.5 27B",
-   "company": "Google",
-   "params": 27,
-   "isMoE": false,
-   "size": "27B",
+   "size": "276B MoE",
    "context": 1000,
-   "license": "Gemma",
-   "capScore": 32,
-   "minRam": 16,
+   "license": "Apache 2.0",
+   "capScore": 46,
+   "minRam": 96,
    "tps": 42,
    "tpsProvenance": "estimated",
    "tags": [
     "chat",
     "reasoning",
-    "multimodal"
-   ],
-   "desc": "Google's 27B with 1M context + multimodal — MMLU 86%, Gemma license, ~42 tok/s on a 32 GB Mac.",
-   "dl": "https://ollama.com/search?q=gemma4.5",
-   "hf": "https://huggingface.co/models?search=gemma-4.5-27b"
-  },
-  {
-   "id": "command-r-2",
-   "name": "Command R+ 2",
-   "company": "Cohere",
-   "params": 104,
-   "isMoE": false,
-   "size": "104B",
-   "context": 256,
-   "license": "CC-BY-NC",
-   "capScore": 30,
-   "minRam": 56,
-   "tps": 28,
-   "tpsProvenance": "estimated",
-   "tags": [
-    "chat",
-    "rag",
-    "reasoning"
-   ],
-   "desc": "Cohere's enterprise RAG model — 104B, ~28 tok/s on a 64 GB Mac. CC-BY-NC (non-commercial) license.",
-   "dl": "https://huggingface.co/models?search=c4ai-command-r-plus-2",
-   "hf": "https://huggingface.co/models?search=c4ai-command-r-plus-2"
-  },
-  {
-   "id": "qwen-4",
-   "name": "Qwen 4",
-   "company": "Alibaba",
-   "params": 32,
-   "isMoE": true,
-   "size": "32B MoE",
-   "context": 256,
-   "license": "Apache 2.0",
-   "capScore": 45,
-   "minRam": 18,
-   "tps": 60,
-   "tpsProvenance": "estimated",
-   "tags": [
-    "chat",
-    "code",
-    "reasoning",
+    "multimodal",
     "frontier"
    ],
-   "desc": "Alibaba's June 2026 flagship — 78% SWE-Verified, hybrid reasoning, Apache 2.0. ~60 tok/s on M4 Pro. Succeeded by Qwen 4.1.",
-   "dl": "https://ollama.com/search?q=qwen4",
-   "hf": "https://huggingface.co/models?search=Qwen4"
+   "desc": "Thinking Machines's 276B MoE model (12B active), ~42 tok/s on M5 Max. Community oMLX runs measured 69–79 tok/s on 256 GB M5 Ultras with oMLX's own Inkling port. Apache 2.0 license, LLMCheck capability 46/50.",
+   "dl": "https://ollama.com/search?q=Inkling-Small",
+   "hf": "https://huggingface.co/thinkingmachines/Inkling-Small",
+   "activeParams": 12,
+   "tpsQuant": "Q2_K",
+   "runtimeCaveat": "llama.cpp support is the unmerged PR #25731 and stock mlx-lm cannot load it; the MLX builds bundle their own loader.",
+   "kv": {
+    "bytesPerToken": 28672,
+    "slidingBytesPerToken": 143360,
+    "slidingWindow": 512,
+    "source": "https://huggingface.co/thinkingmachines/Inkling-Small/blob/main/config.json",
+    "note": "7 global layers + 35 sliding-window layers (window 512); short-conv state constant"
+   }
   },
   {
-   "id": "qwen-4-coder",
-   "name": "Qwen 4 Coder",
+   "id": "qwen-36-27b",
+   "name": "Qwen 3.6-27B",
    "company": "Alibaba",
-   "params": 32,
-   "isMoE": true,
-   "size": "32B MoE",
-   "context": 256,
+   "params": 27,
+   "isMoE": false,
+   "size": "27B",
+   "context": 262,
    "license": "Apache 2.0",
    "capScore": 44,
    "minRam": 18,
-   "tps": 58,
-   "tpsProvenance": "estimated",
-   "tags": [
-    "code",
-    "agentic",
-    "reasoning",
-    "frontier"
-   ],
-   "desc": "Alibaba's coding specialist — 82% SWE-Verified, best Mac-runnable open-source coder. Apache 2.0. ~58 tok/s on 24 GB Mac.",
-   "dl": "https://ollama.com/search?q=qwen4-coder",
-   "hf": "https://huggingface.co/models?search=Qwen4-Coder"
-  },
-  {
-   "id": "qwen-4-4b",
-   "name": "Qwen 4 4B",
-   "company": "Alibaba",
-   "params": 4,
-   "isMoE": false,
-   "size": "4B",
-   "context": 256,
-   "license": "Apache 2.0",
-   "capScore": 22,
-   "minRam": 3,
-   "tps": 135,
-   "tpsProvenance": "estimated",
-   "tags": [
-    "chat",
-    "code",
-    "reasoning",
-    "small"
-   ],
-   "desc": "Tiny but mighty — beats Phi-5 Mini in 8 GB tier. Apache 2.0. ~135 tok/s on M5 Max.",
-   "dl": "https://ollama.com/search?q=qwen4",
-   "hf": "https://huggingface.co/models?search=Qwen4-4B"
-  },
-  {
-   "id": "llama-5-70b",
-   "name": "Llama 5 70B",
-   "company": "Meta",
-   "params": 70,
-   "isMoE": false,
-   "size": "70B",
-   "context": 256,
-   "license": "Llama 5",
-   "capScore": 38,
-   "minRam": 38,
-   "tps": 18,
-   "tpsProvenance": "estimated",
-   "tags": [
-    "chat",
-    "code",
-    "reasoning"
-   ],
-   "desc": "Meta's dense 70B — MMLU 88%, HumanEval 86%. Llama 5 Community license. Needs 128 GB Mac at Q4.",
-   "dl": "https://ollama.com/search?q=llama5",
-   "hf": "https://huggingface.co/models?search=Llama-5-70B"
-  },
-  {
-   "id": "mistral-voyage-pro-70b",
-   "name": "Mistral Voyage Pro 70B",
-   "company": "Mistral",
-   "params": 70,
-   "isMoE": false,
-   "size": "70B",
-   "context": 128,
-   "license": "Apache 2.0",
-   "capScore": 36,
-   "minRam": 38,
-   "tps": 16,
+   "tps": 30,
    "tpsProvenance": "estimated",
    "tags": [
     "chat",
@@ -339,75 +183,534 @@
     "reasoning",
     "agentic"
    ],
-   "desc": "Mistral's Apache 2.0 70B — SWE-V 68%, agentic-strong. ~16 tok/s on M5 Max 128GB.",
-   "dl": "https://huggingface.co/models?search=Mistral-Voyage-Pro-70B",
-   "hf": "https://huggingface.co/models?search=Mistral-Voyage-Pro-70B"
+   "desc": "Alibaba's 27B model, ~30 tok/s on M5 Max. Apache 2.0 license, LLMCheck capability 44/50.",
+   "dl": "https://ollama.com/library/qwen3.6",
+   "hf": "https://huggingface.co/Qwen/Qwen3.6-27B",
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 65536,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/Qwen/Qwen3.6-27B/blob/main/config.json",
+    "note": "hybrid: full attention on 16 of 64 layers; Gated DeltaNet layers keep a constant state"
+   }
   },
   {
-   "id": "gemma-45-12b",
-   "name": "Gemma 4.5 12B",
-   "company": "Google",
-   "params": 12,
-   "isMoE": false,
-   "size": "12B",
+   "id": "laguna-s-21",
+   "name": "Laguna S 2.1",
+   "company": "Poolside",
+   "params": 118,
+   "isMoE": true,
+   "size": "118B MoE",
    "context": 1000,
-   "license": "Gemma",
-   "capScore": 28,
-   "minRam": 8,
-   "tps": 75,
+   "license": "OpenMDW",
+   "capScore": 43,
+   "minRam": 96,
+   "tps": 38,
+   "tpsProvenance": "estimated",
+   "tags": [
+    "code",
+    "agentic",
+    "reasoning"
+   ],
+   "desc": "Poolside's 118B MoE model, ~38 tok/s on M5 Max. OpenMDW license, LLMCheck capability 43/50.",
+   "dl": "https://ollama.com/search?q=Laguna+S+2.1",
+   "hf": "https://huggingface.co/poolside/Laguna-S-2.1",
+   "activeParams": 8,
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 49152,
+    "slidingBytesPerToken": 147456,
+    "slidingWindow": 512,
+    "source": "https://huggingface.co/poolside/Laguna-S-2.1/blob/main/config.json",
+    "note": "12 full layers + 36 sliding-window layers (window 512)"
+   }
+  },
+  {
+   "id": "muse-glimmer-30b",
+   "name": "Muse Glimmer 30B",
+   "company": "Meta",
+   "params": 30,
+   "isMoE": false,
+   "size": "30B",
+   "context": 131,
+   "license": "Apache 2.0",
+   "capScore": 42,
+   "minRam": 18,
+   "tps": 27,
+   "tpsProvenance": "sourced",
+   "tags": [
+    "chat",
+    "code",
+    "agentic",
+    "multimodal"
+   ],
+   "desc": "Meta's 30B model, ~27 tok/s on M5 Max. Apache 2.0 license, LLMCheck capability 42/50.",
+   "dl": "https://ollama.com/search?q=Muse+Glimmer+30B",
+   "hf": "https://huggingface.co/meta-models/Muse-Glimmer-30B",
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 13312,
+    "slidingBytesPerToken": 39936,
+    "slidingWindow": 2048,
+    "source": "https://huggingface.co/meta-models/Muse-Glimmer-30B/blob/main/config.json",
+    "note": "13 full layers + 39 sliding-window layers (window 2048)"
+   }
+  },
+  {
+   "id": "solar-open-2-250b",
+   "name": "Solar Open 2 250B",
+   "company": "Upstage",
+   "params": 250,
+   "isMoE": true,
+   "size": "250B MoE",
+   "context": 1000,
+   "license": "Solar License",
+   "capScore": 42,
+   "minRam": 160,
+   "tps": null,
+   "tpsProvenance": null,
+   "tags": [
+    "chat",
+    "code",
+    "agentic"
+   ],
+   "desc": "Upstage's 250B MoE with 15B active (Jul 2026), hybrid softmax + linear attention, 1M context, Solar License. No upstream Mac runtime: llama.cpp has no solar_open2 support (its feature request closed unimplemented) and mlx-lm has none either, so community GGUF and MLX builds need a patched llama.cpp or a bundled custom loader. At ~4-bit it would need a 192 GB+ Mac Studio.",
+   "dl": "https://ollama.com/search?q=Solar+Open+2+250B",
+   "hf": "https://huggingface.co/upstage/Solar-Open2-250B",
+   "activeParams": 15,
+   "noRuntime": true,
+   "noRuntimeReason": "no upstream llama.cpp or mlx-lm support for solar_open2; community GGUF/MLX builds need a patched llama.cpp or a bundled custom loader",
+   "kv": {
+    "bytesPerToken": 49152,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/upstage/Solar-Open2-250B/blob/main/config.json",
+    "note": "GQA on 12 of 48 layers; the rest are KDA linear attention (constant state)"
+   }
+  },
+  {
+   "id": "hunyuan-hy3",
+   "name": "Hunyuan Hy3",
+   "company": "Tencent",
+   "params": 295,
+   "isMoE": true,
+   "size": "295B MoE",
+   "context": 256,
+   "license": "Apache 2.0",
+   "capScore": 41,
+   "minRam": 160,
+   "tps": 30,
+   "tpsProvenance": "estimated",
+   "tags": [
+    "chat",
+    "code",
+    "agentic"
+   ],
+   "desc": "Tencent's Apache 2.0 295B MoE with 21B active and 256K context. Needs ~160 GB, so it starts at a 192 GB Mac Studio.",
+   "dl": "https://ollama.com/search?q=Hunyuan+Hy3",
+   "hf": "https://huggingface.co/tencent/Hy3",
+   "activeParams": 21,
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 327680,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/tencent/Hy3/blob/main/config.json",
+    "note": "GQA on all 80 layers (8 kv heads x 128)"
+   }
+  },
+  {
+   "id": "kat-coder-v25",
+   "name": "KAT-Coder-V2.5",
+   "company": "Kwaipilot",
+   "params": 35,
+   "isMoE": true,
+   "size": "35B MoE",
+   "context": 256,
+   "license": "Apache 2.0",
+   "capScore": 39,
+   "minRam": 24,
+   "tps": 89,
+   "tpsProvenance": "community",
+   "tags": [
+    "code",
+    "agentic",
+    "reasoning"
+   ],
+   "desc": "Kwaipilot's Apache 2.0 agentic coder; the open-weight 'Dev' release is a 35B MoE with 3B active, built on Qwen3.6-35B-A3B. About 20 GB at 4-bit, so it fits a 24 GB Mac; a community oMLX run measured 89.3 tok/s on an M5 Max (OptiQ 4-bit, MTP off), below the index's earlier 117 estimate.",
+   "dl": "https://ollama.com/search?q=KAT-Coder-V2.5",
+   "hf": "https://huggingface.co/Kwaipilot/KAT-Coder-V2.5-Dev",
+   "activeParams": 3,
+   "tpsQuant": "OptiQ-4bit",
+   "kv": {
+    "bytesPerToken": 20480,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/Kwaipilot/KAT-Coder-V2.5-Dev/blob/main/config.json",
+    "note": "hybrid: full attention on 10 of 40 layers; Gated DeltaNet layers keep a constant state"
+   }
+  },
+  {
+   "id": "ling-30-flash",
+   "name": "Ling-3.0 Flash",
+   "company": "Ant Group",
+   "params": 124,
+   "isMoE": true,
+   "size": "124B MoE",
+   "context": 256,
+   "license": "MIT",
+   "capScore": 38,
+   "minRam": 96,
+   "tps": 68,
+   "tpsProvenance": "community",
+   "tags": [
+    "chat",
+    "code",
+    "agentic"
+   ],
+   "desc": "Ant Group's MIT-licensed 124B MoE with 5B active and 256K context. About 67 GB in use at 4-bit, so it needs a 96 GB+ Mac; a community oMLX run measured 68 tok/s on an M5 Max (MLX 4-bit, MTP off).",
+   "dl": "https://ollama.com/search?q=Ling-3.0+Flash",
+   "hf": "https://huggingface.co/inclusionAI/Ling-3.0-flash",
+   "activeParams": 5,
+   "tpsQuant": "4-bit",
+   "kv": {
+    "bytesPerToken": 8064,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/inclusionAI/Ling-3.0-flash/blob/main/config.json",
+    "note": "MLA on 7 of 42 layers (every 6th, per modeling_bailing_moe_v3.py); the rest are Kimi Delta Attention (linear, constant state)"
+   }
+  },
+  {
+   "id": "nemotron-35-lightning",
+   "name": "Nemotron 3.5 Lightning",
+   "company": "NVIDIA",
+   "params": 30,
+   "isMoE": true,
+   "size": "30B MoE",
+   "context": 1000,
+   "license": "OpenMDW",
+   "capScore": 36,
+   "minRam": 18,
+   "tps": 117,
+   "tpsProvenance": "community",
+   "tags": [
+    "chat",
+    "code",
+    "agentic"
+   ],
+   "desc": "NVIDIA's OpenMDW 30B MoE with 3B active and 1M context, built for throughput. It fits a 24 GB Mac at 4-bit; Liquid AI's published baseline lists 114 tok/s on an M5 Max (llama.cpp Q4_K_M), community runs on an M5 Max measured 116.8 (llama.cpp Q4_0) to 164.7 tok/s (oMLX 4-bit), 93.7 on an M5 Pro (mlx-lm 4-bit) and ~45 on a Mac mini M6.",
+   "dl": "https://ollama.com/library/nemotron-3.5-lightning",
+   "hf": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+   "activeParams": 3,
+   "tpsQuant": "Q4_0",
+   "kv": {
+    "bytesPerToken": 6144,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16/blob/main/config.json",
+    "note": "hybrid Mamba-2: attention on 6 of 52 layers; Mamba layers keep a constant state"
+   }
+  },
+  {
+   "id": "laguna-xs-21",
+   "name": "Laguna XS 2.1",
+   "company": "Poolside",
+   "params": 33,
+   "isMoE": true,
+   "size": "33B MoE",
+   "context": 262,
+   "license": "OpenMDW",
+   "capScore": 33,
+   "minRam": 24,
+   "tps": 117,
+   "tpsProvenance": "estimated",
+   "tags": [
+    "code",
+    "agentic"
+   ],
+   "desc": "Poolside's 33B MoE model, ~117 tok/s on M5 Max. OpenMDW license, LLMCheck capability 33/50.",
+   "dl": "https://ollama.com/search?q=Laguna+XS+2.1",
+   "hf": "https://huggingface.co/poolside/Laguna-XS-2.1",
+   "activeParams": 3,
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 40960,
+    "slidingBytesPerToken": 122880,
+    "slidingWindow": 512,
+    "source": "https://huggingface.co/poolside/Laguna-XS-2.1/blob/main/config.json",
+    "note": "10 full layers + 30 sliding-window layers (window 512)"
+   }
+  },
+  {
+   "id": "bonsai-27b",
+   "name": "Bonsai 27B",
+   "company": "Prism ML",
+   "params": 27,
+   "isMoE": false,
+   "size": "27B",
+   "context": 262,
+   "license": "Apache 2.0",
+   "capScore": 33,
+   "minRam": 6,
+   "tps": 66,
+   "tpsProvenance": "sourced",
+   "tags": [
+    "chat",
+    "reasoning",
+    "multimodal",
+    "small"
+   ],
+   "desc": "Prism ML's 1-bit 27B (Q1_0_g128, 3.9 GB), Apache 2.0, so it runs on an 8 GB Mac. 1-bit decoding is kernel-bound, so the index quotes only vendor figures: 66.4 tok/s on an M5 Max, 44.2 on an M5 Pro and 26.0 on an M4 Pro (PrismML llama.cpp fork, tg128). Its ternary successor is Ternary Bonsai 2 27B.",
+   "dl": "https://ollama.com/search?q=Bonsai+27B",
+   "hf": "https://huggingface.co/prism-ml/Bonsai-27B-gguf",
+   "tpsQuant": "Q1_0_g128",
+   "tpsChip": "M5 Max",
+   "kv": {
+    "bytesPerToken": 65536,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/prism-ml/Bonsai-27B-unpacked/blob/main/config.json",
+    "note": "config.json read from the same org's prism-ml/Bonsai-27B-unpacked (same architecture; the card repo has none). hybrid: full attention on 16 of 64 layers; Gated DeltaNet layers keep a constant state"
+   }
+  },
+  {
+   "id": "apertus-15-70b",
+   "name": "Apertus 1.5 70B",
+   "company": "Swiss AI",
+   "params": 70,
+   "isMoE": false,
+   "size": "70B",
+   "context": 262,
+   "license": "Apache 2.0",
+   "capScore": 29,
+   "minRam": 44,
+   "tps": 12,
    "tpsProvenance": "estimated",
    "tags": [
     "chat",
     "reasoning",
     "multimodal"
    ],
-   "desc": "Google's 12B refresh — 1M context jump, better multimodal. Gemma license. ~75 tok/s on M5 Max.",
-   "dl": "https://ollama.com/search?q=gemma4.5",
-   "hf": "https://huggingface.co/models?search=gemma-4.5-12b"
+   "desc": "Swiss AI's 70B model, ~12 tok/s on M5 Max. Apache 2.0 license, LLMCheck capability 29/50.",
+   "dl": "https://ollama.com/search?q=Apertus+1.5+70B",
+   "hf": "https://huggingface.co/swiss-ai/Apertus-v1.5-70B",
+   "tpsQuant": "Q4_K_M"
   },
   {
-   "id": "phi-5-medium-14b",
-   "name": "Phi-5 Medium 14B",
-   "company": "Microsoft",
-   "params": 14,
+   "id": "maple-preview-20b-a1b",
+   "name": "Maple Preview 20B-A1B",
+   "company": "DeepGrove",
+   "params": 20,
+   "isMoE": true,
+   "size": "20B MoE",
+   "context": 131,
+   "license": "MIT",
+   "capScore": 20,
+   "minRam": 6,
+   "tps": 387,
+   "tpsProvenance": "sourced",
+   "tags": [
+    "reasoning",
+    "small"
+   ],
+   "desc": "DeepGrove's MIT-licensed 20B MoE with about 1.5B active and ternary weights (about 5 GB). DeepGrove reports 387 tok/s on an M5 Pro and 169 on a Mac mini M4 in its own mlx-lm fork, with the exact output head (its approximate 'flash head' mode reaches 477 and 218). It runs only through DeepGrove's forks of mlx-lm and llama.cpp. Ternary decoding is compute-bound, so the bandwidth formula does not describe it and the index quotes only its measured figures.",
+   "dl": "https://huggingface.co/deepgrove/maple-preview-2bit-mlx",
+   "hf": "https://huggingface.co/deepgrove/maple-preview",
+   "activeParams": 1,
+   "tpsQuant": "Ternary",
+   "tpsChip": "M5 Pro",
+   "runtimeCaveat": "Runs only through DeepGrove's own forks (mlx-lm-deepgrove, deepgrove-ai/llama.cpp); its cards name no stock llama.cpp, mlx-lm, LM Studio or Ollama route.",
+   "kv": {
+    "bytesPerToken": 12288,
+    "slidingBytesPerToken": 36864,
+    "slidingWindow": 512,
+    "source": "https://huggingface.co/deepgrove/maple-preview/blob/main/config.json",
+    "note": "6 full layers + 18 sliding-window layers (window 512)"
+   }
+  },
+  {
+   "id": "nanbeige42-3b",
+   "name": "Nanbeige4.2-3B",
+   "company": "Nanbeige",
+   "params": 3,
    "isMoE": false,
-   "size": "14B",
+   "size": "3B",
+   "context": 128,
+   "license": "Apache 2.0",
+   "capScore": 20,
+   "minRam": 2,
+   "tps": 199,
+   "tpsProvenance": "estimated",
+   "tags": [
+    "chat",
+    "code",
+    "agentic",
+    "small"
+   ],
+   "desc": "Nanbeige's 3B model, ~199 tok/s on M5 Max. Apache 2.0 license, LLMCheck capability 20/50.",
+   "dl": "https://ollama.com/search?q=Nanbeige4.2-3B",
+   "hf": "https://huggingface.co/Nanbeige/Nanbeige4.2-3B",
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 90112,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/Nanbeige/Nanbeige4.2-3B/blob/main/config.json",
+    "note": "GQA on all 22 layers (8 kv heads x 128)"
+   }
+  },
+  {
+   "id": "apertus-15-8b",
+   "name": "Apertus 1.5 8B",
+   "company": "Swiss AI",
+   "params": 8,
+   "isMoE": false,
+   "size": "8B",
+   "context": 262,
+   "license": "Apache 2.0",
+   "capScore": 16,
+   "minRam": 5,
+   "tps": 91,
+   "tpsProvenance": "estimated",
+   "tags": [
+    "chat",
+    "multimodal",
+    "small"
+   ],
+   "desc": "Swiss AI's 8B model, ~91 tok/s on M5 Max. Apache 2.0 license, LLMCheck capability 16/50.",
+   "dl": "https://ollama.com/search?q=Apertus+1.5+8B",
+   "hf": "https://huggingface.co/swiss-ai/Apertus-v1.5-8B",
+   "tpsQuant": "Q4_K_M"
+  },
+  {
+   "id": "lfm25-26b",
+   "name": "LFM2.5-2.6B",
+   "company": "Liquid AI",
+   "params": 2.6,
+   "isMoE": false,
+   "size": "2.6B",
+   "context": 131,
+   "license": "LFM Open",
+   "capScore": 14,
+   "minRam": 2,
+   "tps": 220,
+   "tpsProvenance": "sourced",
+   "tags": [
+    "chat",
+    "agentic",
+    "small"
+   ],
+   "desc": "Liquid AI's 2.6B model, ~220 tok/s on M5 Max. LFM Open license, LLMCheck capability 14/50.",
+   "dl": "https://ollama.com/search?q=LFM2.5-2.6B",
+   "hf": "https://huggingface.co/LiquidAI/LFM2.5-2.6B",
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 16384,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/LiquidAI/LFM2.5-2.6B/blob/main/config.json",
+    "note": "hybrid short-conv: attention on 8 of 30 layers; conv layers keep a constant state"
+   }
+  },
+  {
+   "id": "glm-52",
+   "name": "GLM 5.2",
+   "company": "Zhipu AI",
+   "params": 753,
+   "isMoE": true,
+   "size": "753B MoE",
    "context": 256,
    "license": "MIT",
-   "capScore": 28,
-   "minRam": 9,
-   "tps": 65,
+   "capScore": 50,
+   "minRam": 256,
+   "tps": 22,
    "tpsProvenance": "estimated",
    "tags": [
     "chat",
     "reasoning",
-    "code"
+    "code",
+    "agentic",
+    "frontier"
    ],
-   "desc": "Microsoft's 14B MIT model — MMLU 86%, AIME 75%. Beats every 14B competitor. ~65 tok/s on M5 Max.",
-   "dl": "https://ollama.com/search?q=phi5-medium",
-   "hf": "https://huggingface.co/models?search=Phi-5-medium"
+   "desc": "Zhipu AI's open-frontier flagship — leads open weights on SWE-Bench Pro (62–68.5% depending on harness). MIT, 753B-A40B MoE. Server-class; community 1-bit quants run on a 256 GB M3 Ultra. On a 64 GB Mac, use GLM-4.5-Air.",
+   "dl": "https://ollama.com/search?q=glm5.2",
+   "hf": "https://huggingface.co/zai-org/GLM-5.2",
+   "activeParams": 40,
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 89856,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/zai-org/GLM-5.2/blob/main/config.json",
+    "note": "MLA on all 78 layers (kv_lora_rank 512 + rope 64); DSA lightning-indexer keys (index_head_dim per layer) not counted; runtimes that expand MLA to per-head K/V use far more"
+   }
   },
   {
-   "id": "grok-4-open",
-   "name": "Grok 4 Open",
-   "company": "xAI",
-   "params": 100,
+   "id": "kimi-k3",
+   "name": "Kimi K3",
+   "company": "Moonshot AI",
+   "params": 2800,
    "isMoE": true,
-   "size": "100B MoE",
+   "size": "2.8T MoE",
+   "context": 1000,
+   "license": "Moonshot Custom",
+   "capScore": 50,
+   "minRam": 1560,
+   "tps": null,
+   "tpsProvenance": null,
+   "tags": [
+    "chat",
+    "code",
+    "reasoning",
+    "agentic",
+    "frontier",
+    "multimodal"
+   ],
+   "desc": "Moonshot's 2.8T MoE with ~104B active, under a custom Moonshot license, 1M context. Server-class: it needs over 1.5 TB of memory, far beyond any Mac. Superseded by Kimi K3.1 Pro (weights 2 Nov 2026).",
+   "dl": "https://huggingface.co/moonshotai/Kimi-K3",
+   "hf": "https://huggingface.co/moonshotai/Kimi-K3",
+   "activeParams": 104,
+   "kv": {
+    "bytesPerToken": 27648,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/moonshotai/Kimi-K3/blob/main/config.json",
+    "note": "MLA on 24 of 93 layers (kv_lora_rank 512 + rope 64); the other 69 are Kimi Delta Attention (linear, constant state)"
+   }
+  },
+  {
+   "id": "glm-45-air",
+   "name": "GLM-4.5-Air",
+   "company": "Zhipu AI",
+   "params": 106,
+   "isMoE": true,
+   "size": "106B MoE",
    "context": 128,
-   "license": "xAI Custom",
-   "capScore": 30,
-   "minRam": 52,
-   "tps": 32,
+   "license": "MIT",
+   "capScore": 33,
+   "minRam": 56,
+   "tps": 27,
    "tpsProvenance": "estimated",
    "tags": [
     "chat",
     "reasoning",
-    "code"
+    "code",
+    "agentic"
    ],
-   "desc": "xAI's first open-weights model — 100B-A20B MoE, strong reasoning. xAI Custom license. ~32 tok/s on M5 Max 64GB.",
-   "dl": "https://huggingface.co/models?search=grok-4-open",
-   "hf": "https://huggingface.co/models?search=grok-4-open"
+   "desc": "Zhipu AI's 106B MoE model, ~27 tok/s on M5 Max. MIT license, LLMCheck capability 33/50.",
+   "dl": "https://ollama.com/search?q=GLM-4.5-Air",
+   "hf": "https://huggingface.co/zai-org/GLM-4.5-Air",
+   "activeParams": 12,
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 188416,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/zai-org/GLM-4.5-Air/blob/main/config.json",
+    "note": "GQA on all 46 layers (8 kv heads x 128)"
+   }
   },
   {
    "id": "deepseek-v4-pro",
@@ -428,32 +731,50 @@
     "reasoning",
     "frontier"
    ],
-   "desc": "DeepSeek's frontier coding MoE (49B active) — 80.6% SWE-Verified, 1M context. MIT licensed. Server-scale only, not Mac-runnable.",
-   "dl": "https://huggingface.co/models?search=DeepSeek-V4-Pro",
-   "hf": "https://huggingface.co/models?search=DeepSeek-V4-Pro"
+   "desc": "DeepSeek's frontier coding MoE (49B active), 1M context, MIT licensed. The official DeepSeek-V4-Pro-0813 weights (13 Aug 2026) supersede the April preview, whose card reported 80.6% SWE-Verified. Server-scale only, not Mac-runnable.",
+   "dl": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813",
+   "hf": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813",
+   "activeParams": 49,
+   "kv": {
+    "bytesPerToken": 9848,
+    "slidingBytesPerToken": 62464,
+    "slidingWindow": 128,
+    "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813/blob/main/config.json",
+    "note": "DeepSeek V4 compressed attention (repo inference/model.py): 30 layers keep 1/4-compressed latents (+ indexer keys), 31 keep 1/128, every layer a 128-token raw window; one 512-d latent per position, K and V shared"
+   }
   },
   {
    "id": "kimi-k26",
    "name": "Kimi K2.6",
    "company": "Moonshot AI",
-   "params": 1050,
+   "params": 1000,
    "isMoE": true,
-   "size": "1.05T MoE",
-   "context": 262,
-   "license": "MIT",
+   "size": "1T MoE",
+   "context": 256,
+   "license": "Modified MIT",
    "capScore": 48,
-   "minRam": 620,
-   "tps": null,
-   "tpsProvenance": null,
+   "minRam": 429,
+   "tps": 27,
+   "tpsProvenance": "estimated",
    "tags": [
     "chat",
     "code",
     "reasoning",
-    "agentic"
+    "agentic",
+    "multimodal"
    ],
-   "desc": "Moonshot's agentic-coding MoE (32B active) — leads agentic coding (58.33). MIT licensed. Server-scale only, not Mac-runnable.",
-   "dl": "https://huggingface.co/models?search=Kimi-K2.6",
-   "hf": "https://huggingface.co/models?search=Kimi-K2.6"
+   "desc": "Moonshot's 1T MoE (32B active) agentic-coding model, Modified MIT, 256K context, image input. Only a 512 GB Mac Studio runs it: the smallest 3-bit GGUF (IQ3_XXS) is ~427 GB, and the native INT4 release (~595 GB) fits no Mac.",
+   "dl": "https://huggingface.co/moonshotai/Kimi-K2.6",
+   "hf": "https://huggingface.co/moonshotai/Kimi-K2.6",
+   "activeParams": 32,
+   "tpsQuant": "3.6 bpw",
+   "kv": {
+    "bytesPerToken": 70272,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/moonshotai/Kimi-K2.6/blob/main/config.json",
+    "note": "MLA on all 61 layers (kv_lora_rank 512 + rope 64); runtimes that expand MLA to per-head K/V use far more"
+   }
   },
   {
    "id": "devstral-small-24b",
@@ -466,133 +787,59 @@
    "license": "Apache 2.0",
    "capScore": 24,
    "minRam": 14,
-   "tps": 38,
+   "tps": 33,
    "tpsProvenance": "estimated",
    "tags": [
     "code",
     "reasoning",
     "agentic"
    ],
-   "desc": "Mistral's agentic-coding specialist — best agentic coder you can run on a 16 GB Mac at ~38 tok/s. Apache 2.0.",
+   "desc": "Mistral's agentic-coding specialist — best agentic coder you can run on a 16 GB Mac at ~33 tok/s. Apache 2.0.",
    "dl": "https://ollama.com/search?q=devstral",
-   "hf": "https://huggingface.co/models?search=Devstral-Small-24B"
+   "hf": "https://huggingface.co/mistralai/Devstral-Small-2-24B-Instruct-2512",
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 163840,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/mistralai/Devstral-Small-2-24B-Instruct-2512/blob/main/config.json",
+    "note": "GQA on all 40 layers (8 kv heads x 128)"
+   }
   },
   {
-   "id": "qwen-4-preview-32b-a3b",
-   "name": "Qwen 4 Preview 32B-A3B",
-   "company": "Alibaba",
-   "params": 32,
-   "isMoE": true,
-   "size": "32B MoE",
-   "context": 256,
-   "license": "Apache 2.0",
-   "capScore": 42,
-   "minRam": 18,
-   "tps": 58,
-   "tpsProvenance": "estimated",
-   "tags": [
-    "chat",
-    "code",
-    "reasoning",
-    "frontier"
-   ],
-   "desc": "Alibaba's 32B MoE (3B active) with hybrid reasoning mode. LLMCheck #1 in May 2026 — 76% SWE-Verified at ~58 tok/s. Apache 2.0.",
-   "dl": "https://ollama.com/search?q=qwen4",
-   "hf": "https://huggingface.co/models?search=Qwen4-Preview-32B-A3B"
-  },
-  {
-   "id": "phi-5-mini",
-   "name": "Phi-5 Mini",
-   "company": "Microsoft",
-   "params": 4,
-   "isMoE": false,
-   "size": "4B",
-   "context": 256,
-   "license": "MIT",
-   "capScore": 18,
-   "minRam": 3,
-   "tps": 140,
-   "tpsProvenance": "estimated",
-   "tags": [
-    "chat",
-    "reasoning",
-    "code",
-    "small"
-   ],
-   "desc": "Microsoft's 4B dense model — best 8 GB Mac model in May 2026. MIT licensed, ~140 tok/s on M5 Max.",
-   "dl": "https://ollama.com/search?q=phi5-mini",
-   "hf": "https://huggingface.co/models?search=Phi-5-mini-instruct"
-  },
-  {
-   "id": "llama-5-8b",
-   "name": "Llama 5 8B",
-   "company": "Meta",
-   "params": 8,
-   "isMoE": false,
-   "size": "8B",
-   "context": 256,
-   "license": "Llama 5",
-   "capScore": 20,
-   "minRam": 5,
-   "tps": 110,
-   "tpsProvenance": "estimated",
-   "tags": [
-    "chat",
-    "code",
-    "reasoning"
-   ],
-   "desc": "Meta's next-gen 8B dense model — strong general-purpose performance at ~110 tok/s. Llama 5 license.",
-   "dl": "https://ollama.com/search?q=llama5",
-   "hf": "https://huggingface.co/models?search=Llama-5-8B"
-  },
-  {
-   "id": "llama-5-scout",
-   "name": "Llama 5 Scout",
-   "company": "Meta",
-   "params": 109,
-   "isMoE": true,
-   "size": "109B MoE",
-   "context": 256,
-   "license": "Llama 5",
-   "capScore": 30,
-   "minRam": 55,
-   "tps": 38,
-   "tpsProvenance": "estimated",
-   "tags": [
-    "chat",
-    "code",
-    "reasoning",
-    "multimodal"
-   ],
-   "desc": "Meta's multimodal MoE — 109B total, ~17B active per token. 256K context. Needs 64GB+ Mac.",
-   "dl": "https://ollama.com/search?q=llama5",
-   "hf": "https://huggingface.co/models?search=Llama-5-Scout"
-  },
-  {
-   "id": "deepseek-r2",
-   "name": "DeepSeek R2",
+   "id": "deepseek-v32-speciale",
+   "name": "DeepSeek V3.2-Speciale",
    "company": "DeepSeek",
-   "params": 671,
+   "params": 685,
    "isMoE": true,
-   "size": "671B MoE",
-   "context": 256,
+   "size": "685B MoE",
+   "context": 128,
    "license": "MIT",
-   "capScore": 50,
-   "minRam": 355,
-   "tps": 8,
+   "capScore": 45,
+   "minRam": 360,
+   "tps": 18,
    "tpsProvenance": "estimated",
    "tags": [
     "reasoning",
     "code",
     "frontier"
    ],
-   "desc": "DeepSeek's next-gen reasoning MoE — frontier-level chain-of-thought. MIT licensed. Server-scale only.",
-   "dl": "https://ollama.com/search?q=deepseek-r2",
-   "hf": "https://huggingface.co/models?search=DeepSeek-R2"
+   "desc": "DeepSeek's high-reasoning V3.2 variant: a 685B MoE (37B active), MIT, 128K context. Needs ~360 GB, so only a 512 GB Mac Studio runs it.",
+   "dl": "https://ollama.com/search?q=DeepSeek+V3.2-Speciale",
+   "hf": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2-Speciale",
+   "activeParams": 37,
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 70272,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2-Speciale/blob/main/config.json",
+    "note": "MLA on all 61 layers (kv_lora_rank 512 + rope 64); DSA lightning-indexer keys (index_head_dim per layer) not counted; runtimes that expand MLA to per-head K/V use far more"
+   }
   },
   {
-   "id": "mistral-voyage-24b",
-   "name": "Mistral Voyage 24B",
+   "id": "mistral-small-32-24b",
+   "name": "Mistral Small 3.2 24B",
    "company": "Mistral",
    "params": 24,
    "isMoE": false,
@@ -601,16 +848,24 @@
    "license": "Apache 2.0",
    "capScore": 25,
    "minRam": 14,
-   "tps": 42,
+   "tps": 33,
    "tpsProvenance": "estimated",
    "tags": [
     "chat",
     "code",
     "reasoning"
    ],
-   "desc": "Mistral's 24B dense model — balanced reasoning + chat at ~42 tok/s on M5 Max. Apache 2.0.",
-   "dl": "https://huggingface.co/models?search=Mistral-Voyage-24B",
-   "hf": "https://huggingface.co/models?search=Mistral-Voyage-24B"
+   "desc": "Mistral's 24B model, ~33 tok/s on M5 Max. Apache 2.0 license, LLMCheck capability 25/50.",
+   "dl": "https://ollama.com/library/mistral-small3.2",
+   "hf": "https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 163840,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506/blob/main/config.json",
+    "note": "GQA on all 40 layers (8 kv heads x 128)"
+   }
   },
   {
    "id": "hermes-4-70b",
@@ -620,19 +875,27 @@
    "isMoE": false,
    "size": "70B",
    "context": 128,
-   "license": "Llama 5",
+   "license": "Meta Custom",
    "capScore": 28,
    "minRam": 38,
-   "tps": 16,
+   "tps": 12,
    "tpsProvenance": "estimated",
    "tags": [
     "chat",
     "reasoning",
     "creative"
    ],
-   "desc": "Nous Research's creative + uncensored 70B fine-tune of Llama 5. Strong roleplay + reasoning. Llama 5 license.",
-   "dl": "https://huggingface.co/models?search=Hermes-4-70B",
-   "hf": "https://huggingface.co/models?search=Hermes-4-70B"
+   "desc": "Nous Research's creative + uncensored 70B fine-tune of Llama 3.1. Strong roleplay + reasoning. Meta community license.",
+   "dl": "https://huggingface.co/NousResearch/Hermes-4-70B",
+   "hf": "https://huggingface.co/NousResearch/Hermes-4-70B",
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 327680,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/NousResearch/Hermes-4-70B/blob/main/config.json",
+    "note": "GQA on all 80 layers (8 kv heads x 128)"
+   }
   },
   {
    "id": "smollm3-3b",
@@ -645,15 +908,23 @@
    "license": "Apache 2.0",
    "capScore": 10,
    "minRam": 2,
-   "tps": 115,
+   "tps": 199,
    "tpsProvenance": "estimated",
    "tags": [
     "chat",
     "small"
    ],
-   "desc": "HuggingFace's tiny 3B model — Apache 2.0, ~115 tok/s. Runs on any Mac.",
-   "dl": "https://huggingface.co/models?search=SmolLM3-3B",
-   "hf": "https://huggingface.co/models?search=SmolLM3-3B"
+   "desc": "HuggingFace's tiny 3B model — Apache 2.0, ~199 tok/s. Runs on any Mac.",
+   "dl": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B",
+   "hf": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B",
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 73728,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B/blob/main/config.json",
+    "note": "GQA on all 36 layers (4 kv heads x 128)"
+   }
   },
   {
    "id": "kimi-k25",
@@ -663,42 +934,60 @@
    "isMoE": true,
    "size": "1T MoE",
    "context": 262,
-   "license": "MIT",
-   "capScore": 50,
-   "minRam": 600,
-   "tps": null,
-   "tpsProvenance": null,
+   "license": "Modified MIT",
+   "capScore": 47,
+   "minRam": 417,
+   "tps": 28,
+   "tpsProvenance": "estimated",
    "tags": [
     "chat",
     "reasoning",
     "code",
     "multimodal"
    ],
-   "desc": "Moonshot AI's 1T mixture-of-experts — MIT licensed, frontier-level reasoning and code. Requires massive server infrastructure.",
-   "dl": "https://huggingface.co/models?search=Kimi-K2.5",
-   "hf": "https://huggingface.co/models?search=Kimi-K2.5&library=gguf&sort=trending"
+   "desc": "Moonshot's 1T MoE, Modified MIT, 262K context, image input. Only a 512 GB Mac Studio runs it: the smallest 3-bit GGUF (UD-IQ3_XXS) is ~415 GB.",
+   "dl": "https://huggingface.co/moonshotai/Kimi-K2.5",
+   "hf": "https://huggingface.co/moonshotai/Kimi-K2.5",
+   "activeParams": 32,
+   "tpsQuant": "3.5 bpw",
+   "kv": {
+    "bytesPerToken": 70272,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/moonshotai/Kimi-K2.5/blob/main/config.json",
+    "note": "MLA on all 61 layers (kv_lora_rank 512 + rope 64); runtimes that expand MLA to per-head K/V use far more"
+   }
   },
   {
    "id": "glm-51",
    "name": "GLM-5.1",
    "company": "Zhipu AI",
-   "params": 744,
+   "params": 754,
    "isMoE": true,
-   "size": "744B MoE",
+   "size": "754B MoE",
    "context": 200,
    "license": "MIT",
    "capScore": 48,
    "minRam": 390,
-   "tps": null,
-   "tpsProvenance": null,
+   "tps": 17,
+   "tpsProvenance": "estimated",
    "tags": [
     "chat",
     "reasoning",
     "code"
    ],
-   "desc": "Zhipu AI's 744B MoE — MIT licensed, first open model to beat Claude on SWE-Bench Pro (58.4%). Server-scale only.",
-   "dl": "https://huggingface.co/THUDM",
-   "hf": "https://huggingface.co/models?search=GLM-5&library=gguf&sort=trending"
+   "desc": "Zhipu AI's MIT-licensed 754B MoE (40B active), 200K context; its SWE-Bench Pro 58.4% is vendor-reported on Zhipu's own scaffold. Needs ~390 GB, so only a 512 GB Mac Studio runs it.",
+   "dl": "https://huggingface.co/zai-org/GLM-5.1",
+   "hf": "https://huggingface.co/zai-org/GLM-5.1",
+   "activeParams": 40,
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 89856,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/zai-org/GLM-5.1/blob/main/config.json",
+    "note": "MLA on all 78 layers (kv_lora_rank 512 + rope 64); DSA lightning-indexer keys (index_head_dim per layer) not counted; runtimes that expand MLA to per-head K/V use far more"
+   }
   },
   {
    "id": "mistral-large-3",
@@ -711,16 +1000,25 @@
    "license": "Apache 2.0",
    "capScore": 36,
    "minRam": 355,
-   "tps": null,
-   "tpsProvenance": null,
+   "tps": 16,
+   "tpsProvenance": "estimated",
    "tags": [
     "chat",
     "code",
     "reasoning"
    ],
-   "desc": "Mistral's 675B dense model with Apache 2.0 license. Top-tier instruction following and code. Server-scale only.",
-   "dl": "https://huggingface.co/models?search=Mistral-Large-Instruct-2411",
-   "hf": "https://huggingface.co/models?search=Mistral+Large&library=gguf&sort=trending"
+   "desc": "Mistral's Apache 2.0 675B MoE (41B active) with 256K context. Needs ~355 GB, so only a 512 GB Mac Studio runs it.",
+   "dl": "https://huggingface.co/mistralai/Mistral-Large-3-675B-Instruct-2512",
+   "hf": "https://huggingface.co/mistralai/Mistral-Large-3-675B-Instruct-2512",
+   "activeParams": 41,
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 70272,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/mistralai/Mistral-Large-3-675B-Instruct-2512/blob/main/params.json",
+    "note": "from params.json (the repo has no config.json): MLA on all 61 layers (kv_lora_rank 512 + rope 64)"
+   }
   },
   {
    "id": "deepseek-v3",
@@ -733,16 +1031,25 @@
    "license": "MIT",
    "capScore": 37,
    "minRam": 360,
-   "tps": null,
-   "tpsProvenance": null,
+   "tps": 18,
+   "tpsProvenance": "estimated",
    "tags": [
     "chat",
     "code",
     "reasoning"
    ],
-   "desc": "DeepSeek's 685B mixture-of-experts — state-of-the-art coding and reasoning at server scale.",
-   "dl": "https://ollama.com/search?q=deepseek-v3",
-   "hf": "https://huggingface.co/models?search=DeepSeek-V3-GGUF"
+   "desc": "DeepSeek's MIT-licensed 685B MoE (37B active) with 128K context. Needs ~360 GB, so only a 512 GB Mac Studio runs it.",
+   "dl": "https://ollama.com/library/deepseek-v3",
+   "hf": "https://huggingface.co/deepseek-ai/DeepSeek-V3",
+   "activeParams": 37,
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 70272,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/deepseek-ai/DeepSeek-V3/blob/main/config.json",
+    "note": "MLA on all 61 layers (kv_lora_rank 512 + rope 64); runtimes that expand MLA to per-head K/V use far more"
+   }
   },
   {
    "id": "deepseek-v32",
@@ -755,16 +1062,25 @@
    "license": "MIT",
    "capScore": 42,
    "minRam": 360,
-   "tps": null,
-   "tpsProvenance": null,
+   "tps": 18,
+   "tpsProvenance": "estimated",
    "tags": [
     "chat",
     "code",
     "reasoning"
    ],
-   "desc": "DeepSeek's upgraded 685B MoE — improved SWE-bench and reasoning over V3. MIT licensed. Server-scale only.",
+   "desc": "DeepSeek's upgraded 685B MoE (37B active), MIT, with better SWE-bench and reasoning than V3. Needs ~360 GB, so only a 512 GB Mac Studio runs it.",
    "dl": "https://ollama.com/search?q=deepseek-v3",
-   "hf": "https://huggingface.co/models?search=DeepSeek-V3-GGUF"
+   "hf": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2",
+   "activeParams": 37,
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 70272,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2/blob/main/config.json",
+    "note": "MLA on all 61 layers (kv_lora_rank 512 + rope 64); DSA lightning-indexer keys (index_head_dim per layer) not counted; runtimes that expand MLA to per-head K/V use far more"
+   }
   },
   {
    "id": "deepseek-r1",
@@ -777,36 +1093,85 @@
    "license": "MIT",
    "capScore": 37,
    "minRam": 350,
-   "tps": null,
-   "tpsProvenance": null,
+   "tps": 18,
+   "tpsProvenance": "estimated",
    "tags": [
     "reasoning",
     "code"
    ],
-   "desc": "Distilled reasoning model at the sweet spot — deep chain-of-thought for math and logic without needing 32GB RAM.",
-   "dl": "https://ollama.com/search?q=deepseek-r1",
-   "hf": "https://huggingface.co/models?search=DeepSeek-R1-Distill-Qwen-14B-GGUF"
+   "desc": "DeepSeek's MIT-licensed 671B reasoning MoE (37B active), the full R1 rather than a distill. Needs ~350 GB, so only a 512 GB Mac Studio runs it; smaller Macs can run DeepSeek R1 70B, 32B or 8B.",
+   "dl": "https://ollama.com/library/deepseek-r1",
+   "hf": "https://huggingface.co/deepseek-ai/DeepSeek-R1",
+   "activeParams": 37,
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 70272,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/deepseek-ai/DeepSeek-R1/blob/main/config.json",
+    "note": "MLA on all 61 layers (kv_lora_rank 512 + rope 64); runtimes that expand MLA to per-head K/V use far more"
+   }
   },
   {
    "id": "glm-47",
    "name": "GLM-4.7",
    "company": "Zhipu AI",
    "params": 355,
-   "isMoE": false,
-   "size": "355B",
+   "isMoE": true,
+   "size": "355B MoE",
    "context": 200,
    "license": "MIT",
    "capScore": 34,
    "minRam": 180,
-   "tps": null,
-   "tpsProvenance": null,
+   "tps": 21,
+   "tpsProvenance": "estimated",
    "tags": [
     "chat",
     "reasoning"
    ],
-   "desc": "Zhipu AI's 355B dense model, MIT licensed. State-of-the-art multilingual reasoning. Requires 192GB Mac.",
-   "dl": "https://huggingface.co/models?search=GLM-4.7",
-   "hf": "https://huggingface.co/models?search=GLM-4.7&library=gguf&sort=trending"
+   "desc": "Zhipu AI's MIT-licensed 355B MoE with 32B active and 200K context. Needs ~180 GB, so it starts at a 192 GB Mac Studio.",
+   "dl": "https://huggingface.co/zai-org/GLM-4.7",
+   "hf": "https://huggingface.co/zai-org/GLM-4.7",
+   "activeParams": 32,
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 376832,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/zai-org/GLM-4.7/blob/main/config.json",
+    "note": "GQA on all 92 layers (8 kv heads x 128)"
+   }
+  },
+  {
+   "id": "glm-47-flash",
+   "name": "GLM-4.7-Flash",
+   "company": "Zhipu AI",
+   "params": 31,
+   "isMoE": true,
+   "size": "31B MoE",
+   "context": 200,
+   "license": "MIT",
+   "capScore": 35,
+   "minRam": 18,
+   "tps": 107,
+   "tpsProvenance": "estimated",
+   "tags": [
+    "chat",
+    "code",
+    "reasoning"
+   ],
+   "desc": "Zhipu AI's MIT-licensed 31B MoE with ~3B active (19 Jan 2026; its card calls it a 30B-A3B model), 200K context. Until November 2026 the index listed it as a dense 31B model, which understated its speed several-fold. A community oMLX run measured 46.6 tok/s on a 32 GB Mac mini M6 (oQ4e, MTP off).",
+   "dl": "https://ollama.com/library/glm-4.7-flash",
+   "hf": "https://huggingface.co/zai-org/GLM-4.7-Flash",
+   "activeParams": 3,
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 54144,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/zai-org/GLM-4.7-Flash/blob/main/config.json",
+    "note": "MLA on all 47 layers (kv_lora_rank 512 + rope 64); runtimes that expand MLA to per-head K/V use far more"
+   }
   },
   {
    "id": "llama-4-maverick",
@@ -819,21 +1184,23 @@
    "license": "Meta Custom",
    "capScore": 36,
    "minRam": 210,
-   "tps": null,
-   "tpsProvenance": null,
+   "tps": 36,
+   "tpsProvenance": "estimated",
    "tags": [
     "chat",
     "code",
     "reasoning",
     "multimodal"
    ],
-   "desc": "Meta's 400B MoE model (server-class). Meta Custom license, LLMCheck capability 36/50.",
-   "dl": "https://ollama.com/search?q=Llama+4+Maverick",
-   "hf": "https://huggingface.co/models?search=Llama+4+Maverick"
+   "desc": "Meta's 400B MoE (17B active) with image input and 128K context, Meta Custom license. Needs ~210 GB, so it starts at a 256 GB Mac Studio.",
+   "dl": "https://ollama.com/library/llama4",
+   "hf": "https://huggingface.co/meta-llama/Llama-4-Maverick-17B-128E-Instruct",
+   "activeParams": 17,
+   "tpsQuant": "Q4_K_M"
   },
   {
-   "id": "qwen-35",
-   "name": "Qwen 3.5",
+   "id": "qwen-35-397b-a17b",
+   "name": "Qwen 3.5 397B-A17B",
    "company": "Alibaba",
    "params": 397,
    "isMoE": true,
@@ -842,16 +1209,25 @@
    "license": "Apache 2.0",
    "capScore": 38,
    "minRam": 210,
-   "tps": null,
-   "tpsProvenance": null,
+   "tps": 62,
+   "tpsProvenance": "community",
    "tags": [
     "chat",
     "code",
     "reasoning"
    ],
-   "desc": "Alibaba's flagship 397B mixture-of-experts — exceptional reasoning and code. Requires M4 Ultra 256GB.",
-   "dl": "https://huggingface.co/models?search=Qwen3.5-MoE-397B",
-   "hf": "https://huggingface.co/models?search=Qwen3.5+MoE+397B&library=gguf&sort=trending"
+   "desc": "Alibaba's Apache 2.0 397B MoE with 17B active and 262K context. Needs ~210 GB, so it starts at a 256 GB Mac Studio. Bohemian Silicon measured 61.6 tok/s on a 256 GB M5 Ultra (mlx-lm 4-bit, 224 GB peak, within macOS 27.2.1's default 240 GB GPU limit).",
+   "dl": "https://ollama.com/search?q=Qwen+3.5+397B-A17B",
+   "hf": "https://huggingface.co/Qwen/Qwen3.5-397B-A17B",
+   "activeParams": 17,
+   "tpsQuant": "4-bit",
+   "kv": {
+    "bytesPerToken": 30720,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/Qwen/Qwen3.5-397B-A17B/blob/main/config.json",
+    "note": "hybrid: full attention on 15 of 60 layers; Gated DeltaNet layers keep a constant state"
+   }
   },
   {
    "id": "mimo-v2-flash",
@@ -864,15 +1240,24 @@
    "license": "MIT",
    "capScore": 32,
    "minRam": 165,
-   "tps": null,
-   "tpsProvenance": null,
+   "tps": 41,
+   "tpsProvenance": "estimated",
    "tags": [
     "chat",
     "code"
    ],
    "desc": "Xiaomi's 309B mixture-of-experts with MIT license. Strong code and reasoning, fast for its size. Requires 192GB Mac.",
-   "dl": "https://huggingface.co/models?search=MiMo-V2-Flash",
-   "hf": "https://huggingface.co/models?search=MiMo-V2-Flash&library=gguf&sort=trending"
+   "dl": "https://huggingface.co/XiaomiMiMo/MiMo-V2-Flash",
+   "hf": "https://huggingface.co/XiaomiMiMo/MiMo-V2-Flash",
+   "activeParams": 15,
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 23040,
+    "slidingBytesPerToken": 199680,
+    "slidingWindow": 128,
+    "source": "https://huggingface.co/XiaomiMiMo/MiMo-V2-Flash/blob/main/config.json",
+    "note": "9 full layers (K 192 + V 128 per kv head) + 39 sliding layers (window 128)"
+   }
   },
   {
    "id": "minimax-m25",
@@ -881,23 +1266,34 @@
    "params": 230,
    "isMoE": true,
    "size": "230B MoE",
-   "context": 205,
-   "license": "N/A",
-   "capScore": 35,
-   "minRam": 999,
-   "tps": null,
-   "tpsProvenance": null,
+   "context": 200,
+   "license": "Modified MIT",
+   "capScore": 40,
+   "minRam": 130,
+   "tps": 57,
+   "tpsProvenance": "estimated",
    "tags": [
     "chat",
+    "code",
+    "agentic",
     "multimodal"
    ],
-   "desc": "MiniMax's 230B mixture-of-experts with strong multilingual and long-context capabilities. Server-scale model.",
-   "dl": "https://huggingface.co/models?search=MiniMax-M2.5",
-   "hf": "https://huggingface.co/models?search=MiniMax-M2.5&library=gguf&sort=trending"
+   "desc": "MiniMax's 230B MoE with 10B active, Modified MIT, 200K context. Needs ~130 GB, so it starts at a 192 GB Mac Studio; its successor MiniMax-M2.7 moved to a non-commercial licence.",
+   "dl": "https://huggingface.co/MiniMaxAI/MiniMax-M2.5",
+   "hf": "https://huggingface.co/MiniMaxAI/MiniMax-M2.5",
+   "activeParams": 10,
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 253952,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/MiniMaxAI/MiniMax-M2.5/blob/main/config.json",
+    "note": "GQA on all 62 layers (8 kv heads x 128)"
+   }
   },
   {
    "id": "step-35-flash",
-   "name": "Step-3.5 Flash",
+   "name": "Step-3.5-Flash",
    "company": "StepFun",
    "params": 196,
    "isMoE": true,
@@ -906,15 +1302,24 @@
    "license": "Apache 2.0",
    "capScore": 33,
    "minRam": 120,
-   "tps": 18,
+   "tps": 29,
    "tpsProvenance": "estimated",
    "tags": [
     "chat",
     "reasoning"
    ],
-   "desc": "StepFun's 196B mixture-of-experts with fast inference. Strong reasoning and multilingual. Requires 128GB Mac.",
-   "dl": "https://huggingface.co/models?search=Step-3.5-Flash",
-   "hf": "https://huggingface.co/models?search=Step-3.5-Flash&library=gguf&sort=trending"
+   "desc": "StepFun's 196B MoE model, ~29 tok/s on M5 Max. Apache 2.0 license, LLMCheck capability 33/50. Superseded by Step-3.7-Flash.",
+   "dl": "https://ollama.com/search?q=Step-3.5-Flash",
+   "hf": "https://huggingface.co/stepfun-ai/Step-3.5-Flash",
+   "activeParams": 11,
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 49152,
+    "slidingBytesPerToken": 135168,
+    "slidingWindow": 512,
+    "source": "https://huggingface.co/stepfun-ai/Step-3.5-Flash/blob/main/config.json",
+    "note": "12 full layers + 33 sliding-window layers (window 512)"
+   }
   },
   {
    "id": "llama-31-405b",
@@ -927,17 +1332,18 @@
    "license": "Meta Custom",
    "capScore": 35,
    "minRam": 240,
-   "tps": null,
-   "tpsProvenance": null,
+   "tps": 4,
+   "tpsProvenance": "estimated",
    "tags": [
     "chat",
     "code",
     "reasoning",
     "creative"
    ],
-   "desc": "Meta's 405B model (server-class). Meta Custom license, LLMCheck capability 35/50.",
-   "dl": "https://ollama.com/search?q=Llama+3.1+405B",
-   "hf": "https://huggingface.co/models?search=Llama+3.1+405B"
+   "desc": "Meta's dense 405B (Meta Custom license, 128K context). Needs ~240 GB, so it starts at a 256 GB Mac Studio, where dense decoding is slow.",
+   "dl": "https://ollama.com/library/llama3.1",
+   "hf": "https://huggingface.co/meta-llama/Llama-3.1-405B-Instruct",
+   "tpsQuant": "Q4_K_M"
   },
   {
    "id": "mixtral-8x22b",
@@ -950,7 +1356,7 @@
    "license": "Apache 2.0",
    "capScore": 28,
    "minRam": 88,
-   "tps": 15,
+   "tps": 9,
    "tpsProvenance": "estimated",
    "tags": [
     "chat",
@@ -958,29 +1364,47 @@
     "creative"
    ],
    "desc": "Massive mixture-of-experts — uses only 39B active params per token.",
-   "dl": "https://ollama.com/search?q=mixtral",
-   "hf": "https://huggingface.co/models?search=Mixtral-8x22B-Instruct-v0.1-GGUF"
+   "dl": "https://ollama.com/library/mixtral",
+   "hf": "https://huggingface.co/mistralai/Mixtral-8x22B-Instruct-v0.1",
+   "activeParams": 39,
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 229376,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/mistralai/Mixtral-8x22B-Instruct-v0.1/blob/main/config.json",
+    "note": "GQA on all 56 layers (8 kv heads x 128)"
+   }
   },
   {
    "id": "gpt-oss-120b",
    "name": "GPT-oss 120B",
    "company": "OpenAI",
    "params": 117,
-   "isMoE": false,
-   "size": "117B",
+   "isMoE": true,
+   "size": "117B MoE",
    "context": 128,
    "license": "Apache 2.0",
    "capScore": 32,
    "minRam": 62,
-   "tps": 7,
-   "tpsProvenance": "estimated",
+   "tps": 92,
+   "tpsProvenance": "community",
    "tags": [
     "chat",
     "code"
    ],
-   "desc": "OpenAI's first open-weight model — 117B dense parameters at frontier quality. Apache 2.0 license. Runs on a 128GB Mac.",
-   "dl": "https://huggingface.co/models?search=open-gpt-4o-mini",
-   "hf": "https://huggingface.co/models?search=gpt-oss+120b&library=gguf&sort=trending"
+   "desc": "OpenAI's Apache 2.0 open-weight MoE: 117B total with 5.1B active, shipped in MXFP4 (~62 GB), so it needs a 96 GB+ Mac to run comfortably. tbreak's Mac Studio review measured 75.65 tok/s on an M5 Max in Ollama (quantization not stated). Vse Smart measured 110 tok/s (llama.cpp) and 94 (mlx-lm) on a 128 GB M5 Max, and 142 / 130 on a 256 GB M5 Ultra.",
+   "dl": "https://ollama.com/library/gpt-oss",
+   "hf": "https://huggingface.co/openai/gpt-oss-120b",
+   "activeParams": 5.1,
+   "tpsQuant": "MXFP4",
+   "kv": {
+    "bytesPerToken": 36864,
+    "slidingBytesPerToken": 36864,
+    "slidingWindow": 128,
+    "source": "https://huggingface.co/openai/gpt-oss-120b/blob/main/config.json",
+    "note": "18 full layers + 18 sliding-window layers (window 128)"
+   }
   },
   {
    "id": "mistral-small-4",
@@ -993,7 +1417,7 @@
    "license": "Apache 2.0",
    "capScore": 34,
    "minRam": 64,
-   "tps": 38,
+   "tps": 46,
    "tpsProvenance": "estimated",
    "tags": [
     "chat",
@@ -1001,8 +1425,17 @@
     "reasoning"
    ],
    "desc": "Mistral's efficient 119B mixture-of-experts — strong code and reasoning. Apache 2.0 licensed. Needs 64GB+ Mac.",
-   "dl": "https://huggingface.co/mistralai",
-   "hf": "https://huggingface.co/models?search=Mistral-Small-4&library=gguf&sort=trending"
+   "dl": "https://huggingface.co/mistralai/Mistral-Small-4-119B-2603",
+   "hf": "https://huggingface.co/mistralai/Mistral-Small-4-119B-2603",
+   "activeParams": 6.5,
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 23040,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/mistralai/Mistral-Small-4-119B-2603/blob/main/config.json",
+    "note": "MLA on all 36 layers (kv_lora_rank 256 + rope 64); runtimes that expand MLA to per-head K/V use far more"
+   }
   },
   {
    "id": "llama-4-scout",
@@ -1015,16 +1448,18 @@
    "license": "Meta Custom",
    "capScore": 30,
    "minRam": 58,
-   "tps": 32,
+   "tps": 19,
    "tpsProvenance": "estimated",
    "tags": [
     "chat",
     "code",
     "multimodal"
    ],
-   "desc": "Meta's multimodal MoE — 109B total, 17B active per token. 10M token context. Accepts images. Needs 96GB+ Mac.",
-   "dl": "https://ollama.com/search?q=llama4",
-   "hf": "https://huggingface.co/models?search=Llama-4-Scout-17B-16E-Instruct-GGUF"
+   "desc": "Meta's multimodal MoE — 109B total, 17B active per token. 10M token context. Accepts images. Needs a 64 GB+ Mac.",
+   "dl": "https://ollama.com/library/llama4",
+   "hf": "https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct",
+   "activeParams": 17,
+   "tpsQuant": "Q4_K_M"
   },
   {
    "id": "qwen3-235b-a22b",
@@ -1037,7 +1472,7 @@
    "license": "Apache 2.0",
    "capScore": 46,
    "minRam": 128,
-   "tps": 15,
+   "tps": 26,
    "tpsProvenance": "estimated",
    "tags": [
     "chat",
@@ -1045,30 +1480,48 @@
     "reasoning"
    ],
    "desc": "Alibaba's frontier 235B MoE — 22B active per token. Apache 2.0 licensed. Requires 128GB Mac.",
-   "dl": "https://huggingface.co/models?search=Qwen3-235B-A22B",
-   "hf": "https://huggingface.co/models?search=Qwen3-235B-A22B&library=gguf&sort=trending"
+   "dl": "https://huggingface.co/Qwen/Qwen3-235B-A22B-GGUF",
+   "hf": "https://huggingface.co/Qwen/Qwen3-235B-A22B",
+   "activeParams": 22,
+   "tpsQuant": "4.5 bpw",
+   "kv": {
+    "bytesPerToken": 192512,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/Qwen/Qwen3-235B-A22B/blob/main/config.json",
+    "note": "GQA on all 94 layers (4 kv heads x 128)"
+   }
   },
   {
    "id": "nemotron-cascade-2",
-   "name": "Nemotron Cascade 2",
+   "name": "Nemotron-Cascade 2",
    "company": "NVIDIA",
    "params": 30,
-   "isMoE": false,
-   "size": "30B",
+   "isMoE": true,
+   "size": "30B MoE",
    "context": 128,
-   "license": "N/A",
+   "license": "NVIDIA Open",
    "capScore": 30,
-   "minRam": 24,
-   "tps": 35,
+   "minRam": 18,
+   "tps": 117,
    "tpsProvenance": "estimated",
    "tags": [
     "chat",
     "code",
     "reasoning"
    ],
-   "desc": "NVIDIA's cascade reasoning model — 30B dense with multi-step inference. Runs on 24GB Mac.",
-   "dl": "https://huggingface.co/nvidia",
-   "hf": "https://huggingface.co/models?search=Nemotron+Cascade&library=gguf&sort=trending"
+   "desc": "NVIDIA's 30B MoE model, ~117 tok/s on M5 Max. NVIDIA Open license, LLMCheck capability 30/50.",
+   "dl": "https://ollama.com/library/nemotron-cascade-2",
+   "hf": "https://huggingface.co/nvidia/Nemotron-Cascade-2-30B-A3B",
+   "activeParams": 3,
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 6144,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/nvidia/Nemotron-Cascade-2-30B-A3B/blob/main/config.json",
+    "note": "hybrid Mamba-2: attention on 6 of 52 layers; Mamba layers keep a constant state"
+   }
   },
   {
    "id": "deepseek-r1-70b",
@@ -1081,15 +1534,23 @@
    "license": "MIT",
    "capScore": 30,
    "minRam": 44,
-   "tps": 10,
+   "tps": 12,
    "tpsProvenance": "estimated",
    "tags": [
     "reasoning",
     "code"
    ],
-   "desc": "DeepSeek's 70B model, ~10 tok/s on M5 Max. MIT license, LLMCheck capability 30/50.",
-   "dl": "https://ollama.com/search?q=DeepSeek+R1+70B",
-   "hf": "https://huggingface.co/models?search=DeepSeek+R1+70B"
+   "desc": "DeepSeek's 70B model, ~12 tok/s on M5 Max. MIT license, LLMCheck capability 30/50.",
+   "dl": "https://ollama.com/library/deepseek-r1",
+   "hf": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-70B",
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 327680,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-70B/blob/main/config.json",
+    "note": "GQA on all 80 layers (8 kv heads x 128)"
+   }
   },
   {
    "id": "llama-33-70b",
@@ -1102,16 +1563,17 @@
    "license": "Meta Custom",
    "capScore": 27,
    "minRam": 44,
-   "tps": 10,
-   "tpsProvenance": "estimated",
+   "tps": 13,
+   "tpsProvenance": "sourced",
    "tags": [
     "chat",
     "code",
     "creative"
    ],
-   "desc": "Meta's 70B model, ~10 tok/s on M5 Max. Meta Custom license, LLMCheck capability 27/50.",
-   "dl": "https://ollama.com/search?q=Llama+3.3+70B",
-   "hf": "https://huggingface.co/models?search=Llama+3.3+70B"
+   "desc": "Meta's dense 70B (Meta Custom license, 128K context). Needs a 48 GB+ Mac at 4-bit; tbreak's Mac Studio review measured 13.1 tok/s on an M5 Max (4-bit MLX, 41.2 GB peak).",
+   "dl": "https://ollama.com/library/llama3.3",
+   "hf": "https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct",
+   "tpsQuant": "4-bit"
   },
   {
    "id": "qwen-25-72b",
@@ -1124,37 +1586,55 @@
    "license": "Apache 2.0",
    "capScore": 28,
    "minRam": 46,
-   "tps": 9,
+   "tps": 12,
    "tpsProvenance": "estimated",
    "tags": [
     "chat",
     "code",
     "reasoning"
    ],
-   "desc": "Alibaba's 72B model, ~9 tok/s on M5 Max. Apache 2.0 license, LLMCheck capability 28/50.",
-   "dl": "https://ollama.com/search?q=Qwen+2.5+72B",
-   "hf": "https://huggingface.co/models?search=Qwen+2.5+72B"
+   "desc": "Alibaba's 72B model, ~12 tok/s on M5 Max. Apache 2.0 license, LLMCheck capability 28/50.",
+   "dl": "https://ollama.com/library/qwen2.5",
+   "hf": "https://huggingface.co/Qwen/Qwen2.5-72B-Instruct",
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 327680,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/Qwen/Qwen2.5-72B-Instruct/blob/main/config.json",
+    "note": "GQA on all 80 layers (8 kv heads x 128)"
+   }
   },
   {
-   "id": "qwen3-coder-next-80b-a3b",
-   "name": "Qwen3-Coder-Next 80B-A3B",
+   "id": "qwen3-coder-next",
+   "name": "Qwen3-Coder-Next",
    "company": "Alibaba",
    "params": 80,
    "isMoE": true,
    "size": "80B MoE",
    "context": 256,
    "license": "Apache 2.0",
-   "capScore": 28,
+   "capScore": 35,
    "minRam": 48,
-   "tps": 12,
+   "tps": 84,
    "tpsProvenance": "estimated",
    "tags": [
     "code",
+    "agentic",
     "reasoning"
    ],
-   "desc": "Alibaba's 80B MoE model, ~12 tok/s on M5 Max. Apache 2.0 license, LLMCheck capability 28/50.",
-   "dl": "https://ollama.com/search?q=Qwen3-Coder-Next+80B-A3B",
-   "hf": "https://huggingface.co/models?search=Qwen3-Coder-Next+80B-A3B"
+   "desc": "Alibaba's 80B MoE model, ~84 tok/s on M5 Max. Apache 2.0 license, LLMCheck capability 35/50.",
+   "dl": "https://ollama.com/library/qwen3-coder-next",
+   "hf": "https://huggingface.co/Qwen/Qwen3-Coder-Next",
+   "activeParams": 3,
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 24576,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/Qwen/Qwen3-Coder-Next/blob/main/config.json",
+    "note": "hybrid: full attention on 12 of 48 layers; Gated DeltaNet layers keep a constant state"
+   }
   },
   {
    "id": "qwen-36-35b-a3b",
@@ -1167,20 +1647,29 @@
    "license": "Apache 2.0",
    "capScore": 38,
    "minRam": 24,
-   "tps": 52,
-   "tpsProvenance": "estimated",
+   "tps": 130,
+   "tpsProvenance": "community",
    "tags": [
     "chat",
     "code",
     "reasoning"
    ],
-   "desc": "Alibaba's 35B MoE model, ~52 tok/s on M5 Max. Apache 2.0 license, LLMCheck capability 38/50.",
-   "dl": "https://ollama.com/search?q=Qwen+3.6-35B-A3B",
-   "hf": "https://huggingface.co/models?search=Qwen+3.6-35B-A3B"
+   "desc": "Alibaba's Apache 2.0 35B MoE with 3B active, the most-run local coding model of 2026 (73.4% SWE-bench Verified). About 20 GB at 4-bit, so it fits a 24 GB Mac. On an M5 Max, community runs measured 122–153 tok/s (4-bit MLX, MTP off; Liquid AI's published llama.cpp Q4_K_M baseline is 118), and a 32 GB Mac mini M6 runs it at ~59–64 (community).",
+   "dl": "https://ollama.com/library/qwen3.6",
+   "hf": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B",
+   "activeParams": 3,
+   "tpsQuant": "4-bit",
+   "kv": {
+    "bytesPerToken": 20480,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B/blob/main/config.json",
+    "note": "hybrid: full attention on 10 of 40 layers; Gated DeltaNet layers keep a constant state"
+   }
   },
   {
-   "id": "qwen-35-35b",
-   "name": "Qwen 3.5 35B",
+   "id": "qwen-35-35b-a3b",
+   "name": "Qwen 3.5 35B-A3B",
    "company": "Alibaba",
    "params": 35,
    "isMoE": true,
@@ -1189,7 +1678,7 @@
    "license": "Apache 2.0",
    "capScore": 27,
    "minRam": 24,
-   "tps": 45,
+   "tps": 136,
    "tpsProvenance": "estimated",
    "tags": [
     "chat",
@@ -1197,9 +1686,18 @@
     "reasoning",
     "creative"
    ],
-   "desc": "Alibaba's 35B MoE model, ~45 tok/s on M5 Max. Apache 2.0 license, LLMCheck capability 27/50.",
-   "dl": "https://ollama.com/search?q=Qwen+3.5+35B",
-   "hf": "https://huggingface.co/models?search=Qwen+3.5+35B"
+   "desc": "Alibaba's 35B MoE model, ~136 tok/s on M5 Max. Apache 2.0 license, LLMCheck capability 27/50.",
+   "dl": "https://ollama.com/library/qwen3.5",
+   "hf": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
+   "activeParams": 3,
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 20480,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B/blob/main/config.json",
+    "note": "hybrid: full attention on 10 of 40 layers; Gated DeltaNet layers keep a constant state"
+   }
   },
   {
    "id": "qwq-32b",
@@ -1218,8 +1716,16 @@
     "reasoning"
    ],
    "desc": "Alibaba's 32B model, ~25 tok/s on M5 Max. Apache 2.0 license, LLMCheck capability 26/50.",
-   "dl": "https://ollama.com/search?q=QwQ+32B",
-   "hf": "https://huggingface.co/models?search=QwQ+32B"
+   "dl": "https://ollama.com/library/qwq",
+   "hf": "https://huggingface.co/Qwen/QwQ-32B",
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 262144,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/Qwen/QwQ-32B/blob/main/config.json",
+    "note": "GQA on all 64 layers (8 kv heads x 128)"
+   }
   },
   {
    "id": "qwen-3-32b",
@@ -1232,16 +1738,24 @@
    "license": "Apache 2.0",
    "capScore": 25,
    "minRam": 22,
-   "tps": 25,
-   "tpsProvenance": "estimated",
+   "tps": 26,
+   "tpsProvenance": "sourced",
    "tags": [
     "chat",
     "code",
     "reasoning"
    ],
-   "desc": "Alibaba's 32B model, ~25 tok/s on M5 Max. Apache 2.0 license, LLMCheck capability 25/50.",
-   "dl": "https://ollama.com/search?q=Qwen+3+32B",
-   "hf": "https://huggingface.co/models?search=Qwen+3+32B"
+   "desc": "Alibaba's dense 32B, Apache 2.0. Needs a 24 GB+ Mac at 4-bit; tbreak's Mac Studio review measured 24.9 tok/s on an M5 Max in Ollama (quantization not stated).",
+   "dl": "https://ollama.com/library/qwen3",
+   "hf": "https://huggingface.co/Qwen/Qwen3-32B",
+   "tpsQuant": "4-bit",
+   "kv": {
+    "bytesPerToken": 262144,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/Qwen/Qwen3-32B/blob/main/config.json",
+    "note": "GQA on all 64 layers (8 kv heads x 128)"
+   }
   },
   {
    "id": "deepseek-r1-32b",
@@ -1261,8 +1775,16 @@
     "code"
    ],
    "desc": "DeepSeek's 32B model, ~25 tok/s on M5 Max. MIT license, LLMCheck capability 24/50.",
-   "dl": "https://ollama.com/search?q=DeepSeek+R1+32B",
-   "hf": "https://huggingface.co/models?search=DeepSeek+R1+32B"
+   "dl": "https://ollama.com/library/deepseek-r1",
+   "hf": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-32B",
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 262144,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-32B/blob/main/config.json",
+    "note": "GQA on all 64 layers (8 kv heads x 128)"
+   }
   },
   {
    "id": "qwen-3-30b-a3b",
@@ -1275,16 +1797,25 @@
    "license": "Apache 2.0",
    "capScore": 22,
    "minRam": 18,
-   "tps": 58,
-   "tpsProvenance": "estimated",
+   "tps": 152,
+   "tpsProvenance": "sourced",
    "tags": [
     "chat",
     "code",
     "reasoning"
    ],
-   "desc": "Alibaba's 30B MoE model, ~58 tok/s on M5 Max. Apache 2.0 license, LLMCheck capability 22/50.",
-   "dl": "https://ollama.com/search?q=Qwen+3+30B-A3B",
-   "hf": "https://huggingface.co/models?search=Qwen+3+30B-A3B"
+   "desc": "Alibaba's Apache 2.0 30B MoE with 3B active. It fits a 24 GB Mac at 4-bit; tbreak's reviews measured 130.6 tok/s on an M5 Max and 62.0 on a Mac mini M6 (MLX, quantization not stated).",
+   "dl": "https://ollama.com/library/qwen3",
+   "hf": "https://huggingface.co/Qwen/Qwen3-30B-A3B",
+   "activeParams": 3,
+   "tpsQuant": "4-bit",
+   "kv": {
+    "bytesPerToken": 98304,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/Qwen/Qwen3-30B-A3B/blob/main/config.json",
+    "note": "GQA on all 48 layers (4 kv heads x 128)"
+   }
   },
   {
    "id": "qwen-35-27b",
@@ -1297,7 +1828,7 @@
    "license": "Apache 2.0",
    "capScore": 21,
    "minRam": 18,
-   "tps": 42,
+   "tps": 30,
    "tpsProvenance": "estimated",
    "tags": [
     "chat",
@@ -1305,9 +1836,17 @@
     "reasoning",
     "creative"
    ],
-   "desc": "Alibaba's 27B model, ~42 tok/s on M5 Max. Apache 2.0 license, LLMCheck capability 21/50.",
-   "dl": "https://ollama.com/search?q=Qwen+3.5+27B",
-   "hf": "https://huggingface.co/models?search=Qwen+3.5+27B"
+   "desc": "Alibaba's 27B model, ~30 tok/s on M5 Max. Apache 2.0 license, LLMCheck capability 21/50.",
+   "dl": "https://ollama.com/library/qwen3.5",
+   "hf": "https://huggingface.co/Qwen/Qwen3.5-27B",
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 65536,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/Qwen/Qwen3.5-27B/blob/main/config.json",
+    "note": "hybrid: full attention on 16 of 64 layers; Gated DeltaNet layers keep a constant state"
+   }
   },
   {
    "id": "gemma-4-31b",
@@ -1320,17 +1859,25 @@
    "license": "Apache 2.0",
    "capScore": 40,
    "minRam": 24,
-   "tps": 24,
-   "tpsProvenance": "estimated",
+   "tps": 26,
+   "tpsProvenance": "community",
    "tags": [
     "chat",
     "reasoning",
     "code",
     "multimodal"
    ],
-   "desc": "Arena AI #3 — strongest open model under 100B. Dense 31B with 256K context. Apache 2.0 licensed.",
-   "dl": "https://ollama.com/search?q=gemma4",
-   "hf": "https://huggingface.co/models?search=gemma-4-31b"
+   "desc": "Google's dense 31B Gemma 4 with 256K context, Apache 2.0. Needs a 24 GB+ Mac at 4-bit; a community run measured ~8 tok/s on a 32 GB Mac mini M6 (QAT).",
+   "dl": "https://ollama.com/library/gemma4",
+   "hf": "https://huggingface.co/google/gemma-4-31B-it",
+   "tpsQuant": "4-bit",
+   "kv": {
+    "bytesPerToken": 81920,
+    "slidingBytesPerToken": 819200,
+    "slidingWindow": 1024,
+    "source": "https://huggingface.co/google/gemma-4-31B-it/blob/main/config.json",
+    "note": "10 full layers (4 kv heads x 512) + 50 sliding layers (16 x 256, window 1024); attention_k_eq_v applies to the 10 full layers only, and K and V are both still cached there, so both are counted; check: mlx_lm.benchmark peak memory grew 3.55 GB from 16K to 32K (BF16, M5 Ultra, NetworkChuck engine.json), 2.6x this figure, so MLX holds more than the KV here (attention temporaries or layout)"
+   }
   },
   {
    "id": "gemma-4-26b-a4b",
@@ -1343,17 +1890,26 @@
    "license": "Apache 2.0",
    "capScore": 35,
    "minRam": 18,
-   "tps": 48,
-   "tpsProvenance": "estimated",
+   "tps": 107,
+   "tpsProvenance": "sourced",
    "tags": [
     "chat",
     "reasoning",
     "code",
     "multimodal"
    ],
-   "desc": "Arena AI #6. 128 experts, only 3.8B active per token. Near-frontier quality at MoE speed. Apache 2.0.",
-   "dl": "https://ollama.com/search?q=gemma4",
-   "hf": "https://huggingface.co/models?search=gemma-4-26b-a4b"
+   "desc": "Google's Apache 2.0 multimodal MoE: 26B total with 3.8B active (128 experts), 256K context. It fits a 24 GB Mac at 4-bit; Liquid AI's published baseline lists 107 tok/s on an M5 Max (llama.cpp Q4_K_M), and community runs measured 48–52 tok/s on a 32 GB Mac mini M6.",
+   "dl": "https://ollama.com/library/gemma4",
+   "hf": "https://huggingface.co/google/gemma-4-26B-A4B-it",
+   "activeParams": 3.8,
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 20480,
+    "slidingBytesPerToken": 204800,
+    "slidingWindow": 1024,
+    "source": "https://huggingface.co/google/gemma-4-26B-A4B-it/blob/main/config.json",
+    "note": "5 full layers (2 kv heads x 512) + 25 sliding layers (8 x 256, window 1024); attention_k_eq_v: K and V counted separately (a runtime that stores the shared tensor once needs half)"
+   }
   },
   {
    "id": "gemma-4-e4b",
@@ -1362,11 +1918,11 @@
    "params": 4,
    "isMoE": false,
    "size": "4B",
-   "context": 256,
+   "context": 128,
    "license": "Apache 2.0",
    "capScore": 16,
-   "minRam": 3,
-   "tps": 125,
+   "minRam": 6,
+   "tps": 161,
    "tpsProvenance": "estimated",
    "tags": [
     "chat",
@@ -1375,9 +1931,17 @@
     "multimodal",
     "small"
    ],
-   "desc": "Google's best small model — multimodal with audio, function calling, 256K context. Rivals much larger models.",
-   "dl": "https://ollama.com/search?q=gemma4",
-   "hf": "https://huggingface.co/models?search=gemma-4-e4b"
+   "desc": "Google's best small model — multimodal with audio, function calling, 128K context. Rivals much larger models.",
+   "dl": "https://ollama.com/library/gemma4",
+   "hf": "https://huggingface.co/google/gemma-4-E4B-it",
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 16384,
+    "slidingBytesPerToken": 40960,
+    "slidingWindow": 512,
+    "source": "https://huggingface.co/google/gemma-4-E4B-it/blob/main/config.json",
+    "note": "4 full layers (2 kv heads x 512) + 20 sliding layers (2 x 256, window 512); the last 18 layers share earlier layers' KV and store none"
+   }
   },
   {
    "id": "gemma-4-e2b",
@@ -1386,20 +1950,28 @@
    "params": 2,
    "isMoE": false,
    "size": "2B",
-   "context": 256,
+   "context": 128,
    "license": "Apache 2.0",
    "capScore": 13,
    "minRam": 2,
-   "tps": 155,
+   "tps": 261,
    "tpsProvenance": "estimated",
    "tags": [
     "chat",
     "multimodal",
     "small"
    ],
-   "desc": "Google's ultra-compact Gemma 4 with PLE architecture. Multimodal + audio input. Runs on any device including iPhone.",
-   "dl": "https://ollama.com/search?q=gemma4",
-   "hf": "https://huggingface.co/models?search=gemma-4-e2b"
+   "desc": "Google's ultra-compact Gemma 4 with PLE architecture. Multimodal + audio input, 128K context. Runs on any device including iPhone.",
+   "dl": "https://ollama.com/library/gemma4",
+   "hf": "https://huggingface.co/google/gemma-4-E2B-it",
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 6144,
+    "slidingBytesPerToken": 12288,
+    "slidingWindow": 512,
+    "source": "https://huggingface.co/google/gemma-4-E2B-it/blob/main/config.json",
+    "note": "3 full layers (1 kv heads x 512) + 12 sliding layers (1 x 256, window 512); the last 20 layers share earlier layers' KV and store none"
+   }
   },
   {
    "id": "gemma-3-27b",
@@ -1412,16 +1984,17 @@
    "license": "Gemma",
    "capScore": 22,
    "minRam": 18,
-   "tps": 40,
+   "tps": 30,
    "tpsProvenance": "estimated",
    "tags": [
     "chat",
     "reasoning",
     "multimodal"
    ],
-   "desc": "Google's 27B model, ~40 tok/s on M5 Max. Gemma license, LLMCheck capability 22/50.",
-   "dl": "https://ollama.com/search?q=Gemma+3+27B",
-   "hf": "https://huggingface.co/models?search=Gemma+3+27B"
+   "desc": "Google's 27B model, ~30 tok/s on M5 Max. Gemma license, LLMCheck capability 22/50.",
+   "dl": "https://ollama.com/library/gemma3",
+   "hf": "https://huggingface.co/google/gemma-3-27b-it",
+   "tpsQuant": "Q4_K_M"
   },
   {
    "id": "qwen-3-14b",
@@ -1442,8 +2015,16 @@
     "reasoning"
    ],
    "desc": "Alibaba's 14B model, ~55 tok/s on M5 Max. Apache 2.0 license, LLMCheck capability 20/50.",
-   "dl": "https://ollama.com/search?q=Qwen+3+14B",
-   "hf": "https://huggingface.co/models?search=Qwen+3+14B"
+   "dl": "https://ollama.com/library/qwen3",
+   "hf": "https://huggingface.co/Qwen/Qwen3-14B",
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 163840,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/Qwen/Qwen3-14B/blob/main/config.json",
+    "note": "GQA on all 40 layers (8 kv heads x 128)"
+   }
   },
   {
    "id": "gemma-3-12b",
@@ -1456,16 +2037,17 @@
    "license": "Gemma",
    "capScore": 17,
    "minRam": 9,
-   "tps": 65,
+   "tps": 64,
    "tpsProvenance": "estimated",
    "tags": [
     "chat",
     "reasoning",
     "creative"
    ],
-   "desc": "Google's 12B model, ~65 tok/s on M5 Max. Gemma license, LLMCheck capability 17/50.",
-   "dl": "https://ollama.com/search?q=Gemma+3+12B",
-   "hf": "https://huggingface.co/models?search=Gemma+3+12B"
+   "desc": "Google's 12B model, ~64 tok/s on M5 Max. Gemma license, LLMCheck capability 17/50.",
+   "dl": "https://ollama.com/library/gemma3",
+   "hf": "https://huggingface.co/google/gemma-3-12b-it",
+   "tpsQuant": "Q4_K_M"
   },
   {
    "id": "qwen-25-14b",
@@ -1485,8 +2067,16 @@
     "code"
    ],
    "desc": "Alibaba's 14B model, ~55 tok/s on M5 Max. Apache 2.0 license, LLMCheck capability 18/50.",
-   "dl": "https://ollama.com/search?q=Qwen+2.5+14B",
-   "hf": "https://huggingface.co/models?search=Qwen+2.5+14B"
+   "dl": "https://ollama.com/library/qwen2.5",
+   "hf": "https://huggingface.co/Qwen/Qwen2.5-14B-Instruct",
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 196608,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/Qwen/Qwen2.5-14B-Instruct/blob/main/config.json",
+    "note": "GQA on all 48 layers (8 kv heads x 128)"
+   }
   },
   {
    "id": "phi-4-14b",
@@ -1507,17 +2097,25 @@
     "code"
    ],
    "desc": "Microsoft's 14B model, ~55 tok/s on M5 Max. MIT license, LLMCheck capability 19/50.",
-   "dl": "https://ollama.com/search?q=Phi-4+14B",
-   "hf": "https://huggingface.co/models?search=Phi-4+14B"
+   "dl": "https://ollama.com/library/phi4",
+   "hf": "https://huggingface.co/microsoft/phi-4",
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 204800,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/microsoft/phi-4/blob/main/config.json",
+    "note": "GQA on all 40 layers (10 kv heads x 128)"
+   }
   },
   {
-   "id": "ministral-14b",
-   "name": "Ministral 14B",
+   "id": "ministral-3-14b",
+   "name": "Ministral 3 14B",
    "company": "Mistral",
    "params": 14,
    "isMoE": false,
    "size": "14B",
-   "context": 128,
+   "context": 256,
    "license": "Apache 2.0",
    "capScore": 18,
    "minRam": 10,
@@ -1525,11 +2123,20 @@
    "tpsProvenance": "estimated",
    "tags": [
     "chat",
-    "code"
+    "code",
+    "multimodal"
    ],
    "desc": "Mistral's 14B model, ~55 tok/s on M5 Max. Apache 2.0 license, LLMCheck capability 18/50.",
-   "dl": "https://ollama.com/search?q=Ministral+14B",
-   "hf": "https://huggingface.co/models?search=Ministral+14B"
+   "dl": "https://ollama.com/library/ministral-3",
+   "hf": "https://huggingface.co/mistralai/Ministral-3-14B-Instruct-2512",
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 163840,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/mistralai/Ministral-3-14B-Instruct-2512/blob/main/config.json",
+    "note": "GQA on all 40 layers (8 kv heads x 128)"
+   }
   },
   {
    "id": "qwen-35-9b",
@@ -1542,16 +2149,24 @@
    "license": "Apache 2.0",
    "capScore": 18,
    "minRam": 7,
-   "tps": 100,
+   "tps": 81,
    "tpsProvenance": "estimated",
    "tags": [
     "chat",
     "code",
     "reasoning"
    ],
-   "desc": "Alibaba's 9B model, ~100 tok/s on M5 Max. Apache 2.0 license, LLMCheck capability 18/50.",
-   "dl": "https://ollama.com/search?q=Qwen+3.5+9B",
-   "hf": "https://huggingface.co/models?search=Qwen+3.5+9B"
+   "desc": "Alibaba's 9B model, ~81 tok/s on M5 Max. Apache 2.0 license, LLMCheck capability 18/50.",
+   "dl": "https://ollama.com/library/qwen3.5",
+   "hf": "https://huggingface.co/Qwen/Qwen3.5-9B",
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 32768,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/Qwen/Qwen3.5-9B/blob/main/config.json",
+    "note": "hybrid: full attention on 8 of 32 layers; Gated DeltaNet layers keep a constant state"
+   }
   },
   {
    "id": "qwen-3-8b",
@@ -1564,16 +2179,24 @@
    "license": "Apache 2.0",
    "capScore": 15,
    "minRam": 6,
-   "tps": 95,
+   "tps": 91,
    "tpsProvenance": "estimated",
    "tags": [
     "chat",
     "code",
     "reasoning"
    ],
-   "desc": "Alibaba's 8B model, ~95 tok/s on M5 Max. Apache 2.0 license, LLMCheck capability 15/50.",
-   "dl": "https://ollama.com/search?q=Qwen+3+8B",
-   "hf": "https://huggingface.co/models?search=Qwen+3+8B"
+   "desc": "Alibaba's 8B model, ~91 tok/s on M5 Max. Apache 2.0 license, LLMCheck capability 15/50.",
+   "dl": "https://ollama.com/library/qwen3",
+   "hf": "https://huggingface.co/Qwen/Qwen3-8B",
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 147456,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/Qwen/Qwen3-8B/blob/main/config.json",
+    "note": "GQA on all 36 layers (8 kv heads x 128)"
+   }
   },
   {
    "id": "ministral-8b",
@@ -1586,15 +2209,23 @@
    "license": "Apache 2.0",
    "capScore": 14,
    "minRam": 6,
-   "tps": 95,
+   "tps": 91,
    "tpsProvenance": "estimated",
    "tags": [
     "chat",
     "code"
    ],
-   "desc": "Mistral's 8B model, ~95 tok/s on M5 Max. Apache 2.0 license, LLMCheck capability 14/50.",
+   "desc": "Mistral's 8B model, ~91 tok/s on M5 Max. Apache 2.0 license, LLMCheck capability 14/50.",
    "dl": "https://ollama.com/search?q=Ministral+8B",
-   "hf": "https://huggingface.co/models?search=Ministral+8B"
+   "hf": "https://huggingface.co/mistralai/Ministral-8B-Instruct-2410",
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 36864,
+    "slidingBytesPerToken": 110592,
+    "slidingWindow": 32768,
+    "source": "https://huggingface.co/mistralai/Ministral-8B-Instruct-2410/blob/main/config.json",
+    "note": "9 full layers + 27 sliding-window layers (window 32768)"
+   }
   },
   {
    "id": "deepseek-r1-8b",
@@ -1607,15 +2238,23 @@
    "license": "MIT",
    "capScore": 16,
    "minRam": 6,
-   "tps": 95,
+   "tps": 91,
    "tpsProvenance": "estimated",
    "tags": [
     "reasoning",
     "code"
    ],
-   "desc": "DeepSeek's 8B model, ~95 tok/s on M5 Max. MIT license, LLMCheck capability 16/50.",
-   "dl": "https://ollama.com/search?q=DeepSeek+R1+8B",
-   "hf": "https://huggingface.co/models?search=DeepSeek+R1+8B"
+   "desc": "DeepSeek's 8B model, ~91 tok/s on M5 Max. MIT license, LLMCheck capability 16/50.",
+   "dl": "https://ollama.com/library/deepseek-r1",
+   "hf": "https://huggingface.co/deepseek-ai/DeepSeek-R1-0528-Qwen3-8B",
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 147456,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/deepseek-ai/DeepSeek-R1-0528-Qwen3-8B/blob/main/config.json",
+    "note": "GQA on all 36 layers (8 kv heads x 128)"
+   }
   },
   {
    "id": "llama-31-8b",
@@ -1628,15 +2267,16 @@
    "license": "Meta Custom",
    "capScore": 12,
    "minRam": 5,
-   "tps": 112,
-   "tpsProvenance": "estimated",
+   "tps": 102,
+   "tpsProvenance": "sourced",
    "tags": [
     "chat",
     "code"
    ],
-   "desc": "Meta's 8B model, ~112 tok/s on M5 Max. Meta Custom license, LLMCheck capability 12/50.",
-   "dl": "https://ollama.com/search?q=Llama+3.1+8B",
-   "hf": "https://huggingface.co/models?search=Llama+3.1+8B"
+   "desc": "Meta's 8B model, ~91 tok/s on M5 Max. Meta Custom license, LLMCheck capability 12/50.",
+   "dl": "https://ollama.com/library/llama3.1",
+   "hf": "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct",
+   "tpsQuant": "4-bit"
   },
   {
    "id": "mistral-7b",
@@ -1649,15 +2289,23 @@
    "license": "Apache 2.0",
    "capScore": 13,
    "minRam": 5,
-   "tps": 118,
+   "tps": 102,
    "tpsProvenance": "estimated",
    "tags": [
     "chat",
     "code"
    ],
    "desc": "Fast and accurate — one of the most popular open models.",
-   "dl": "https://ollama.com/search?q=mistral",
-   "hf": "https://huggingface.co/models?search=Mistral-7B-Instruct-v0.3-GGUF"
+   "dl": "https://ollama.com/library/mistral",
+   "hf": "https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3",
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 131072,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3/blob/main/config.json",
+    "note": "GQA on all 32 layers (8 kv heads x 128)"
+   }
   },
   {
    "id": "phi-4-mini",
@@ -1670,15 +2318,23 @@
    "license": "MIT",
    "capScore": 14,
    "minRam": 3,
-   "tps": 135,
+   "tps": 168,
    "tpsProvenance": "estimated",
    "tags": [
     "chat",
     "reasoning"
    ],
    "desc": "Microsoft's efficient small model with strong reasoning for its size.",
-   "dl": "https://ollama.com/search?q=phi4-mini",
-   "hf": "https://huggingface.co/models?search=phi-4-mini-instruct-GGUF"
+   "dl": "https://ollama.com/library/phi4-mini",
+   "hf": "https://huggingface.co/microsoft/Phi-4-mini-instruct",
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 131072,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/microsoft/Phi-4-mini-instruct/blob/main/config.json",
+    "note": "GQA on all 32 layers (8 kv heads x 128)"
+   }
   },
   {
    "id": "qwen-35-4b",
@@ -1691,16 +2347,24 @@
    "license": "Apache 2.0",
    "capScore": 12,
    "minRam": 3,
-   "tps": 132,
+   "tps": 161,
    "tpsProvenance": "estimated",
    "tags": [
     "chat",
     "code",
     "reasoning"
    ],
-   "desc": "Alibaba's 4B model, ~132 tok/s on M5 Max. Apache 2.0 license, LLMCheck capability 12/50.",
-   "dl": "https://ollama.com/search?q=Qwen+3.5+4B",
-   "hf": "https://huggingface.co/models?search=Qwen+3.5+4B"
+   "desc": "Alibaba's 4B model, ~161 tok/s on M5 Max. Apache 2.0 license, LLMCheck capability 12/50.",
+   "dl": "https://ollama.com/library/qwen3.5",
+   "hf": "https://huggingface.co/Qwen/Qwen3.5-4B",
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 32768,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/Qwen/Qwen3.5-4B/blob/main/config.json",
+    "note": "hybrid: full attention on 8 of 32 layers; Gated DeltaNet layers keep a constant state"
+   }
   },
   {
    "id": "gemma-3-4b",
@@ -1713,15 +2377,16 @@
    "license": "Gemma",
    "capScore": 10,
    "minRam": 3,
-   "tps": 128,
+   "tps": 161,
    "tpsProvenance": "estimated",
    "tags": [
     "chat",
     "multimodal"
    ],
-   "desc": "Google's 4B model, ~128 tok/s on M5 Max. Gemma license, LLMCheck capability 10/50.",
-   "dl": "https://ollama.com/search?q=Gemma+3+4B",
-   "hf": "https://huggingface.co/models?search=Gemma+3+4B"
+   "desc": "Google's 4B model, ~161 tok/s on M5 Max. Gemma license, LLMCheck capability 10/50.",
+   "dl": "https://ollama.com/library/gemma3",
+   "hf": "https://huggingface.co/google/gemma-3-4b-it",
+   "tpsQuant": "Q4_K_M"
   },
   {
    "id": "qwen-3-4b",
@@ -1734,16 +2399,1607 @@
    "license": "Apache 2.0",
    "capScore": 11,
    "minRam": 3,
-   "tps": 132,
+   "tps": 161,
    "tpsProvenance": "estimated",
    "tags": [
     "chat",
     "code",
     "reasoning"
    ],
-   "desc": "Alibaba's 4B model, ~132 tok/s on M5 Max. Apache 2.0 license, LLMCheck capability 11/50.",
-   "dl": "https://ollama.com/search?q=Qwen+3+4B",
-   "hf": "https://huggingface.co/models?search=Qwen+3+4B"
+   "desc": "Alibaba's 4B model, ~161 tok/s on M5 Max. Apache 2.0 license, LLMCheck capability 11/50.",
+   "dl": "https://ollama.com/library/qwen3",
+   "hf": "https://huggingface.co/Qwen/Qwen3-4B",
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 147456,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/Qwen/Qwen3-4B/blob/main/config.json",
+    "note": "GQA on all 36 layers (8 kv heads x 128)"
+   }
+  },
+  {
+   "id": "glm-53-flash",
+   "name": "GLM-5.3-Flash",
+   "company": "Zhipu AI",
+   "params": 320,
+   "isMoE": true,
+   "size": "320B MoE",
+   "context": 300,
+   "license": "MIT",
+   "capScore": 48,
+   "minRam": 128,
+   "tps": 27,
+   "tpsProvenance": "estimated",
+   "tags": [
+    "chat",
+    "code",
+    "reasoning",
+    "agentic",
+    "multimodal",
+    "frontier"
+   ],
+   "desc": "Zhipu's 320B MoE with 18B active — the model that ran anonymously as 'Ox Alpha' until 2026-08-26. MIT, natively multimodal, hybrid sparse + linear attention, 300K context. Terminal-Bench 2.1 84.3 (model card). 3-bit is 120 GB and just fits a 128 GB Mac; 4-bit needs 192 GB+. ~27 tok/s estimated on M5 Max at 3-bit, ~35 on M5 Ultra, using the index's MoE factor. Supported in upstream llama.cpp since 30 Sep 2026 (glm5-next, with Metal), and through MLX community builds.",
+   "dl": "https://ollama.com/search?q=GLM-5.3-Flash",
+   "hf": "https://huggingface.co/zai-org/GLM-5.3-Flash",
+   "activeParams": 18,
+   "tpsQuant": "IQ3_XXS",
+   "kv": {
+    "bytesPerToken": 11264,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/zai-org/GLM-5.3-Flash/blob/main/config.json",
+    "note": "MLA (DSA) on 11 of 45 layers, latent 512 with no rope part; the other 34 are KDA linear attention (constant state); compressed indexer keys not counted"
+   }
+  },
+  {
+   "id": "qwen38-flash-next",
+   "name": "Qwen3.8-Flash-Next",
+   "company": "Alibaba",
+   "params": 125,
+   "isMoE": true,
+   "size": "125B MoE",
+   "context": 262,
+   "license": "Qwen Custom",
+   "capScore": 47,
+   "minRam": 120,
+   "tps": 47,
+   "tpsProvenance": "community",
+   "tags": [
+    "chat",
+    "code",
+    "reasoning",
+    "agentic",
+    "multimodal",
+    "frontier"
+   ],
+   "desc": "Alibaba's preview of the Qwen4 architecture (2026-08-26): 125B MoE with 6B active plus a 51B n-gram embedding, Gated DeltaNet + sparse attention, native image and video input, 262K context. SWE-Bench Pro 62.5 (vendor scaffold), LiveCodeBench v6 91.9, GPQA 91.7. 4-bit MLX is 112 GB, a 128 GB-tier model; plain-decode community runs on an M5 Max measured 43.8–50.1 tok/s (MTPLX, llama.cpp IQ4_NL, Ollama Q4_K_M) and 58.7 with oMLX 0.7.2 (oQ4e), which leaves an older oMLX 0.6.3 run at 28.5 as the outlier; 57 on an M5 Ultra (llama.cpp IQ4_NL). Qwen Community 1.0 license: local use is unrestricted, but coding/office 'AI Work Assistant' products and model-as-a-service need a separate commercial license.",
+   "dl": "https://ollama.com/search?q=Qwen3.8-Flash-Next",
+   "hf": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next",
+   "activeParams": 6,
+   "tpsQuant": "4-bit",
+   "kv": {
+    "bytesPerToken": 24576,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next/blob/main/config.json",
+    "note": "hybrid: full attention on 12 of 48 layers; Gated DeltaNet layers keep a constant state; sparse-attention indexer keys (compressed) not counted"
+   }
+  },
+  {
+   "id": "deepseek-v4-flash-vision-exp",
+   "name": "DeepSeek V4 Flash Vision-Exp",
+   "company": "DeepSeek",
+   "params": 305,
+   "isMoE": true,
+   "size": "305B MoE",
+   "context": 1000,
+   "license": "MIT",
+   "capScore": 47,
+   "minRam": 120,
+   "tps": 39,
+   "tpsProvenance": "estimated",
+   "tags": [
+    "chat",
+    "code",
+    "reasoning",
+    "agentic",
+    "multimodal",
+    "frontier"
+   ],
+   "desc": "DeepSeek's first V4 vision model (weights 2026-08-31, MIT): V4 Flash's 13B-active decode path with vision modules added, 305B total, explicitly experimental. Text capability inherited from V4 Flash; no independent vision benchmark verified. 2-bit GGUF is 97 GB and fits a 128 GB Mac; image input needs llama.cpp b10766 or later. ~39 tok/s estimated on M5 Max, anchored to V4 Flash's community run.",
+   "dl": "https://ollama.com/search?q=DeepSeek+V4+Flash+Vision",
+   "hf": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-Vision-Exp",
+   "activeParams": 13,
+   "tpsQuant": "Q2_K",
+   "kv": {
+    "bytesPerToken": 6880,
+    "slidingBytesPerToken": 44032,
+    "slidingWindow": 128,
+    "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-Vision-Exp/blob/main/config.json",
+    "note": "DeepSeek V4 compressed attention (repo inference/model.py): 21 layers keep 1/4-compressed latents (+ indexer keys), 20 keep 1/128, every layer a 128-token raw window; one 512-d latent per position, K and V shared"
+   }
+  },
+  {
+   "id": "glm-53",
+   "name": "GLM-5.3",
+   "company": "Zhipu AI",
+   "params": 753,
+   "isMoE": true,
+   "size": "753B MoE",
+   "context": 1000,
+   "license": "GLM-5.3",
+   "capScore": 50,
+   "minRam": 256,
+   "tps": 17,
+   "tpsProvenance": "estimated",
+   "tags": [
+    "chat",
+    "code",
+    "reasoning",
+    "agentic",
+    "frontier"
+   ],
+   "desc": "Zhipu's post-training upgrade of GLM 5.2 on the same 753B MoE base (~40B active): Terminal-Bench 2.1 88.2, DeepSWE v1.1 66.9 (model card). Released 14 August; weights public 25 August 2026 under the custom GLM-5.3 License — MIT-like for everyone except model-as-a-service operators above US$10B revenue, who need Z.AI's security review. 2-bit is 239 GB, so it starts at a 256 GB Mac Studio (roughly 27 tok/s there); at 4-bit it needs the 512 GB model, ~17 tok/s estimated on M5 Ultra. Where GLM 5.2 stays MIT, 5.3 does not.",
+   "dl": "https://ollama.com/search?q=GLM-5.3",
+   "hf": "https://huggingface.co/zai-org/GLM-5.3",
+   "activeParams": 40,
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 89856,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/zai-org/GLM-5.3/blob/main/config.json",
+    "note": "MLA on all 78 layers (kv_lora_rank 512 + rope 64); DSA lightning-indexer keys (index_head_dim per layer) not counted; runtimes that expand MLA to per-head K/V use far more"
+   }
+  },
+  {
+   "id": "qwen-35-122b-a10b",
+   "name": "Qwen 3.5 122B-A10B",
+   "company": "Alibaba",
+   "params": 122,
+   "isMoE": true,
+   "size": "122B MoE",
+   "context": 262,
+   "license": "Apache 2.0",
+   "capScore": 38,
+   "minRam": 65,
+   "tps": 43,
+   "tpsProvenance": "community",
+   "tags": [
+    "chat",
+    "code",
+    "reasoning",
+    "agentic",
+    "multimodal"
+   ],
+   "desc": "Alibaba's Apache 2.0 122B MoE with 10B active (Feb 2026): Gated DeltaNet hybrid, text/image/video input, 262K context. SWE-bench Verified 72.0, GPQA Diamond 86.6, MMLU-Pro 86.7 (model card). About 65 GB at 4-bit, so it needs a 96 GB+ Mac. A community llama.cpp run measured 42.9 tok/s on an M5 Max (Q4_K_M, median of 5); BGR's review measured ~80 on an M5 Ultra and ~60 on an M3 Ultra (quantization not stated).",
+   "dl": "https://ollama.com/library/qwen3.5",
+   "hf": "https://huggingface.co/Qwen/Qwen3.5-122B-A10B",
+   "activeParams": 10,
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 24576,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/Qwen/Qwen3.5-122B-A10B/blob/main/config.json",
+    "note": "hybrid: full attention on 12 of 48 layers; Gated DeltaNet layers keep a constant state"
+   }
+  },
+  {
+   "id": "mimo-v26-flash",
+   "name": "MiMo-V2.6-Flash",
+   "company": "Xiaomi",
+   "params": 309,
+   "isMoE": true,
+   "size": "309B MoE",
+   "context": 1000,
+   "license": "MIT",
+   "capScore": 49,
+   "minRam": 170,
+   "tps": 77,
+   "tpsProvenance": "community",
+   "tags": [
+    "chat",
+    "code",
+    "reasoning",
+    "agentic",
+    "multimodal",
+    "frontier"
+   ],
+   "desc": "Xiaomi's MIT-licensed 309B MoE with 15B active: text, image, video and audio in, 1M context. The 27 Sep 2026 MOPD checkpoint supersedes the RL release (Terminal-Bench 2.1 87.6 and DeepSWE v1.1 67.9 are RL-checkpoint card figures). The smallest GGUF is 126 GB and 4-bit MLX builds are ~172 GB, so it starts at a 192 GB Mac Studio. Community oMLX runs on 256 GB M5 Ultras (64- and 80-core GPU, both 1.2 TB/s; MTP off) measured 61–89 tok/s across sessions and checkpoints (the MOPD oQ4e build 78.7), and community MLX runs on an M3 Ultra measured 55–59; most used the RL checkpoint, which has the same architecture as the MOPD checkpoint listed here.",
+   "dl": "https://huggingface.co/ggml-org/MiMo-V2.6-Flash-MOPD-GGUF",
+   "hf": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-MOPD",
+   "activeParams": 15,
+   "tpsQuant": "MXFP4",
+   "kv": {
+    "bytesPerToken": 23040,
+    "slidingBytesPerToken": 199680,
+    "slidingWindow": 128,
+    "source": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-MOPD/blob/main/config.json",
+    "note": "9 full layers (K 192 + V 128 per kv head) + 39 sliding layers (window 128)"
+   }
+  },
+  {
+   "id": "mimo-v26-pro",
+   "name": "MiMo-V2.6-Pro",
+   "company": "Xiaomi",
+   "params": 1020,
+   "isMoE": true,
+   "size": "1.02T MoE",
+   "context": 1000,
+   "license": "MIT",
+   "capScore": 50,
+   "minRam": 581,
+   "tps": null,
+   "tpsProvenance": null,
+   "tags": [
+    "chat",
+    "code",
+    "reasoning",
+    "agentic",
+    "multimodal",
+    "frontier"
+   ],
+   "desc": "Xiaomi's MIT-licensed 1.02T MoE with 42B active: omnimodal input, 1M context; the 27 Sep 2026 MOPD checkpoint supersedes the RL release, whose card lists Terminal-Bench 2.1 89.9 and DeepSWE v1.1 71.9. Server-class: about 580 GB at 4-bit. A private mixed 3-bit MLX conversion was reported at 15.2 tok/s on a 512 GB M3 Ultra (440 GB peak, oMLX release candidate, community); with no public build that size, the index keeps it server-class (581 GB).",
+   "dl": "https://ollama.com/search?q=MiMo-V2.6-Pro",
+   "hf": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-MOPD",
+   "activeParams": 42,
+   "kv": {
+    "bytesPerToken": 51200,
+    "slidingBytesPerToken": 307200,
+    "slidingWindow": 128,
+    "source": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-MOPD/blob/main/config.json",
+    "note": "10 full layers (K 192 + V 128 per kv head) + 60 sliding layers (window 128)"
+   }
+  },
+  {
+   "id": "deepseek-v41-flash",
+   "name": "DeepSeek V4.1 Flash",
+   "company": "DeepSeek",
+   "params": 552,
+   "isMoE": true,
+   "size": "552B MoE",
+   "context": 1000,
+   "license": "MIT",
+   "capScore": 50,
+   "minRam": 434,
+   "tps": 29,
+   "tpsProvenance": "estimated",
+   "tags": [
+    "chat",
+    "code",
+    "reasoning",
+    "agentic",
+    "multimodal",
+    "frontier"
+   ],
+   "desc": "DeepSeek's MIT-licensed 552B causal encoder-decoder MoE (16B active per decoded token) with image input and 1M context; the 17 Oct 2026 '1017' snapshot lifts DeepSWE v1.1 from 74.2 to 77.0 (Mini-SWE-V2 harness). It runs on a 512 GB Mac Studio through oMLX or Rapid-MLX: the oQ4e MLX build is 432 GB, and oMLX 0.7.2's fused kernels reach 38.7 tok/s on an M3 Ultra (oQ4e, MTP off, 16K prompt; community), against ~20 in an earlier dev build. A 256 GB Mac runs the 1017 checkpoint only below 3-bit or with experts offloaded to SSD. Upstream llama.cpp supports it from b11870 (PR #31086, merged 25 Oct 2026), though its only published Metal llama.cpp runs (AI Runner, a 256 GB M5 Ultra) are 2-bit and long-context, not plain-decode figures; stock mlx-lm refuses its Engram layers, and Ollama is cloud-only.",
+   "dl": "https://huggingface.co/mlx-community/DeepSeek-V4.1-Flash-1017-oQ4e-mtp",
+   "hf": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "activeParams": 16,
+   "tpsQuant": "oQ4e",
+   "kv": {
+    "bytesPerToken": 3200,
+    "slidingBytesPerToken": 40960,
+    "slidingWindow": 128,
+    "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/main/config.json",
+    "note": "DeepSeek V4.1 shared compressed attention (repo inference/model.py): only kv_source layers [2, 8, 14, 20] store compressed latents (ratios [2, 2, 2, 1]) plus their index keys; the other layers read them; every layer keeps a 128-token raw window. Engram tables are weights, not cache"
+   }
+  },
+  {
+   "id": "gpt-oss-20b",
+   "name": "GPT-oss 20B",
+   "company": "OpenAI",
+   "params": 21,
+   "isMoE": true,
+   "size": "21B MoE",
+   "context": 128,
+   "license": "Apache 2.0",
+   "capScore": 22,
+   "minRam": 13,
+   "tps": 141,
+   "tpsProvenance": "community",
+   "tags": [
+    "chat",
+    "code",
+    "reasoning"
+   ],
+   "desc": "OpenAI's Apache 2.0 open-weight MoE (Aug 2025): 21B total, 3.6B active, shipped in MXFP4 so it runs in 16 GB. Model card: SWE-bench Verified 53.2, GPQA Diamond 58.6 at medium reasoning. tbreak's review measured 107.5 tok/s on an M5 Max in Ollama, and a community LM Studio run measured ~45 tok/s on a 32 GB Mac mini M6.",
+   "dl": "https://ollama.com/library/gpt-oss",
+   "hf": "https://huggingface.co/openai/gpt-oss-20b",
+   "activeParams": 3.6,
+   "tpsQuant": "MXFP4",
+   "kv": {
+    "bytesPerToken": 24576,
+    "slidingBytesPerToken": 24576,
+    "slidingWindow": 128,
+    "source": "https://huggingface.co/openai/gpt-oss-20b/blob/main/config.json",
+    "note": "12 full layers + 12 sliding-window layers (window 128)"
+   }
+  },
+  {
+   "id": "gemma-4-12b",
+   "name": "Gemma 4 12B",
+   "company": "Google",
+   "params": 12,
+   "isMoE": false,
+   "size": "12B",
+   "context": 256,
+   "license": "Apache 2.0",
+   "capScore": 30,
+   "minRam": 9,
+   "tps": 64,
+   "tpsProvenance": "estimated",
+   "tags": [
+    "chat",
+    "reasoning",
+    "code",
+    "multimodal"
+   ],
+   "desc": "Google's dense 11.95B Gemma 4 (2 Jul 2026, Apache 2.0): text, image and audio input, 256K context. Model card: MMLU-Pro 77.2, GPQA Diamond 78.8, LiveCodeBench v6 72.0 — close to the 26B-A4B at half the memory. About 7 GB at 4-bit: comfortable on a 16 GB Mac, too tight for 8 GB. Measured at ~19 tok/s on a Mac mini M6 (QAT, community run).",
+   "dl": "https://ollama.com/library/gemma4",
+   "hf": "https://huggingface.co/google/gemma-4-12B-it",
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 16384,
+    "slidingBytesPerToken": 327680,
+    "slidingWindow": 1024,
+    "source": "https://huggingface.co/google/gemma-4-12B-it/blob/main/config.json",
+    "note": "8 full layers (1 kv heads x 512) + 40 sliding layers (8 x 256, window 1024); attention_k_eq_v: K and V counted separately (a runtime that stores the shared tensor once needs half)"
+   }
+  },
+  {
+   "id": "muse-spark-open",
+   "name": "Muse Spark Open",
+   "company": "Meta",
+   "params": 816,
+   "isMoE": true,
+   "size": "816B MoE",
+   "context": 1000,
+   "license": "Muse Model License",
+   "capScore": 49,
+   "minRam": 342,
+   "tps": 31,
+   "tpsProvenance": "estimated",
+   "tags": [
+    "chat",
+    "code",
+    "reasoning",
+    "agentic",
+    "multimodal",
+    "frontier"
+   ],
+   "desc": "Meta's open-weight Muse Spark (weights 15 Oct 2026): an 816B MoE with 42B active, 1M context and text, image, video and audio input, under the Muse Model License (products must show a 'Built with Muse Spark Open' credit; API hosts above $20M revenue need a separate agreement). One 512 GB Mac Studio runs it at 2–3-bit: Hugging Face's launch post reports 21 tok/s (oQ3e, MLX) and 18 tok/s (Q2_K, llama.cpp b11671+) on an M3 Ultra, while 4-bit needs two Macs. mlx-vlm 0.7.10 adds full multimodal support, but there is still no single-Mac M5 Ultra figure. Ollama and LM Studio offer it cloud-only. Meta's official repository now requires manual approval; the ggml-org GGUF linked here is open.",
+   "dl": "https://huggingface.co/ggml-org/Muse-Spark-Open-816B-A42B-GGUF",
+   "hf": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B",
+   "activeParams": 42,
+   "tpsQuant": "oQ3e"
+  },
+  {
+   "id": "beam-10",
+   "name": "Beam 1.0",
+   "company": "Reflection AI",
+   "params": 501.3,
+   "isMoE": true,
+   "size": "501.3B MoE",
+   "context": 1000,
+   "license": "Apache 2.0",
+   "capScore": 47,
+   "minRam": 199,
+   "tps": 27,
+   "tpsProvenance": "estimated",
+   "tags": [
+    "chat",
+    "code",
+    "agentic",
+    "reasoning",
+    "frontier"
+   ],
+   "desc": "Reflection AI's first open model (Apache 2.0, weights 16 Oct 2026): a 501B text-only MoE with 23.4B active and 1M context; the card's SWE-bench Verified 81.6 does not name its harness. llama.cpp b11701+ loads it, but real weights have only been validated on CUDA, there is no MLX port, and Ollama and LM Studio offer it cloud-only. The ~3-bit GGUF (197 GB) fits a 256 GB Mac Studio with the GPU memory limit raised and 4-bit (307 GB) needs 512 GB; no Mac measurement has been published.",
+   "dl": "https://huggingface.co/unsloth/Beam-1.0-501B-A23B-GGUF",
+   "hf": "https://huggingface.co/reflection/Beam-1.0-501B-A23B",
+   "activeParams": 23.4,
+   "tpsQuant": "Q4_K_M",
+   "runtimeCaveat": "Metal unvalidated: llama.cpp b11701+ loads Beam, but no real-weight run on Apple Silicon has been published; there is no MLX port, and Ollama offers it cloud-only.",
+   "kv": {
+    "bytesPerToken": 36864,
+    "slidingBytesPerToken": 176128,
+    "slidingWindow": 512,
+    "source": "https://huggingface.co/reflection/Beam-1.0-501B-A23B/blob/main/config.json",
+    "note": "9 full layers + 43 sliding-window layers (window 512)"
+   }
+  },
+  {
+   "id": "nemotron-35-super-vl-120b-a12b",
+   "name": "Nemotron 3.5 Super VL 120B-A12B",
+   "company": "NVIDIA",
+   "params": 120,
+   "isMoE": true,
+   "size": "120B MoE",
+   "context": 1000,
+   "license": "OpenMDW",
+   "capScore": 42,
+   "minRam": 72,
+   "tps": 36,
+   "tpsProvenance": "community",
+   "tags": [
+    "chat",
+    "code",
+    "reasoning",
+    "agentic",
+    "multimodal"
+   ],
+   "desc": "NVIDIA's OpenMDW 120B Mamba-Transformer MoE with 12B active (15 Oct 2026): text, image and video in, 1M context; SWE-bench Verified 71.1 on NVIDIA's own NeMo Gym harness. Q4_K_M is ~70 GB (Ollama's nemotron-3.5-super tag is 80–90 GB), so it needs a 96–128 GB Mac; it runs in llama.cpp b11669+, Ollama and mlx-vlm 0.7.9+. Community plain-decode runs on an M5 Max measured 30.6 tok/s (mlx-vlm, NVFP4), 35.9 (llama.cpp Q4_0) and 51.8 (oMLX 4-bit), and 74.3 on a 96 GB M5 Ultra (oMLX 4-bit). Avoid NVFP4 GGUFs in llama.cpp on a Mac: Metal runs those tensors on the CPU.",
+   "dl": "https://ollama.com/library/nemotron-3.5-super",
+   "hf": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+   "activeParams": 12,
+   "tpsQuant": "Q4_0",
+   "kv": {
+    "bytesPerToken": 8192,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16/blob/main/config.json",
+    "note": "hybrid Mamba-2: attention on 8 of 88 layers; Mamba layers keep a constant state"
+   }
+  },
+  {
+   "id": "nemotron-35-bolt-74b-a9b",
+   "name": "Nemotron 3.5 Bolt 74B-A9B",
+   "company": "NVIDIA",
+   "params": 74,
+   "isMoE": true,
+   "size": "74B MoE",
+   "context": 256,
+   "license": "OpenMDW",
+   "capScore": 40,
+   "minRam": 45,
+   "tps": 64,
+   "tpsProvenance": "community",
+   "tags": [
+    "chat",
+    "code",
+    "agentic",
+    "multimodal"
+   ],
+   "desc": "NVIDIA's OpenMDW 74B MoE (9B active), compressed from Super VL, with a native 2-bit '24 GB' build (15 Oct 2026). Stock llama.cpp runs it on Metal from b11755 (PR #30699, merged 20 Oct), but NVIDIA's 24 GB GGUF runs its NVFP4 layers on the CPU, so use a Q4_K_M file; Ollama does not support it on Apple Silicon (PR #19229 is open). mlx-vlm 0.7.9+ loads it: ~43 GB at 4-bit, with community runs of 58–72 tok/s (4-/5-bit) on an M5 Max. NVIDIA's ~24 GB IQ2 checkpoint ran at ~73 tok/s on a 64 GB M5 Max in oMLX (community, custom loader).",
+   "dl": "https://huggingface.co/nativ-community/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-5bit",
+   "hf": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16",
+   "activeParams": 9,
+   "tpsQuant": "5-bit",
+   "runtimeCaveat": "Stock llama.cpp runs it from b11755, but NVIDIA's 24 GB GGUF falls back to the CPU on its NVFP4 layers (use a Q4_K_M file); Ollama does not support it on Apple Silicon (PR #19229) and stock mlx-lm cannot load it.",
+   "kv": {
+    "bytesPerToken": 8192,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16/blob/main/config.json",
+    "note": "hybrid Mamba-2: attention on 8 of 88 layers; Mamba layers keep a constant state"
+   }
+  },
+  {
+   "id": "lfm25-24b-a2b",
+   "name": "LFM2.5-24B-A2B",
+   "company": "Liquid AI",
+   "params": 24,
+   "isMoE": true,
+   "size": "24B MoE",
+   "context": 128,
+   "license": "LFM Open",
+   "capScore": 35,
+   "minRam": 17,
+   "tps": 184,
+   "tpsProvenance": "sourced",
+   "tags": [
+    "chat",
+    "code",
+    "reasoning",
+    "agentic"
+   ],
+   "desc": "Liquid AI's 24B MoE with 2.45B active (13 Oct 2026), a reasoning model built for on-device agents, 128K context. Liquid's card reports 184 tok/s on an M5 Max (llama.cpp Q4_K_M, 4K prompt) with 15 GB in use, so it is comfortable on a 24 GB Mac and tight on 16 GB. Community oMLX 4-bit runs measured 122 and 113.5 tok/s on an M5 Pro and 115.6 on an M3 Ultra. LFM Open License: free commercial use under $10M revenue; MLX needs mlx-lm 0.32.0+.",
+   "dl": "https://ollama.com/library/lfm2.5",
+   "hf": "https://huggingface.co/LiquidAI/LFM2.5-24B-A2B",
+   "activeParams": 2.45,
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 20480,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/LiquidAI/LFM2.5-24B-A2B/blob/main/config.json",
+    "note": "hybrid short-conv: attention on 10 of 40 layers; conv layers keep a constant state"
+   }
+  },
+  {
+   "id": "north-mini-code-10",
+   "name": "North Mini Code 1.0",
+   "company": "Cohere",
+   "params": 30.5,
+   "isMoE": true,
+   "size": "30.5B MoE",
+   "context": 256,
+   "license": "Apache 2.0",
+   "capScore": 36,
+   "minRam": 21,
+   "tps": 120,
+   "tpsProvenance": "community",
+   "tags": [
+    "code",
+    "agentic",
+    "reasoning"
+   ],
+   "desc": "Cohere's Apache 2.0 agentic coder (Jun 2026): a 30B MoE with 3B active and 256K context; SWE-bench Verified 67.6 on Cohere's SWE-agent v1.1.0 run. It fits a 24 GB Mac at 4-bit, and community oMLX runs measured 119.7 tok/s on an M5 Max, 69.8 on an M5 Pro and 34.2 on a base M5.",
+   "dl": "https://ollama.com/library/north-mini-code-1.0",
+   "hf": "https://huggingface.co/CohereLabs/North-Mini-Code-1.0",
+   "activeParams": 3,
+   "tpsQuant": "4-bit",
+   "kv": {
+    "bytesPerToken": 26624,
+    "slidingBytesPerToken": 73728,
+    "slidingWindow": 4096,
+    "source": "https://huggingface.co/CohereLabs/North-Mini-Code-1.0/blob/main/config.json",
+    "note": "13 full layers + 36 sliding-window layers (window 4096)"
+   }
+  },
+  {
+   "id": "minicpm-v-47-35b-a3b",
+   "name": "MiniCPM-V 4.7 35B-A3B",
+   "company": "OpenBMB",
+   "params": 35.2,
+   "isMoE": true,
+   "size": "35.2B MoE",
+   "context": 262,
+   "license": "Apache 2.0",
+   "capScore": 35,
+   "minRam": 23,
+   "tps": 100,
+   "tpsProvenance": "community",
+   "tags": [
+    "chat",
+    "multimodal",
+    "reasoning",
+    "agentic"
+   ],
+   "desc": "OpenBMB's Apache 2.0 vision-language MoE (Oct 2026): 35B total with ~3B active, image, multi-image and video input, 256K context. Q4_K_M is 21 GB plus a 1.1 GB vision projector, so it fits a 24 GB Mac; it runs in llama.cpp b11551+ (an image-grounding fix, PR #30510, was still open on 24 Oct), mlx-vlm 0.7.9+ (0.7.8 added it; 0.7.9 fixed its vision path with quantized embeddings) and OpenBMB's Ollama namespace. Community oMLX runs measured 100.2 tok/s on an M5 Max (MXFP4), 86.9 on an M4 Max (MXFP4), 75–82 on an M4 Pro (oQ4e; 48.2 at 5-bit) and 56.6 on an M5 Pro (MXFP4).",
+   "dl": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
+   "hf": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B",
+   "activeParams": 3,
+   "tpsQuant": "MXFP4",
+   "kv": {
+    "bytesPerToken": 20480,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B/blob/main/config.json",
+    "note": "hybrid: full attention on 10 of 40 layers; Gated DeltaNet layers keep a constant state"
+   }
+  },
+  {
+   "id": "mistral-medium-35",
+   "name": "Mistral Medium 3.5",
+   "company": "Mistral",
+   "params": 128,
+   "isMoE": false,
+   "size": "128B",
+   "context": 256,
+   "license": "Mistral Modified MIT",
+   "capScore": 43,
+   "minRam": 77,
+   "tps": 7,
+   "tpsProvenance": "estimated",
+   "tags": [
+    "chat",
+    "code",
+    "reasoning",
+    "agentic",
+    "multimodal"
+   ],
+   "desc": "Mistral's dense 128B (Apr 2026) with image input, 256K context and configurable reasoning; self-reported SWE-bench Verified 77.6 (harness not stated). Its modified MIT licence voids all rights for companies above $20M monthly revenue. Q4_K_M is 75 GB, so it needs a 96–128 GB Mac; Apple's MLX research post reports 7.7 tok/s on an M5 Ultra and 4.95 on an M3 Ultra at native FP8 (8K context), and builds should postdate 1 May, when the YaRN config was fixed.",
+   "dl": "https://ollama.com/library/mistral-medium-3.5",
+   "hf": "https://huggingface.co/mistralai/Mistral-Medium-3.5-128B",
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 360448,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/mistralai/Mistral-Medium-3.5-128B/blob/main/config.json",
+    "note": "GQA on all 88 layers (8 kv heads x 128)"
+   }
+  },
+  {
+   "id": "ternary-bonsai-2-27b",
+   "name": "Ternary Bonsai 2 27B",
+   "company": "Prism ML",
+   "params": 27.36,
+   "isMoE": false,
+   "size": "27.36B",
+   "context": 262,
+   "license": "Apache 2.0",
+   "capScore": 37,
+   "minRam": 9,
+   "tps": 47,
+   "tpsProvenance": "sourced",
+   "tags": [
+    "chat",
+    "reasoning",
+    "code",
+    "multimodal",
+    "small"
+   ],
+   "desc": "Prism ML's ternary (1.58-bit) rebuild of Qwen3.8-27B (Sep 2026, Apache 2.0): ~7 GB, image input, 262K context. It keeps 98% of the base model's average on Prism's 14-benchmark suite but drops on agentic coding (SWE-bench Verified 60.8 vs 80.6 on Prism's scaffold). Ternary decoding is kernel-bound, so the index quotes measured figures only: the vendor's 46.8 tok/s on an M5 Max and 28.1 on an M5 Pro (PrismML llama.cpp fork, PQ2_0), and community runs of 34.5 on an M4 Max and 20.5 on an M4 Pro (same fork) and 43.4 on an M5 Max and 13.3 on an M6 (MLX ternary pack, oMLX); Ollama's bonsai-2:27b ships the 8.3 GB Q2_0 pack. PrismML's Q2_0 GGUF now loads in stock llama.cpp b11556+, besides the PrismML fork.",
+   "dl": "https://ollama.com/library/bonsai-2",
+   "hf": "https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf",
+   "tpsQuant": "PQ2_0",
+   "tpsChip": "M5 Max",
+   "kv": {
+    "bytesPerToken": 65536,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-mlx-2bit/blob/main/config.json",
+    "note": "config.json read from the same org's prism-ml/Ternary-Bonsai-2-27B-mlx-2bit (same architecture; the card repo has none). hybrid: full attention on 16 of 64 layers; Gated DeltaNet layers keep a constant state"
+   }
+  },
+  {
+   "id": "kolibri-1",
+   "name": "Kolibri-1",
+   "company": "Aleph Alpha",
+   "params": 78.1,
+   "isMoE": true,
+   "size": "78.1B MoE",
+   "context": 262,
+   "license": "Apache 2.0",
+   "capScore": 36,
+   "minRam": 50,
+   "tps": 75,
+   "tpsProvenance": "estimated",
+   "tags": [
+    "chat",
+    "code",
+    "reasoning",
+    "agentic"
+   ],
+   "desc": "Aleph Alpha's Apache 2.0 German/English MoE (3 Oct 2026): 78B total, 3.5B active, 256K native context (1M only by extrapolation), with reasoning modes and tool calling. Q4_K_M is ~47 GB, so it needs a 64 GB Mac, and a 3-bit MLX build (~35 GB) fits 48 GB; use llama.cpp b11709+ with GGUFs made by the new converter, or mlx-vlm 0.7.8+ (PR #2423; mlx-lm support, PR #1945, is still open). Community MLX runs measured 52–56 tok/s on an M1 Max (4-bit, bundled loader) and 78.9 on an M5 Max (8-bit, oMLX).",
+   "dl": "https://huggingface.co/Aleph-Alpha/Kolibri-1",
+   "hf": "https://huggingface.co/Aleph-Alpha/Kolibri-1",
+   "activeParams": 3.46,
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 20480,
+    "slidingBytesPerToken": 81920,
+    "slidingWindow": 513,
+    "source": "https://huggingface.co/Aleph-Alpha/Kolibri-1/blob/main/config.json",
+    "note": "10 full layers + 40 sliding-window layers (window 513)"
+   }
+  },
+  {
+   "id": "ling-31-flash",
+   "name": "Ling-3.1-flash",
+   "company": "Ant Group",
+   "params": 560,
+   "isMoE": true,
+   "size": "560B MoE",
+   "context": 262,
+   "license": "MIT",
+   "capScore": 47,
+   "minRam": 360,
+   "tps": 27,
+   "tpsProvenance": "estimated",
+   "tags": [
+    "chat",
+    "code",
+    "reasoning",
+    "agentic",
+    "frontier"
+   ],
+   "desc": "Ant Group's MIT-licensed 560B hybrid-linear MoE (13 Oct 2026; the 27 Oct '1019' checkpoint listed here lifts its Artificial Analysis Intelligence Index from 41 to 44): 25B active (KDA + MLA layers, small KV cache), 262K context; its SWE-bench Pro 68.7 is on Ant's own LingCode scaffold. Upstream llama.cpp runs it (bailingmoe3), but Q4_K_M is 358 GB, so it needs a 512 GB Mac Studio; a 2-bit 219 GB build might squeeze onto 256 GB with the GPU limit raised, untested. Public MLX builds (oQ2e–oQ4e) have existed since 27 Oct, and oMLX 0.7.3 loads the FP8 original: its release notes report 18.8 tok/s on an M3 Ultra (oQ4, 4K context, MTP off).",
+   "dl": "https://huggingface.co/bartowski/Ling-3.1-flash-1019-GGUF",
+   "hf": "https://huggingface.co/inclusionAI/Ling-3.1-flash-1019",
+   "activeParams": 25,
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 10368,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/inclusionAI/Ling-3.1-flash-1019/blob/main/config.json",
+    "note": "MLA on 9 of 72 layers (every 8th, per modeling_bailing_moe_v3.py); the rest are Kimi Delta Attention (linear, constant state)"
+   }
+  },
+  {
+   "id": "minimax-m3",
+   "name": "MiniMax-M3",
+   "company": "MiniMax",
+   "params": 428,
+   "isMoE": true,
+   "size": "428B MoE",
+   "context": 1000,
+   "license": "MiniMax Community",
+   "capScore": 48,
+   "minRam": 162,
+   "tps": 42,
+   "tpsProvenance": "estimated",
+   "tags": [
+    "chat",
+    "code",
+    "reasoning",
+    "agentic",
+    "multimodal",
+    "frontier"
+   ],
+   "desc": "MiniMax's 428B MoE (23B active, Jun 2026) with sparse attention, image and video input and a 1M window (512K guaranteed); SWE-bench Verified 80.5 on a Claude Code scaffold. The MiniMax Community License is non-commercial by default: commercial use needs a 'Built with MiniMax M3' credit and notice, plus written approval above $20M revenue. 3-bit GGUFs (~160 GB) fit a 192–256 GB Mac Studio and 4-bit needs 512 GB; a community oMLX run measured 28.9 tok/s at 4-bit on an M3 Ultra (1k context), and mlx-lm 0.32.0+ is text-only.",
+   "dl": "https://huggingface.co/bartowski/MiniMax-M3-GGUF",
+   "hf": "https://huggingface.co/MiniMaxAI/MiniMax-M3",
+   "activeParams": 23,
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 122880,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/MiniMaxAI/MiniMax-M3/blob/main/config.json",
+    "note": "GQA on all 60 layers (4 kv heads x 128)"
+   }
+  },
+  {
+   "id": "granite-42-30b",
+   "name": "Granite 4.2 30B",
+   "company": "IBM",
+   "params": 29.28,
+   "isMoE": false,
+   "size": "29.28B",
+   "context": 128,
+   "license": "Apache 2.0",
+   "capScore": 31,
+   "minRam": 20,
+   "tps": 28,
+   "tpsProvenance": "estimated",
+   "tags": [
+    "chat",
+    "code",
+    "reasoning",
+    "agentic"
+   ],
+   "desc": "IBM's Apache 2.0 dense 29B reasoning model (Aug 2026) with full, non-thinking and low-effort modes and 128K context; SWE-bench Verified 57.0 on IBM's harness. IBM ships its own GGUF and MLX builds, and Q4_K_M is ~18 GB, so it fits a 24 GB Mac (Ollama: granite4.2:30b).",
+   "dl": "https://ollama.com/library/granite4.2",
+   "hf": "https://huggingface.co/ibm-granite/granite-4.2-30b",
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 262144,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/ibm-granite/granite-4.2-30b/blob/main/config.json",
+    "note": "GQA on all 64 layers (8 kv heads x 128)"
+   }
+  },
+  {
+   "id": "granite-42-8b",
+   "name": "Granite 4.2 8B",
+   "company": "IBM",
+   "params": 8.79,
+   "isMoE": false,
+   "size": "8.79B",
+   "context": 128,
+   "license": "Apache 2.0",
+   "capScore": 16,
+   "minRam": 8,
+   "tps": 84,
+   "tpsProvenance": "estimated",
+   "tags": [
+    "chat",
+    "code",
+    "reasoning",
+    "small"
+   ],
+   "desc": "IBM's Apache 2.0 dense 8.8B reasoning model (Aug 2026) with 128K context and IBM's own GGUF and MLX builds. About 5.4 GB at Q4_K_M, so it runs on an 8 GB Mac (Ollama: granite4.2:8b).",
+   "dl": "https://ollama.com/library/granite4.2",
+   "hf": "https://huggingface.co/ibm-granite/granite-4.2-8b",
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 163840,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/ibm-granite/granite-4.2-8b/blob/main/config.json",
+    "note": "GQA on all 40 layers (8 kv heads x 128)"
+   }
+  },
+  {
+   "id": "mellum21-12b-a25b-thinking",
+   "name": "Mellum2.1-12B-A2.5B-Thinking",
+   "company": "JetBrains",
+   "params": 12.15,
+   "isMoE": true,
+   "size": "12.15B MoE",
+   "context": 128,
+   "license": "Apache 2.0",
+   "capScore": 18,
+   "minRam": 10,
+   "tps": 154,
+   "tpsProvenance": "estimated",
+   "tags": [
+    "code",
+    "agentic",
+    "reasoning",
+    "small"
+   ],
+   "desc": "JetBrains' Apache 2.0 coding-agent MoE (8 Oct 2026): 12B total, 2.5B active, a thinking model with 128K context; SWE-bench Verified 47.0 on JetBrains' Pi harness. Q4_K_M is 8 GB, so it fits a 16 GB Mac (a community run measured about 50 tok/s on a base M4 Mac mini); on Metal use llama.cpp b11681+, as older builds return NaN with k-quants. No Ollama library tag yet.",
+   "dl": "https://huggingface.co/JetBrains/Mellum2.1-12B-A2.5B-Thinking-GGUF",
+   "hf": "https://huggingface.co/JetBrains/Mellum2.1-12B-A2.5B-Thinking",
+   "activeParams": 2.5,
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 14336,
+    "slidingBytesPerToken": 43008,
+    "slidingWindow": 1024,
+    "source": "https://huggingface.co/JetBrains/Mellum2.1-12B-A2.5B-Thinking/blob/main/config.json",
+    "note": "7 full layers + 21 sliding-window layers (window 1024)"
+   }
+  },
+  {
+   "id": "mimo-v26-distill-qwen-9b",
+   "name": "MiMo-V2.6-Distill-Qwen-9B",
+   "company": "Xiaomi",
+   "params": 9.41,
+   "isMoE": false,
+   "size": "9.41B",
+   "context": 262,
+   "license": "MIT",
+   "capScore": 21,
+   "minRam": 8,
+   "tps": 79,
+   "tpsProvenance": "estimated",
+   "tags": [
+    "code",
+    "agentic",
+    "reasoning",
+    "multimodal",
+    "small"
+   ],
+   "desc": "Xiaomi's MIT-licensed 9B distillation of MiMo-V2.6 onto Qwen3.5-9B (21 Sep 2026), released as a research SFT checkpoint for agentic RL rather than a polished chat model; vendor-reported SWE-bench Pro 44.6 on Xiaomi's scaffold. 5.8 GB at Q4_K_M, so it runs on an 8–16 GB Mac; use the ggml-org GGUF or a patched chat template. Ollama runs it as mimo-v2.6:9b (library model since Ollama 0.40.15).",
+   "dl": "https://huggingface.co/bartowski/MiMo-V2.6-Distill-Qwen-9B-GGUF",
+   "hf": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 32768,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B/blob/main/config.json",
+    "note": "hybrid: full attention on 8 of 32 layers; Gated DeltaNet layers keep a constant state"
+   }
+  },
+  {
+   "id": "minimax-m27",
+   "name": "MiniMax-M2.7",
+   "company": "MiniMax",
+   "params": 228.7,
+   "isMoE": true,
+   "size": "228.7B MoE",
+   "context": 200,
+   "license": "MiniMax Non-Commercial",
+   "capScore": 42,
+   "minRam": 82,
+   "tps": 45,
+   "tpsProvenance": "estimated",
+   "tags": [
+    "chat",
+    "code",
+    "agentic",
+    "reasoning"
+   ],
+   "desc": "MiniMax's 229B MoE successor to M2.5 (Apr 2026), 10B active per the identical MiniMax-M2 config, under a NON-commercial licence: personal and self-hosted use is allowed, commercial use needs written authorization. Vendor-reported SWE-bench Pro 56.2 (harness not stated). The ~3-bit GGUF (80 GB) fits a 96–128 GB Mac and 4-bit (~140 GB) needs 192 GB; Ollama's official tag is cloud-only.",
+   "dl": "https://huggingface.co/unsloth/MiniMax-M2.7-GGUF",
+   "hf": "https://huggingface.co/MiniMaxAI/MiniMax-M2.7",
+   "activeParams": 10,
+   "tpsQuant": "IQ3_XXS",
+   "kv": {
+    "bytesPerToken": 253952,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/MiniMaxAI/MiniMax-M2.7/blob/main/config.json",
+    "note": "GQA on all 62 layers (8 kv heads x 128)"
+   }
+  },
+  {
+   "id": "kimi-k27-code",
+   "name": "Kimi K2.7 Code",
+   "company": "Moonshot AI",
+   "params": 1000,
+   "isMoE": true,
+   "size": "1T MoE",
+   "context": 256,
+   "license": "Modified MIT",
+   "capScore": 48,
+   "minRam": 421,
+   "tps": 27,
+   "tpsProvenance": "estimated",
+   "tags": [
+    "code",
+    "agentic",
+    "reasoning",
+    "multimodal",
+    "frontier"
+   ],
+   "desc": "Moonshot's coding-focused update to Kimi K2.6 (Jun 2026, Modified MIT): a 1T MoE with 32B active, 256K context and image input; no SWE-bench figure is published. It fits only a 512 GB Mac Studio, at ~3–3.6-bit (419–460 GB); the native INT4 release (~595 GB) fits no Mac.",
+   "dl": "https://huggingface.co/unsloth/Kimi-K2.7-Code-GGUF",
+   "hf": "https://huggingface.co/moonshotai/Kimi-K2.7-Code",
+   "activeParams": 32,
+   "tpsQuant": "IQ3_S",
+   "kv": {
+    "bytesPerToken": 70272,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/moonshotai/Kimi-K2.7-Code/blob/main/config.json",
+    "note": "MLA on all 61 layers (kv_lora_rank 512 + rope 64); runtimes that expand MLA to per-head K/V use far more"
+   }
+  },
+  {
+   "id": "step-5-preview",
+   "name": "Step 5 Preview",
+   "company": "StepFun",
+   "params": 600,
+   "isMoE": true,
+   "size": "600B MoE",
+   "context": 1000,
+   "license": "StepFun Model License",
+   "capScore": 49,
+   "minRam": 261,
+   "tps": null,
+   "tpsProvenance": null,
+   "tags": [
+    "chat",
+    "reasoning",
+    "agentic",
+    "multimodal",
+    "frontier"
+   ],
+   "desc": "StepFun's 600B MoE (27B active) open-weight preview, licensed 15 Oct 2026 under the StepFun Model License (device makers and API hosts above $20M need a separate licence): text and image in, 1M context, Artificial Analysis Intelligence Index 44. No Mac runtime yet: upstream llama.cpp and MLX don't support step5_vl, and the community GGUFs need CUDA-only forks. Even 3-bit (~259 GB) would need a 512 GB Mac.",
+   "dl": "https://huggingface.co/stepfun-ai/Step-5-Preview",
+   "hf": "https://huggingface.co/stepfun-ai/Step-5-Preview",
+   "activeParams": 27,
+   "noRuntime": true,
+   "noRuntimeReason": "no Metal-validated llama.cpp or MLX runtime (step5_vl is unsupported upstream; the community GGUFs need CUDA-only forks)",
+   "kv": {
+    "bytesPerToken": 70656,
+    "slidingBytesPerToken": 211968,
+    "slidingWindow": 512,
+    "source": "https://huggingface.co/stepfun-ai/Step-5-Preview/blob/main/config.json",
+    "note": "23 full layers + 69 sliding-window layers (window 512)"
+   }
+  },
+  {
+   "id": "ternary-bonsai-2-9b",
+   "name": "Ternary Bonsai 2 9B",
+   "company": "Prism ML",
+   "params": 9.41,
+   "isMoE": false,
+   "size": "9.41B",
+   "context": 262,
+   "license": "Apache 2.0",
+   "capScore": 16,
+   "minRam": 5,
+   "tps": 77,
+   "tpsProvenance": "sourced",
+   "tags": [
+    "chat",
+    "reasoning",
+    "multimodal",
+    "small"
+   ],
+   "desc": "Prism ML's ternary Qwen3.5-9B with vision (15 Oct 2026, Apache 2.0): 2.4 GB plus a 0.6 GB vision projector, 262K context. Ternary decoding is kernel-bound, so the index quotes measured figures only: 76.5 tok/s on an M5 Pro (vendor, PrismML llama.cpp fork, PQ2_0, tg128) and 40.2 on a 16 GB Mac mini M6 (community, MLX ternary pack, oMLX). Ollama's bonsai-2:9b (3.2 GB) uses the Q2_0 pack.",
+   "dl": "https://ollama.com/library/bonsai-2",
+   "hf": "https://huggingface.co/prism-ml/Ternary-Bonsai-2-9B-gguf",
+   "tpsQuant": "PQ2_0",
+   "tpsChip": "M5 Pro",
+   "kv": {
+    "bytesPerToken": 32768,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/prism-ml/Ternary-Bonsai-2-9B-mlx-2bit/blob/main/config.json",
+    "note": "config.json read from the same org's prism-ml/Ternary-Bonsai-2-9B-mlx-2bit (same architecture; the card repo has none). hybrid: full attention on 8 of 32 layers; Gated DeltaNet layers keep a constant state"
+   }
+  },
+  {
+   "id": "recursive-flint",
+   "name": "Recursive Flint",
+   "company": "Recursive",
+   "params": 39.8,
+   "isMoE": true,
+   "size": "39.8B MoE",
+   "context": 262,
+   "license": "Apache 2.0",
+   "capScore": 37,
+   "minRam": 20,
+   "tps": 123,
+   "tpsProvenance": "community",
+   "tags": [
+    "code",
+    "agentic",
+    "reasoning"
+   ],
+   "desc": "Recursive's Apache 2.0 coding-agent MoE (21 Oct 2026): 39.8B total, ~2.5B active, 262K context, text only, always reasons. Its card reports SWE-bench Verified 74.2 and Terminal-Bench 2.1 54.9 (its SWE-bench Pro v2 89.7 is an internal mini-swe-agent run, not comparable to SEAL's); the index's capability figure is estimated from these vendor coding benchmarks only. Stock llama.cpp b11803+, Ollama (flint:40b) and LM Studio run it, though llama.cpp's expert-scaling workaround costs 10–30% for now and issue #31000 (NVFP4 tool calls) is open. A ~18 GB 3-bit build fits a 24 GB Mac; community llama.cpp runs measured 129.6 tok/s on a full 40-core M5 Max (b11871), 92.4 on an M5 Pro and 79.6 on an M4 Pro (Q4_1).",
+   "dl": "https://ollama.com/library/flint",
+   "hf": "https://huggingface.co/RecursiveSI/flint",
+   "activeParams": 2.5,
+   "tpsQuant": "4-bit",
+   "kv": {
+    "bytesPerToken": 28672,
+    "slidingBytesPerToken": 71680,
+    "slidingWindow": 513,
+    "source": "https://huggingface.co/RecursiveSI/flint/blob/main/config.json",
+    "note": "14 full layers + 35 sliding-window layers (window 513)"
+   }
+  },
+  {
+   "id": "nemotron-35-bolt-e4b",
+   "name": "Nemotron 3.5 Bolt E4B",
+   "company": "NVIDIA",
+   "params": 4,
+   "isMoE": false,
+   "size": "4B",
+   "context": 64,
+   "license": "OpenMDW",
+   "capScore": 17,
+   "minRam": 6,
+   "tps": 161,
+   "tpsProvenance": "estimated",
+   "tags": [
+    "chat",
+    "agentic",
+    "code",
+    "small"
+   ],
+   "desc": "NVIDIA's OpenMDW-licensed edge model (23 Oct 2026), RL post-trained from Gemma 4 E4B for multi-turn tool use and instruction following: 8B weights, 4B effective, 64K context per NVIDIA. '4GB' is NVIDIA's VRAM target; the official Q4_K_M file is 6.18 GB, and 3–4-bit builds of ~4.2 GB fit an 8 GB Mac. Ollama runs it on Apple Silicon as nemotron-3.5-bolt:e4b (the untagged name is the 74B model). A community MLX run measured 55 tok/s at 6-bit on a 36 GB M3 Max (the 4-bit build reached 73, but its quantizer reports only 71.7% top-1 agreement with BF16), and a community oMLX run measured 46 at 8-bit on an M5 Pro.",
+   "dl": "https://ollama.com/library/nemotron-3.5-bolt:e4b",
+   "hf": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16",
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 16384,
+    "slidingBytesPerToken": 40960,
+    "slidingWindow": 512,
+    "source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16/blob/main/config.json",
+    "note": "config.json of nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16, the base checkpoint the 4GB quant names (that repo has none). 4 full layers (2 kv heads x 512) + 20 sliding layers (2 x 256, window 512); the last 18 layers share earlier layers' KV and store none"
+   }
+  },
+  {
+   "id": "minimax-m31-flash",
+   "name": "MiniMax-M3.1-Flash",
+   "company": "MiniMax",
+   "params": 428,
+   "isMoE": true,
+   "size": "428B MoE",
+   "context": 1000,
+   "license": "MiniMax Community",
+   "capScore": 48,
+   "minRam": 189,
+   "tps": 35,
+   "tpsProvenance": "community",
+   "tags": [
+    "chat",
+    "code",
+    "reasoning",
+    "agentic",
+    "multimodal",
+    "frontier"
+   ],
+   "desc": "MiniMax's 428B MoE (23B active), weights published 23 Oct 2026: text, image and video in, 1M context, shipped quantization-aware as ~250 GB of NVFP4/MXFP8 weights with a DSpark draft head. The MiniMax Community License is non-commercial by default: commercial use needs a 'Built with MiniMax M3.1-Flash' credit and notice, plus written approval above $20M revenue. Card figures are agentic, e.g. DeepSWE v1.1 73.7 (mini-SWE-agent). 3-bit MLX builds (187–196 GB) need a 256 GB Mac Studio in practice; community oMLX runs measured 34.5–36.8 tok/s on 256 GB M5 Ultras and 25.3–25.9 on a 256 GB M3 Ultra (oQ3e, MTP off). llama.cpp handles GGUFs of the official checkpoint from b11861 (issue #31063 fixed 24 Oct). Full llama.cpp support for its sparse-attention layers landed in b12420 (PR #32301, 15 Nov 2026); mlx-vlm 0.7.11+ adds vision, and Ollama is cloud-only.",
+   "dl": "https://huggingface.co/mlx-community/MiniMax-M3.1-Flash-Text-3bit",
+   "hf": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash",
+   "activeParams": 23,
+   "tpsQuant": "oQ3e",
+   "kv": {
+    "bytesPerToken": 122880,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash/blob/main/config.json",
+    "note": "GQA on all 60 layers (4 kv heads x 128)"
+   }
+  },
+  {
+   "id": "raon-1-mini-preview",
+   "name": "Raon-1 mini preview",
+   "company": "KRAFTON",
+   "params": 28.8,
+   "isMoE": true,
+   "size": "28.8B MoE",
+   "context": 262,
+   "license": "Apache 2.0",
+   "capScore": 34,
+   "minRam": 18,
+   "tps": 123,
+   "tpsProvenance": "estimated",
+   "tags": [
+    "chat",
+    "code",
+    "reasoning",
+    "agentic"
+   ],
+   "desc": "KRAFTON's Apache 2.0 preview MoE trained from scratch (21 Oct 2026): 28.8B total, 4.3B active, 262K context, text only, Korean-first across seven languages, thinking mode by default. KRAFTON's card (preview, vendor-run, GPT judge) reports GPQA Diamond 84.3, LiveCodeBench v6 81.6 and SWE-bench Verified 70.8 on mini-SWE-agent, with MMLU-Pro 76.5 below its Qwen 3.6 and Gemma 4 comparators. Official GGUFs start at 16.1 GB (IQ4_XS), so it targets 24 GB Macs. It runs in oMLX 0.7.3+ and mlx-vlm 0.7.12+ without remote code (upstream llama.cpp support is KRAFTON's open PR #32176), and community oMLX runs measured 114–129 tok/s on an M4 Max (MTP off); specs may change before the final release.",
+   "dl": "https://huggingface.co/KRAFTON/Raon-1-mini-preview-gguf",
+   "hf": "https://huggingface.co/KRAFTON/Raon-1-mini-preview",
+   "activeParams": 4.3,
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 28800,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/KRAFTON/Raon-1-mini-preview/blob/main/config.json",
+    "note": "MLA on all 25 layers (kv_lora_rank 512 + rope 64); runtimes that expand MLA to per-head K/V use far more"
+   }
+  },
+  {
+   "id": "spark-x26-4b",
+   "name": "Spark-X2.6-4B",
+   "company": "SparkLLM (XHToken)",
+   "params": 4.11,
+   "isMoE": false,
+   "size": "4.11B",
+   "context": 1000,
+   "license": "Apache 2.0",
+   "capScore": 20,
+   "minRam": 4,
+   "tps": 102,
+   "tpsProvenance": "community",
+   "tags": [
+    "chat",
+    "code",
+    "agentic",
+    "small"
+   ],
+   "desc": "SparkLLM's (XHToken) Apache 2.0 4.1B dense on-device agent model (21 Oct 2026): 1M context, thinking levels none/low/high. Its card's vendor-run table claims SWE-bench Verified 62.8 and GPQA Diamond 77.1, figures not independently reproduced, with no scaffold stated. Stock llama.cpp, mlx-lm 0.32+ and LM Studio run it; a 4-bit build is ~2.3–2.6 GB, but Ollama's only tag is the 8.2 GB full-precision file. SparkLLM's card lists 76 tok/s decode on an M5 Pro (llama.cpp Q4_K_M, 4K context).",
+   "dl": "https://huggingface.co/XHToken/Spark-X2.6-4B-GGUF",
+   "hf": "https://huggingface.co/XHToken/Spark-X2.6-4B",
+   "tpsQuant": "oQ5e",
+   "kv": {
+    "bytesPerToken": 36864,
+    "slidingBytesPerToken": 110592,
+    "slidingWindow": 512,
+    "source": "https://huggingface.co/XHToken/Spark-X2.6-4B/blob/main/config.json",
+    "note": "9 full layers + 27 sliding-window layers (window 512)"
+   }
+  },
+  {
+   "id": "nanbeige43-33b",
+   "name": "Nanbeige4.3-33B",
+   "company": "Nanbeige",
+   "params": 33.1,
+   "isMoE": false,
+   "size": "33.1B",
+   "context": 512,
+   "license": "Apache 2.0",
+   "capScore": 46,
+   "minRam": 17,
+   "tps": 25,
+   "tpsProvenance": "community",
+   "tags": [
+    "chat",
+    "code",
+    "reasoning",
+    "agentic"
+   ],
+   "desc": "Nanbeige's Apache 2.0 dense 33.1B model (24 Oct 2026), 512K context. Artificial Analysis ranks it level with Qwen3.8-27B at the top of its small open models. Vendor-run card: Terminal-Bench 2.1 80.9, SWE-Bench Pro 60.3 (mini-swe-agent, not Scale SEAL), GPQA Diamond 89.5. IQ3_XXS is 14.5 GB and Q4_K_M 20.8 GB, so it targets 24 GB Macs; stock llama.cpp runs it (Llama architecture), and community oMLX runs measured ~25–27 tok/s on an M5 Max at 4-bit.",
+   "dl": "https://huggingface.co/bartowski/Nanbeige_Nanbeige4.3-33B-GGUF",
+   "hf": "https://huggingface.co/Nanbeige/Nanbeige4.3-33B",
+   "tpsQuant": "oQ4e",
+   "kv": {
+    "bytesPerToken": 212992,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/Nanbeige/Nanbeige4.3-33B/blob/main/config.json",
+    "note": "GQA on all 52 layers (8 kv heads x 128)"
+   }
+  },
+  {
+   "id": "ripple-65b-preview",
+   "name": "Ripple-65B Preview",
+   "company": "Ricursive Intelligence",
+   "params": 64.8,
+   "isMoE": false,
+   "size": "64.8B",
+   "context": 1000,
+   "license": "Apache 2.0",
+   "capScore": 42,
+   "minRam": 33,
+   "tps": 13,
+   "tpsProvenance": "estimated",
+   "tags": [
+    "chat",
+    "code",
+    "reasoning",
+    "agentic"
+   ],
+   "desc": "Ricursive Intelligence's Apache 2.0 dense 65B preview (4 Nov 2026), trained from scratch, 1M context. Self-reported card: SWE-bench Verified 76.5 (OpenCode harness), Terminal-Bench 2.1 80.5, GPQA Diamond 85.2. Q3_K_M is 31 GB and Q4_K_M 38.8 GB, so it needs a 48–64 GB Mac; stock llama.cpp b12167+ and Ollama (ripple-preview:65b) run it, while its MLX builds still need a bundled model file (community runs: ~17–23 tok/s on M3/M5 Ultra at 4-bit). Not related to Recursive, the maker of Flint.",
+   "dl": "https://ollama.com/library/ripple-preview",
+   "hf": "https://huggingface.co/ricursiveAI/Ripple-65B-Preview",
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 65536,
+    "slidingBytesPerToken": 262144,
+    "slidingWindow": 1024,
+    "source": "https://huggingface.co/ricursiveAI/Ripple-65B-Preview/blob/main/config.json",
+    "note": "16 full layers + 64 sliding-window layers (window 1024)"
+   }
+  },
+  {
+   "id": "mistral-large-4",
+   "name": "Mistral Large 4",
+   "company": "Mistral",
+   "params": 1050,
+   "isMoE": true,
+   "size": "1.05T MoE",
+   "context": 1000,
+   "license": "Mistral Ecosystem Open-Weight",
+   "capScore": 45,
+   "minRam": 383,
+   "tps": 21,
+   "tpsProvenance": "estimated",
+   "tags": [
+    "chat",
+    "code",
+    "reasoning",
+    "agentic",
+    "multimodal",
+    "frontier"
+   ],
+   "desc": "Mistral's ~1T MoE (49B active, 52B with embeddings), weights 29 Oct 2026: 1M context, image input, under the new Mistral Ecosystem Open-Weight License (an MIT-style grant, but Model-as-a-Service operators need a separate commercial licence; internal use and products that embed the model are exempt). Q2_K is 381 GB, so it needs a 512 GB Mac Studio: Hugging Face's launch post reports ~15 tok/s generation on a 512 GB M3 Ultra with llama.cpp. llama.cpp supports it from b11998; stock mlx-lm does not yet (PR #2018) but mlx-vlm 0.7.12 does, and Ollama is cloud-only.",
+   "dl": "https://huggingface.co/ggml-org/Mistral-Large-4-1T-A52B-GGUF",
+   "hf": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B",
+   "activeParams": 49,
+   "tpsQuant": "3.0 bpw",
+   "kv": {
+    "bytesPerToken": 72576,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/blob/main/config.json",
+    "note": "MLA (512+64); 9 of 72 layers reuse another layer's latent (kv_source_layers), so 63 store one; indexer keys not counted"
+   }
+  },
+  {
+   "id": "inkling-2-small",
+   "name": "Inkling 2 Small",
+   "company": "Thinking Machines",
+   "params": 594,
+   "isMoE": true,
+   "size": "594B MoE",
+   "context": 1000,
+   "license": "Apache 2.0",
+   "capScore": 48,
+   "minRam": 228,
+   "tps": 36,
+   "tpsProvenance": "estimated",
+   "tags": [
+    "chat",
+    "code",
+    "reasoning",
+    "agentic",
+    "multimodal",
+    "frontier"
+   ],
+   "desc": "Thinking Machines' Apache 2.0 594B MoE (17B active), weights 12 Nov 2026: text and image in, 1M context, trained natively in NVFP4. Card: Terminal-Bench 2.1 81.3, GPQA Diamond 93.0, SWE-bench Multilingual 81.2; Artificial Analysis lists it among the strongest open models. UD-IQ3_XXS is 226 GB (a 256 GB Mac Studio, tight); 4-bit builds need 512 GB. oMLX 0.8.0 (18 Nov) runs it, with Lightning MTP on by default. No plain-decode speed on a released Mac runtime yet: the oMLX developer's 23.3 tok/s on an M3 Ultra (4K context, MTP off) came from a main-branch build before that release, a figure the index does not list.",
+   "dl": "https://huggingface.co/unsloth/Inkling-2-Small-GGUF",
+   "hf": "https://huggingface.co/thinkingmachines/Inkling-2-Small",
+   "activeParams": 17,
+   "tpsQuant": "Q4_K_M",
+   "runtimeCaveat": "Runs on llama.cpp b12406+ (PR #32217) and oMLX 0.8.0 (18 Nov 2026, PR #5229), but no plain-decode Mac run on a released runtime is in the index yet; stock mlx-lm cannot load it (#2061).",
+   "kv": {
+    "bytesPerToken": 32768,
+    "slidingBytesPerToken": 163840,
+    "slidingWindow": 1024,
+    "source": "https://huggingface.co/thinkingmachines/Inkling-2-Small/blob/main/config.json",
+    "note": "8 global layers + 40 sliding-window layers (window 1024); short-conv state constant"
+   }
+  },
+  {
+   "id": "kimi-k31-pro",
+   "name": "Kimi K3.1 Pro",
+   "company": "Moonshot AI",
+   "params": 2800,
+   "isMoE": true,
+   "size": "2.8T MoE",
+   "context": 1000,
+   "license": "Moonshot Custom",
+   "capScore": 50,
+   "minRam": 1563,
+   "tps": null,
+   "tpsProvenance": null,
+   "tags": [
+    "chat",
+    "code",
+    "reasoning",
+    "agentic",
+    "frontier",
+    "multimodal"
+   ],
+   "desc": "Moonshot's 2.8T MoE (104B active), weights 2 Nov 2026: text and image in, 1M context, shipped as QAT MXFP4 (1.56 TB), under a custom licence with the same clauses as Kimi K3's. Artificial Analysis ranks it the strongest open model. Server-class: even the 1-bit GGUF (593 GB) exceeds a 512 GB Mac.",
+   "dl": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
+   "hf": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
+   "activeParams": 104,
+   "kv": {
+    "bytesPerToken": 27648,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/main/config.json",
+    "note": "MLA on 24 of 93 layers (kv_lora_rank 512 + rope 64); the other 69 are Kimi Delta Attention (linear, constant state); DSA indexer keys not counted"
+   }
+  },
+  {
+   "id": "lfm3-17b",
+   "name": "LFM3-1.7B",
+   "company": "Liquid AI",
+   "params": 1.73,
+   "isMoE": false,
+   "size": "1.73B",
+   "context": 256,
+   "license": "LFM Open",
+   "capScore": 17,
+   "minRam": 3,
+   "tps": 285,
+   "tpsProvenance": "estimated",
+   "tags": [
+    "chat",
+    "agentic",
+    "small"
+   ],
+   "desc": "Liquid AI's 1.7B tri-hybrid model (27 Oct 2026, LFM Open License v1.0), ~1 GB at 4-bit, reasoning on by default. Card: SWE-bench Verified 43.4 (OpenCode), IFEval 96.7, GPQA Diamond 63.4. llama.cpp b11960+ and Ollama (lfm3:1.7b) run it, and on MLX it runs through mlx-vlm 0.7.11+; community oMLX runs measured ~117 tok/s on a base M5 and ~93 on an M4 (4-bit).",
+   "dl": "https://ollama.com/library/lfm3",
+   "hf": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 12288,
+    "slidingBytesPerToken": 10240,
+    "slidingWindow": 256,
+    "source": "https://huggingface.co/LiquidAI/LFM3-1.7B/blob/main/config.json",
+    "note": "hybrid short-conv: attention on 11 of 24 layers (5 sliding, window 256); conv layers keep a constant state"
+   }
+  },
+  {
+   "id": "minicpm5-2b",
+   "name": "MiniCPM5-2B",
+   "company": "OpenBMB",
+   "params": 2.52,
+   "isMoE": false,
+   "size": "2.52B",
+   "context": 128,
+   "license": "Apache 2.0",
+   "capScore": 21,
+   "minRam": 3,
+   "tps": 225,
+   "tpsProvenance": "estimated",
+   "tags": [
+    "chat",
+    "code",
+    "reasoning",
+    "small"
+   ],
+   "desc": "OpenBMB's Apache 2.0 2.5B dense model (6 Sep 2026), 128K context. Artificial Analysis ranks it among the two strongest open models of 4B or fewer parameters. Vendor card: GPQA Diamond 70.2, MMLU-Pro 70.8. Q4_K_M is 1.6 GB; stock llama.cpp and the official MLX 4-bit build run it, and SparkLLM's card chart lists 147 tok/s on an M5 Pro (mlx-lm 0.32.2, 4-bit).",
+   "dl": "https://huggingface.co/openbmb/MiniCPM5-2B-GGUF",
+   "hf": "https://huggingface.co/openbmb/MiniCPM5-2B",
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 43008,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/openbmb/MiniCPM5-2B/blob/main/config.json",
+    "note": "GQA on all 42 layers (2 kv heads x 128)"
+   }
+  },
+  {
+   "id": "ling-30-tiny",
+   "name": "Ling-3.0-tiny",
+   "company": "Ant Group",
+   "params": 7.9,
+   "isMoE": true,
+   "size": "7.9B MoE",
+   "context": 128,
+   "license": "MIT",
+   "capScore": 15,
+   "minRam": 6,
+   "tps": 174,
+   "tpsProvenance": "community",
+   "tags": [
+    "chat",
+    "small"
+   ],
+   "desc": "Ant Group's MIT-licensed 7.9B MoE with 1.3B active (10 Aug 2026), 128K context. Its only benchmark evidence is vendor-quoted Artificial Analysis indices (Intelligence 25, Agentic 16), so the index holds its capability score below Gemma 4 E4B's. IQ3_XXS is 3.5 GB and Q4_K_M 4.9 GB, so it fits an 8 GB Mac; llama.cpp b10470+ and mlx-lm 0.32 run it, and a community oMLX run measured ~174 tok/s on an M5 Max (4-bit).",
+   "dl": "https://huggingface.co/inclusionAI/Ling-3.0-tiny-GGUF",
+   "hf": "https://huggingface.co/inclusionAI/Ling-3.0-tiny",
+   "activeParams": 1.3,
+   "tpsQuant": "oQ4e",
+   "kv": {
+    "bytesPerToken": 6912,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/inclusionAI/Ling-3.0-tiny/blob/main/config.json",
+    "note": "MLA on 6 of 24 layers (every 4th, per modeling_bailing_moe_v3.py); the rest are Kimi Delta Attention (linear, constant state)"
+   }
+  },
+  {
+   "id": "step-37-flash",
+   "name": "Step-3.7-Flash",
+   "company": "StepFun",
+   "params": 198,
+   "isMoE": true,
+   "size": "198B MoE",
+   "context": 256,
+   "license": "Apache 2.0",
+   "capScore": 41,
+   "minRam": 65,
+   "tps": 48,
+   "tpsProvenance": "community",
+   "tags": [
+    "chat",
+    "code",
+    "reasoning",
+    "agentic",
+    "multimodal"
+   ],
+   "desc": "StepFun's Apache 2.0 198B MoE (11B active, 23 May 2026), image input, 256K context; it supersedes Step-3.5-Flash. Card: SWE-Bench Pro 56.3 (vendor scaffold), Terminal-Bench 2.1 59.5. The oQ2e MLX build is 63 GB and IQ4_XS ~105 GB, so it needs 96–128 GB; upstream llama.cpp has run it since b9473, and community oMLX runs measured ~48–51 tok/s on an M5 Max at 2–3 bits.",
+   "dl": "https://huggingface.co/stepfun-ai/Step-3.7-Flash-GGUF",
+   "hf": "https://huggingface.co/stepfun-ai/Step-3.7-Flash",
+   "activeParams": 11,
+   "tpsQuant": "oQ2e",
+   "kv": {
+    "bytesPerToken": 49152,
+    "slidingBytesPerToken": 135168,
+    "slidingWindow": 512,
+    "source": "https://huggingface.co/stepfun-ai/Step-3.7-Flash/blob/main/config.json",
+    "note": "12 full layers + 33 sliding-window layers (window 512)"
+   }
+  },
+  {
+   "id": "dots3-note-preview",
+   "name": "dots3-note preview",
+   "company": "Xiaohongshu (RedNote)",
+   "params": 280,
+   "isMoE": true,
+   "size": "280B MoE",
+   "context": 512,
+   "license": "Apache 2.0",
+   "capScore": 44,
+   "minRam": 120,
+   "tps": 28,
+   "tpsProvenance": "estimated",
+   "tags": [
+    "chat",
+    "code",
+    "reasoning",
+    "agentic",
+    "multimodal"
+   ],
+   "desc": "Xiaohongshu (RedNote)'s Apache 2.0 280B MoE preview (16B active, 14 Aug 2026): text, image, video and audio in, 512K context. Vendor chart: SWE-bench Pro 61.0, Terminal-Bench 2.1 75.1 (harness not stated). bartowski's IQ3_XXS is 117.5 GB, so it needs a 128 GB Mac; upstream llama.cpp runs it from b10569 (vision and audio from b10580). No Mac speed has been published on a released build yet.",
+   "dl": "https://huggingface.co/bartowski/dots-studio_dots3-note-prev-GGUF",
+   "hf": "https://huggingface.co/dots-studio/dots3-note-prev",
+   "activeParams": 16,
+   "tpsQuant": "3.5 bpw",
+   "kv": {
+    "bytesPerToken": 14976,
+    "slidingBytesPerToken": 71808,
+    "slidingWindow": 513,
+    "source": "https://huggingface.co/dots-studio/dots3-note-prev/blob/main/config.json",
+    "note": "MLA on 13 full layers (512+64), latent MLA on 33 sliding layers (1024+64, window 513); DSA indexer keys not counted"
+   }
+  },
+  {
+   "id": "hy4-preview",
+   "name": "Hy4 preview",
+   "company": "Tencent",
+   "params": 770,
+   "isMoE": true,
+   "size": "770B MoE",
+   "context": 1000,
+   "license": "Apache 2.0",
+   "capScore": 48,
+   "minRam": 292,
+   "tps": 14,
+   "tpsProvenance": "estimated",
+   "tags": [
+    "chat",
+    "code",
+    "reasoning",
+    "agentic",
+    "frontier"
+   ],
+   "desc": "Tencent's Apache 2.0 770B MoE preview (49B active, 27 Aug 2026), 1M context; the card calls it an early version with known issues. Vendor appendix: SWE-bench Pro 65.7, GPQA Diamond 92.3. Its smallest GGUF of about 3 bits per weight (6block's Q2_K) is 289.5 GB, so it needs a 512 GB Mac Studio.",
+   "dl": "https://huggingface.co/6block/Hy4-preview-GGUF",
+   "hf": "https://huggingface.co/tencent/Hy4-preview",
+   "activeParams": 49,
+   "tpsQuant": "Q4_K_M",
+   "runtimeCaveat": "llama.cpp has its hy_v4 architecture from b10813, but it was validated only on CUDA and no Mac run has been published; MLX needs an unmerged mlx-lm branch.",
+   "kv": {
+    "bytesPerToken": 89856,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/tencent/Hy4-preview/blob/main/config.json",
+    "note": "MLA on all 78 layers (kv_lora_rank 512 + rope 64); DSA lightning-indexer keys (index_head_dim per layer) not counted; runtimes that expand MLA to per-head K/V use far more"
+   }
+  },
+  {
+   "id": "ling-30-flash-vl",
+   "name": "Ling-3.0-flash-VL",
+   "company": "Ant Group",
+   "params": 124,
+   "isMoE": true,
+   "size": "124B MoE",
+   "context": 256,
+   "license": "MIT",
+   "capScore": 42,
+   "minRam": 56,
+   "tps": 53,
+   "tpsProvenance": "estimated",
+   "tags": [
+    "chat",
+    "multimodal",
+    "reasoning"
+   ],
+   "desc": "Ant Group's MIT-licensed 124B vision-language MoE (5.5B active, 4 Sep 2026): text, image and video in, 256K context. Artificial Analysis ranks it among the two strongest medium-size open models. IQ3_XXS is 54 GB and Q4_K_M 79 GB; llama.cpp b11157+ runs it, and there is no MLX support yet.",
+   "dl": "https://huggingface.co/bartowski/Ling-3.0-flash-VL-GGUF",
+   "hf": "https://huggingface.co/inclusionAI/Ling-3.0-flash-VL",
+   "activeParams": 5.5,
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 8064,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/inclusionAI/Ling-3.0-flash-VL/blob/main/config.json",
+    "note": "MLA on 7 of 42 layers (every 6th, per modeling_bailing_moe_v3.py); the rest are Kimi Delta Attention (linear, constant state)"
+   }
+  },
+  {
+   "id": "nemotron-3-ultra-550b-a55b",
+   "name": "Nemotron 3 Ultra 550B-A55B",
+   "company": "NVIDIA",
+   "params": 550,
+   "isMoE": true,
+   "size": "550B MoE",
+   "context": 1000,
+   "license": "OpenMDW",
+   "capScore": 42,
+   "minRam": 226,
+   "tps": 12,
+   "tpsProvenance": "estimated",
+   "tags": [
+    "chat",
+    "code",
+    "reasoning",
+    "agentic"
+   ],
+   "desc": "NVIDIA's OpenMDW-licensed 550B hybrid Mamba-Transformer MoE (55B active, 3 Jun 2026), 1M context; a catalog gap until this update. Card: SWE-bench Verified 70.7, Terminal-Bench 2.1 56.4, GPQA Diamond 87.0. Unsloth's UD-IQ3_XXS GGUF is 223 GB (a 256 GB Mac Studio, tight) and UD-Q3_K_M 274 GB; llama.cpp runs its nemotron_h architecture, but no Mac speed has been published.",
+   "dl": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3-Ultra-550B-A55B-GGUF",
+   "hf": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16",
+   "activeParams": 55,
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 12288,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16/blob/main/config.json",
+    "note": "hybrid Mamba-2: attention on 12 of 108 layers; Mamba layers keep a constant state"
+   }
+  },
+  {
+   "id": "k2-horizon-37b",
+   "name": "K2-Horizon-3.7B",
+   "company": "MBZUAI IFM",
+   "params": 5.1,
+   "isMoE": false,
+   "size": "5.1B",
+   "context": 512,
+   "license": "Apache 2.0",
+   "capScore": 22,
+   "minRam": 4,
+   "tps": 133,
+   "tpsProvenance": "estimated",
+   "tags": [
+    "chat",
+    "code",
+    "reasoning",
+    "agentic",
+    "small"
+   ],
+   "desc": "MBZUAI's Institute of Foundation Models released this fully open Apache 2.0 dense model on 1 Sep 2026 (3.7B core parameters, 5.1B with its 250K-token embeddings and output head; 512K context; training data and code public). Artificial Analysis ranks it the strongest open model of 4B or fewer parameters, ahead of MiniCPM5-2B. Vendor card: SWE-bench Verified 65.6, Terminal-Bench 2.1 39.7, GPQA Diamond 68.9. Q4_K_M is 3.2 GB; mainline llama.cpp supports it from b11454, while mlx-lm has no k2_horizon architecture yet (#1948), so MLX builds ship their own model file.",
+   "dl": "https://huggingface.co/IFM/K2-Horizon-3.7B-GGUF",
+   "hf": "https://huggingface.co/IFM/K2-Horizon-3.7B",
+   "tpsQuant": "Q4_K_M",
+   "kv": {
+    "bytesPerToken": 147456,
+    "slidingBytesPerToken": 0,
+    "slidingWindow": null,
+    "source": "https://huggingface.co/IFM/K2-Horizon-3.7B/blob/main/config.json",
+    "note": "GQA on all 36 layers (8 kv heads x 128)"
+   }
   }
  ]
 }

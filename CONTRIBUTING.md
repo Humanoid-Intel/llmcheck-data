@@ -1,30 +1,51 @@
 # Contributing to LLMCheck Data
 
+LLMCheck runs no benchmarks of its own. Every measured row in this dataset is either a published figure (`sourced`) or one person's run (`community`), and community runs come from people like you.
+
 ## How a benchmark gets into the index
 
-1. **Submit** via the [Benchmark submission issue form](../../issues/new?template=benchmark-submission.yml). The verbose output paste is required — it's how numbers get verified.
-2. **Review.** A maintainer checks the paste against the claimed tok/s, sanity-checks it against the estimation model for that chip/model/quant (a result far outside the expected band gets a follow-up question, not an automatic rejection), and confirms the hardware/runtime details are complete.
-3. **Merge.** Accepted results are added to `benchmarks.json`/`benchmarks.csv` as `community` provenance rows and published to llmcheck.net on the next data release. The issue is closed with a link to the row.
+1. **Measure.** Run [`tools/llmcheck-bench.sh`](tools/llmcheck-bench.sh) on a GGUF file (llama.cpp) or an MLX model you already have, or follow the manual steps at [llmcheck.net/contribute](https://llmcheck.net/contribute) (Ollama, LM Studio, llama.cpp, mlx-lm).
+2. **Submit** through the [Benchmark submission form](../../issues/new?template=benchmark-submission.yml). The raw output paste is required: it is how a number gets checked. No GitHub account? Email the same details to llmcheck@protonmail.com.
+3. **Review.** A maintainer checks the paste against the figures, checks the run against the memory-bandwidth ceiling for that chip and model, and compares it with the index's estimate. A result far from the estimate gets a question, not an automatic rejection.
+4. **Merge.** An accepted run becomes one `community` row in `data/benchmarks.json` and `data/benchmarks.csv`, with the issue as its source, and is published on llmcheck.net at the next data release. The issue is then closed with a link to the row.
 
-Turnaround is best-effort — this is a solo-maintained index.
+Turnaround is best effort: this is a solo-maintained index, and rows are merged at data releases, which ship every few weeks.
 
-## Quality guidelines
+## What makes a row usable
 
-Results are most useful when the run conditions are clean:
+A row needs all of these:
 
-- **Plugged in**, not on battery (Apple Silicon throttles on battery).
-- **Other apps closed** — browsers and Electron apps eat unified memory and skew results.
-- **Exact versions noted**: runtime (e.g. Ollama 0.9.3), macOS version, model file/quant (e.g. Q4_K_M).
-- **Eval rate, not prompt processing** — report the generation tok/s.
-- Prefer the **second or third run** (first run includes model load / cache warmup).
-- If you can, note the **context length** used; long contexts materially change throughput.
+- **Chip, GPU cores and unified memory.** Some configurations of one chip have less memory bandwidth (the 36 GB M5 Max has 460 GB/s, not 614), so the exact configuration matters.
+- **The exact model build**: file name, Hugging Face repo or Ollama tag.
+- **The quantization**, as the file names it. If you cannot tell, write `unstated`; the index never guesses one.
+- **The runtime and its exact version or build**: speeds change between releases.
+- **The prompt depth** of every speed figure: how many tokens were already in the context.
+- **Plain decode with speculative decoding off** (no MTP heads, no draft model, no n-gram drafting). See below.
+- **The median of your repeats**, with any warm-up run left out.
 
-Submissions that can't be verified from the paste, or that omit the runtime/quant, will get a request for more info before merging.
+## Speculative decoding (MTP, draft models)
+
+Drafting can make generation much faster, but how much depends on the text: code drafts well, prose less so. The index therefore ranks and estimates on plain decode only. A drafted figure is recorded next to a plain figure **from the same sitting**, with its method (MTP / DFlash / EAGLE-3 / draft model / n-gram) and workload (code or chat), and it never sets a leaderboard figure.
+
+- **Ollama:** `/set parameter draft_num_predict 0` turns drafting off on Ollama's llama.cpp engine, which runs tags that name a GGUF quant (`qwen3.6:35b-a3b-q4_K_M`): use one of those. Tags with no quant in the name run on Ollama's MLX engine on Apple Silicon (since 0.40.0), which as of 0.40.16 drafts whenever the model ships a draft head and ignores `draft_num_predict`. Ollama has drafted Gemma 4 with MTP by default on Apple Silicon since 0.31.1, and its `-mtp` tags carry draft heads (their Modelfile sets `draft_num_predict 2`).
+- **llama.cpp:** llama-bench never drafts. For a drafted figure, run `llama-server` with `--spec-type draft-mtp` (models with MTP heads) or `-md draft.gguf --spec-type draft-simple` (a draft model alone does not draft: `--spec-type` defaults to none), and copy its `eval time` and `draft acceptance` log lines.
+- **mlx-lm:** `mlx_lm.benchmark` never drafts; `mlx_lm.generate --draft-model <repo>` does.
+- **LM Studio:** leave Speculative Decoding (the draft model setting) off for the plain figure.
+
+## One sitting is one row
+
+A sitting is one Mac, one runtime build and one model checkpoint, however many runs it logs. It becomes one row, at its shortest context. A different day, machine, runtime build or checkpoint is a new sitting, and a new row. This keeps one prolific submitter from setting a model's figure ([methodology](https://llmcheck.net/methodology#sessions)).
+
+## Clean runs
+
+- **Plugged in**, with Low Power Mode off: Apple says a MacBook Pro performs the same on battery, but an Energy Mode set to Low Power on battery (System Settings > Battery) slows it.
+- **Other heavy apps closed**: browsers and Electron apps share the same unified memory.
+- **Default settings**, or note what you changed (context length, KV-cache type, `iogpu.wired_limit_mb`).
 
 ## Provenance and credit
 
-Every row in the dataset is labeled `estimated`, `sourced`, or `community`. Community rows carry the submitter's GitHub handle in the source field, and the merged data is published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — by submitting, you agree to contribute your result under that license.
+Every row is labelled `estimated`, `sourced` or `community`. Community rows carry the submission's URL as their source and credit your GitHub handle. By submitting, you agree to contribute your result under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), the licence of the whole dataset. The code in `tools/` is MIT-licensed.
 
 ## Everything else
 
-Data corrections, methodology arguments, or anything non-benchmark: [llmcheck.net/contribute](https://llmcheck.net/contribute).
+Data corrections, methodology questions, or anything that is not a benchmark: [llmcheck.net/contribute](https://llmcheck.net/contribute) or llmcheck@protonmail.com.
