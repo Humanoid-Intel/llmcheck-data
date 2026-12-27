@@ -1,7 +1,7 @@
 {
- "version": "2026-11-14",
- "count": 54,
- "note": "Canonical Mac configs for the Advisor. Current Macs carry Apple list prices (checked 2026-11-14); 'discontinued' = no longer sold new, 'refurb' = used/refurbished only; those prices are approximate.",
+ "version": "2026-12-27",
+ "count": 103,
+ "note": "Canonical Mac configs for the Advisor. Current Macs carry Apple's list prices (apple.com, checked 2026-12-27). 'discontinued' = no longer sold new, 'refurb' = older, used or refurbished only: their priceUsd is a typical used price (US, December 2026, rounded), with priceRange, priceSales (sales or listings read) and priceSource. A null price means no sourced figure.",
  "macs": [
   {
    "id": "mac-mini-m4-16gb",
@@ -9,12 +9,20 @@
    "chip": "M4",
    "ram": 16,
    "bandwidth": 120,
-   "priceUsd": 599,
-   "priceNote": "no longer sold new (Apple's store redirects since 25 Aug 2026); last list/street price shown, used and refurbished prices vary — check retailer",
+   "priceUsd": 600,
+   "priceNote": "typical used price, December 2026 (median of US used sales, GPU Sold); condition and SSD size move it, check the listing",
    "condition": "discontinued",
    "amazonQuery": "Apple+Mac+mini+M4",
    "renewedQuery": "Apple+Mac+mini+M4+Renewed",
-   "bestLlmPage": "/best-llm/mac-mini-m4-16gb/"
+   "bestLlmPage": "/best-llm/mac-mini-m4-16gb/",
+   "priceRange": [
+    590,
+    620
+   ],
+   "priceSales": 87,
+   "priceSource": "https://gpusold.com/mac/mac-mini-m4",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
   },
   {
    "id": "mac-mini-m4-24gb",
@@ -22,12 +30,20 @@
    "chip": "M4",
    "ram": 24,
    "bandwidth": 120,
-   "priceUsd": 999,
-   "priceNote": "no longer sold new (Apple's store redirects since 25 Aug 2026); last list/street price shown, used and refurbished prices vary — check retailer",
+   "priceUsd": 980,
+   "priceNote": "typical used price, December 2026 (median of US used sales, GPU Sold); condition and SSD size move it, check the listing",
    "condition": "discontinued",
    "amazonQuery": "Apple+Mac+mini+M4",
    "renewedQuery": "Apple+Mac+mini+M4+Renewed",
-   "bestLlmPage": "/best-llm/mac-mini-m4-24gb/"
+   "bestLlmPage": "/best-llm/mac-mini-m4-24gb/",
+   "priceRange": [
+    950,
+    1000
+   ],
+   "priceSales": 13,
+   "priceSource": "https://gpusold.com/mac/mac-mini-m4",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
   },
   {
    "id": "mac-mini-m4-pro-24gb",
@@ -35,12 +51,20 @@
    "chip": "M4 Pro",
    "ram": 24,
    "bandwidth": 273,
-   "priceUsd": 1399,
-   "priceNote": "no longer sold new (Apple's store redirects since 25 Aug 2026); last list/street price shown, used and refurbished prices vary — check retailer",
+   "priceUsd": 1150,
+   "priceNote": "typical used price, December 2026 (median of US used sales, GPU Sold); condition and SSD size move it, check the listing",
    "condition": "discontinued",
    "amazonQuery": "Apple+Mac+mini+M4+Pro",
    "renewedQuery": "Apple+Mac+mini+M4+Pro+Renewed",
-   "bestLlmPage": "/best-llm/mac-mini-m4-pro-24gb/"
+   "bestLlmPage": "/best-llm/mac-mini-m4-pro-24gb/",
+   "priceRange": [
+    1050,
+    1350
+   ],
+   "priceSales": 13,
+   "priceSource": "https://gpusold.com/mac/mac-mini-m4-pro",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
   },
   {
    "id": "mac-mini-m4-pro-64gb",
@@ -48,12 +72,20 @@
    "chip": "M4 Pro",
    "ram": 64,
    "bandwidth": 273,
-   "priceUsd": 1799,
-   "priceNote": "no longer sold new (Apple's store redirects since 25 Aug 2026); last list/street price shown, used and refurbished prices vary — check retailer",
+   "priceUsd": 2500,
+   "priceNote": "typical used price, December 2026 (median of US used sales, GPU Sold); condition and SSD size move it, check the listing",
    "condition": "discontinued",
    "amazonQuery": "Apple+Mac+mini+M4+Pro",
    "renewedQuery": "Apple+Mac+mini+M4+Pro+Renewed",
-   "bestLlmPage": "/best-llm/mac-mini-m4-pro-64gb/"
+   "bestLlmPage": "/best-llm/mac-mini-m4-pro-64gb/",
+   "priceRange": [
+    2400,
+    2550
+   ],
+   "priceSales": 8,
+   "priceSource": "https://gpusold.com/mac/mac-mini-m4-pro",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
   },
   {
    "id": "macbook-air-m4-16gb",
@@ -61,12 +93,20 @@
    "chip": "M4",
    "ram": 16,
    "bandwidth": 120,
-   "priceUsd": 1099,
-   "priceNote": "no longer sold new (Apple's store redirects since the M5 MacBook Air, March 2026); last list/street price shown, used and refurbished prices vary — check retailer",
+   "priceUsd": 800,
+   "priceNote": "typical used price, December 2026 (median of US used sales, Mac Sold); condition and SSD size move it, check the listing",
    "condition": "discontinued",
    "amazonQuery": "Apple+MacBook+Air+M4",
    "renewedQuery": "Apple+MacBook+Air+M4+Renewed",
-   "bestLlmPage": "/best-llm/macbook-air-m4-16gb/"
+   "bestLlmPage": "/best-llm/macbook-air-m4-16gb/",
+   "priceRange": [
+    750,
+    830
+   ],
+   "priceSales": 250,
+   "priceSource": "https://bestusedmacbook.com/mac/used-macbook-air-m4-13",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
   },
   {
    "id": "macbook-air-m4-24gb",
@@ -74,12 +114,20 @@
    "chip": "M4",
    "ram": 24,
    "bandwidth": 120,
-   "priceUsd": 1499,
-   "priceNote": "no longer sold new (Apple's store redirects since the M5 MacBook Air, March 2026); last list/street price shown, used and refurbished prices vary — check retailer",
+   "priceUsd": 910,
+   "priceNote": "typical used price, December 2026 (median of US used sales, Price Atlas); condition and SSD size move it, check the listing",
    "condition": "discontinued",
    "amazonQuery": "Apple+MacBook+Air+M4",
    "renewedQuery": "Apple+MacBook+Air+M4+Renewed",
-   "bestLlmPage": "/best-llm/macbook-air-m4-24gb/"
+   "bestLlmPage": "/best-llm/macbook-air-m4-24gb/",
+   "priceRange": [
+    860,
+    1000
+   ],
+   "priceSales": 9,
+   "priceSource": "https://thepriceatlas.com/computers/apple-laptops/apple/macbook-air-13",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
   },
   {
    "id": "mac-mini-m5-pro-24gb",
@@ -88,9 +136,9 @@
    "ram": 24,
    "bandwidth": 307,
    "priceUsd": 1699,
-   "priceNote": "Apple list price (apple.com store, checked 2026-11-14; prices include the June 2026 rise), 15-core CPU/16-core GPU, 512GB",
+   "priceNote": "Apple list price (apple.com store, checked 2026-12-27; prices include the June 2026 rise), 15-core CPU/16-core GPU, 512GB",
    "condition": "current",
-   "amazonQuery": "Apple+Mac+mini+M5+Pro",
+   "amazonQuery": "Apple+Mac+mini+M5+Pro+24GB",
    "renewedQuery": "Apple+Mac+mini+M5+Pro+Renewed",
    "bestLlmPage": "/best-llm/mac-mini-m5-pro-24gb/"
   },
@@ -101,7 +149,7 @@
    "ram": 48,
    "bandwidth": 307,
    "priceUsd": 2299,
-   "priceNote": "Apple list price (apple.com store, checked 2026-11-14; prices include the June 2026 rise), 15-core CPU/16-core GPU, 512GB (18c/20g $2,499)",
+   "priceNote": "Apple list price (apple.com store, checked 2026-12-27; prices include the June 2026 rise), 15-core CPU/16-core GPU, 512GB (18c/20g $2,499)",
    "condition": "current",
    "amazonQuery": "Apple+Mac+mini+M5+Pro",
    "renewedQuery": "Apple+Mac+mini+M5+Pro+Renewed",
@@ -114,7 +162,7 @@
    "ram": 64,
    "bandwidth": 307,
    "priceUsd": 2699,
-   "priceNote": "Apple list price (apple.com store, checked 2026-11-14; prices include the June 2026 rise), 15-core CPU/16-core GPU, 512GB (18c/20g $2,899)",
+   "priceNote": "Apple list price (apple.com store, checked 2026-12-27; prices include the June 2026 rise), 15-core CPU/16-core GPU, 512GB (18c/20g $2,899)",
    "condition": "current",
    "amazonQuery": "Apple+Mac+mini+M5+Pro",
    "renewedQuery": "Apple+Mac+mini+M5+Pro+Renewed",
@@ -127,9 +175,9 @@
    "ram": 36,
    "bandwidth": 460,
    "priceUsd": 2499,
-   "priceNote": "Apple list price (apple.com store, checked 2026-11-14; prices include the June 2026 rise), 32-core GPU (460 GB/s), 512GB",
+   "priceNote": "Apple list price (apple.com store, checked 2026-12-27; prices include the June 2026 rise), 32-core GPU (460 GB/s), 512GB",
    "condition": "current",
-   "amazonQuery": "Apple+Mac+Studio+M5+Max",
+   "amazonQuery": "Apple+Mac+Studio+M5+Max+36GB",
    "renewedQuery": "Apple+Mac+Studio+M5+Max+Renewed",
    "bestLlmPage": "/best-llm/mac-studio-m5-max-36gb/"
   },
@@ -140,7 +188,7 @@
    "ram": 64,
    "bandwidth": 614,
    "priceUsd": 3499,
-   "priceNote": "Apple list price (apple.com store, checked 2026-11-14; prices include the June 2026 rise), 40-core GPU, 512GB",
+   "priceNote": "Apple list price (apple.com store, checked 2026-12-27; prices include the June 2026 rise), 40-core GPU, 512GB",
    "condition": "current",
    "amazonQuery": "Apple+Mac+Studio+M5+Max",
    "renewedQuery": "Apple+Mac+Studio+M5+Max+Renewed",
@@ -153,7 +201,7 @@
    "ram": 128,
    "bandwidth": 614,
    "priceUsd": 5099,
-   "priceNote": "Apple list price (apple.com store, checked 2026-11-14; prices include the June 2026 rise), 40-core GPU, 512GB",
+   "priceNote": "Apple list price (apple.com store, checked 2026-12-27; prices include the June 2026 rise), 40-core GPU, 512GB",
    "condition": "current",
    "amazonQuery": "Apple+Mac+Studio+M5+Max",
    "renewedQuery": "Apple+Mac+Studio+M5+Max+Renewed",
@@ -166,9 +214,9 @@
    "ram": 24,
    "bandwidth": 307,
    "priceUsd": 2499,
-   "priceNote": "Apple list price (apple.com store, checked 2026-11-14; prices include the June 2026 rise), 14-inch 15-core CPU/16-core GPU, 1TB",
+   "priceNote": "Apple list price (apple.com store, checked 2026-12-27; prices include the June 2026 rise), 14-inch 15-core CPU/16-core GPU, 1TB",
    "condition": "current",
-   "amazonQuery": "Apple+MacBook+Pro+M5+Pro",
+   "amazonQuery": "Apple+MacBook+Pro+M5+Pro+24GB",
    "renewedQuery": "Apple+MacBook+Pro+M5+Pro+Renewed",
    "bestLlmPage": "/best-llm/macbook-pro-m5-pro-24gb/"
   },
@@ -179,7 +227,7 @@
    "ram": 64,
    "bandwidth": 307,
    "priceUsd": 3699,
-   "priceNote": "Apple list price (apple.com store, checked 2026-11-14; prices include the June 2026 rise), 14-inch 18-core CPU/20-core GPU (64GB requires it), 1TB",
+   "priceNote": "Apple list price (apple.com store, checked 2026-12-27; prices include the June 2026 rise), 14-inch 18-core CPU/20-core GPU (64GB requires it), 1TB",
    "condition": "current",
    "amazonQuery": "Apple+MacBook+Pro+M5+Pro",
    "renewedQuery": "Apple+MacBook+Pro+M5+Pro+Renewed",
@@ -192,7 +240,7 @@
    "ram": 64,
    "bandwidth": 614,
    "priceUsd": 5099,
-   "priceNote": "Apple list price (apple.com store, checked 2026-11-14; prices include the June 2026 rise), 14-inch 40-core GPU, 2TB (16-inch $5,399)",
+   "priceNote": "Apple list price (apple.com store, checked 2026-12-27; prices include the June 2026 rise), 14-inch 40-core GPU, 2TB (16-inch $5,399)",
    "condition": "current",
    "amazonQuery": "Apple+MacBook+Pro+M5+Max",
    "renewedQuery": "Apple+MacBook+Pro+M5+Max+Renewed",
@@ -205,7 +253,7 @@
    "ram": 128,
    "bandwidth": 614,
    "priceUsd": 6699,
-   "priceNote": "Apple list price (apple.com store, checked 2026-11-14; prices include the June 2026 rise), 14-inch 40-core GPU, 2TB (16-inch $6,999)",
+   "priceNote": "Apple list price (apple.com store, checked 2026-12-27; prices include the June 2026 rise), 14-inch 40-core GPU, 2TB (16-inch $6,999)",
    "condition": "current",
    "amazonQuery": "Apple+MacBook+Pro+M5+Max",
    "renewedQuery": "Apple+MacBook+Pro+M5+Max+Renewed",
@@ -217,12 +265,20 @@
    "chip": "M4 Max",
    "ram": 64,
    "bandwidth": 546,
-   "priceUsd": 1999,
-   "priceNote": "no longer sold new (Apple's store redirects since 25 Aug 2026); last list/street price shown, used and refurbished prices vary — check retailer",
+   "priceUsd": 2950,
+   "priceNote": "typical used price, December 2026 (median of US used sales, GPU Sold); condition and SSD size move it, check the listing",
    "condition": "discontinued",
    "amazonQuery": "Apple+Mac+Studio+M4+Max",
    "renewedQuery": "Apple+Mac+Studio+M4+Max+Renewed",
-   "bestLlmPage": "/best-llm/mac-studio-m4-max-64gb/"
+   "bestLlmPage": "/best-llm/mac-studio-m4-max-64gb/",
+   "priceRange": [
+    2850,
+    3150
+   ],
+   "priceSales": 18,
+   "priceSource": "https://gpusold.com/mac/mac-studio-m4-max",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
   },
   {
    "id": "mac-studio-m4-max-128gb",
@@ -230,12 +286,20 @@
    "chip": "M4 Max",
    "ram": 128,
    "bandwidth": 546,
-   "priceUsd": 2399,
-   "priceNote": "no longer sold new (Apple's store redirects since 25 Aug 2026); last list/street price shown, used and refurbished prices vary — check retailer",
+   "priceUsd": 4550,
+   "priceNote": "typical used price, December 2026 (median of US used sales, GPU Sold); condition and SSD size move it, check the listing",
    "condition": "discontinued",
    "amazonQuery": "Apple+Mac+Studio+M4+Max",
    "renewedQuery": "Apple+Mac+Studio+M4+Max+Renewed",
-   "bestLlmPage": "/best-llm/mac-studio-m4-max-128gb/"
+   "bestLlmPage": "/best-llm/mac-studio-m4-max-128gb/",
+   "priceRange": [
+    4300,
+    5300
+   ],
+   "priceSales": 14,
+   "priceSource": "https://gpusold.com/mac/mac-studio-m4-max",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
   },
   {
    "id": "macbook-air-m1-8gb",
@@ -243,12 +307,20 @@
    "chip": "M1",
    "ram": 8,
    "bandwidth": 68,
-   "priceUsd": 450,
-   "priceNote": "approximate street price — check retailer",
+   "priceUsd": 350,
+   "priceNote": "typical used price, December 2026 (median of US used sales, Mac Sold); condition and SSD size move it, check the listing",
    "condition": "refurb",
    "amazonQuery": "Apple+MacBook+Air+M1",
    "renewedQuery": "Apple+MacBook+Air+M1+Renewed",
-   "bestLlmPage": "/best-llm/macbook-air-m1-8gb/"
+   "bestLlmPage": "/best-llm/macbook-air-m1-8gb/",
+   "priceRange": [
+    330,
+    380
+   ],
+   "priceSales": 434,
+   "priceSource": "https://bestusedmacbook.com/mac/used-macbook-air-m1-13",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
   },
   {
    "id": "macbook-air-m1-16gb",
@@ -256,12 +328,20 @@
    "chip": "M1",
    "ram": 16,
    "bandwidth": 68,
-   "priceUsd": 650,
-   "priceNote": "approximate street price — check retailer",
+   "priceUsd": 380,
+   "priceNote": "typical used price, December 2026 (median of US used sales, Price Atlas); condition and SSD size move it, check the listing",
    "condition": "refurb",
    "amazonQuery": "Apple+MacBook+Air+M1",
    "renewedQuery": "Apple+MacBook+Air+M1+Renewed",
-   "bestLlmPage": "/best-llm/macbook-air-m1-16gb/"
+   "bestLlmPage": "/best-llm/macbook-air-m1-16gb/",
+   "priceRange": [
+    360,
+    420
+   ],
+   "priceSales": 11,
+   "priceSource": "https://thepriceatlas.com/computers/apple-laptops/apple/macbook-air-13-m1-2020-16gb-256gb",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
   },
   {
    "id": "macbook-air-m2-16gb",
@@ -269,12 +349,20 @@
    "chip": "M2",
    "ram": 16,
    "bandwidth": 100,
-   "priceUsd": 650,
-   "priceNote": "approximate street price — check retailer",
+   "priceUsd": 580,
+   "priceNote": "typical used price, December 2026 (median of US used sales, Price Atlas); condition and SSD size move it, check the listing",
    "condition": "refurb",
    "amazonQuery": "Apple+MacBook+Air+M2",
    "renewedQuery": "Apple+MacBook+Air+M2+Renewed",
-   "bestLlmPage": "/best-llm/macbook-air-m2-16gb/"
+   "bestLlmPage": "/best-llm/macbook-air-m2-16gb/",
+   "priceRange": [
+    530,
+    600
+   ],
+   "priceSales": 33,
+   "priceSource": "https://thepriceatlas.com/computers/apple-laptops/apple/macbook-air-13-m2-2022-16gb-256gb",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
   },
   {
    "id": "macbook-air-m2-24gb",
@@ -282,12 +370,20 @@
    "chip": "M2",
    "ram": 24,
    "bandwidth": 100,
-   "priceUsd": 850,
-   "priceNote": "approximate street price — check retailer",
+   "priceUsd": 790,
+   "priceNote": "typical used price, December 2026 (asking price, CompSniper); condition and SSD size move it, check the listing",
    "condition": "refurb",
    "amazonQuery": "Apple+MacBook+Air+M2",
    "renewedQuery": "Apple+MacBook+Air+M2+Renewed",
-   "bestLlmPage": "/best-llm/macbook-air-m2-24gb/"
+   "bestLlmPage": "/best-llm/macbook-air-m2-24gb/",
+   "priceRange": [
+    510,
+    950
+   ],
+   "priceSales": 5,
+   "priceSource": "https://compsniper.com/worth/macbook-air-m2",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "medium"
   },
   {
    "id": "macbook-air-m3-16gb",
@@ -295,12 +391,20 @@
    "chip": "M3",
    "ram": 16,
    "bandwidth": 100,
-   "priceUsd": 850,
-   "priceNote": "approximate street price — check retailer",
+   "priceUsd": 750,
+   "priceNote": "typical used price, December 2026 (median of US used sales, Mac Sold); condition and SSD size move it, check the listing",
    "condition": "refurb",
    "amazonQuery": "Apple+MacBook+Air+M3",
    "renewedQuery": "Apple+MacBook+Air+M3+Renewed",
-   "bestLlmPage": "/best-llm/macbook-air-m3-16gb/"
+   "bestLlmPage": "/best-llm/macbook-air-m3-16gb/",
+   "priceRange": [
+    710,
+    800
+   ],
+   "priceSales": 60,
+   "priceSource": "https://bestusedmacbook.com/mac/used-macbook-air-m3-13",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
   },
   {
    "id": "macbook-air-m3-24gb",
@@ -308,12 +412,20 @@
    "chip": "M3",
    "ram": 24,
    "bandwidth": 100,
-   "priceUsd": 1050,
-   "priceNote": "approximate street price — check retailer",
+   "priceUsd": 890,
+   "priceNote": "typical used price, December 2026 (median of US used sales, Price Atlas); condition and SSD size move it, check the listing",
    "condition": "refurb",
    "amazonQuery": "Apple+MacBook+Air+M3",
    "renewedQuery": "Apple+MacBook+Air+M3+Renewed",
-   "bestLlmPage": "/best-llm/macbook-air-m3-24gb/"
+   "bestLlmPage": "/best-llm/macbook-air-m3-24gb/",
+   "priceRange": [
+    800,
+    930
+   ],
+   "priceSales": 12,
+   "priceSource": "https://thepriceatlas.com/computers/apple-laptops/apple/macbook-air-13",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
   },
   {
    "id": "macbook-pro-m3-max-64gb",
@@ -321,12 +433,20 @@
    "chip": "M3 Max",
    "ram": 64,
    "bandwidth": 400,
-   "priceUsd": 2400,
-   "priceNote": "approximate street price — check retailer",
+   "priceUsd": 2450,
+   "priceNote": "typical used price, December 2026 (median of US used sales, Price Atlas); condition and SSD size move it, check the listing",
    "condition": "refurb",
    "amazonQuery": "Apple+MacBook+Pro+M3+Max",
    "renewedQuery": "Apple+MacBook+Pro+M3+Max+Renewed",
-   "bestLlmPage": "/best-llm/macbook-pro-m3-max-64gb/"
+   "bestLlmPage": "/best-llm/macbook-pro-m3-max-64gb/",
+   "priceRange": [
+    2200,
+    2700
+   ],
+   "priceSales": 15,
+   "priceSource": "https://thepriceatlas.com/computers/apple-laptops/apple/macbook-pro-16-m3-max-2023-64gb-1tb",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
   },
   {
    "id": "macbook-pro-m3-max-128gb",
@@ -334,12 +454,20 @@
    "chip": "M3 Max",
    "ram": 128,
    "bandwidth": 400,
-   "priceUsd": 2600,
-   "priceNote": "approximate street price — check retailer",
+   "priceUsd": 3600,
+   "priceNote": "typical used price, December 2026 (median of US used sales, Price Atlas); condition and SSD size move it, check the listing",
    "condition": "refurb",
    "amazonQuery": "Apple+MacBook+Pro+M3+Max",
    "renewedQuery": "Apple+MacBook+Pro+M3+Max+Renewed",
-   "bestLlmPage": "/best-llm/macbook-pro-m3-max-128gb/"
+   "bestLlmPage": "/best-llm/macbook-pro-m3-max-128gb/",
+   "priceRange": [
+    3300,
+    3900
+   ],
+   "priceSales": 8,
+   "priceSource": "https://thepriceatlas.com/computers/apple-laptops/apple/macbook-pro-16-m3-max-2023-128gb-1tb",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
   },
   {
    "id": "mac-mini-m2-pro-16gb",
@@ -347,12 +475,20 @@
    "chip": "M2 Pro",
    "ram": 16,
    "bandwidth": 200,
-   "priceUsd": 700,
-   "priceNote": "approximate street price — check retailer",
+   "priceUsd": 640,
+   "priceNote": "typical used price, December 2026 (median of US used sales, GPU Sold); condition and SSD size move it, check the listing",
    "condition": "refurb",
    "amazonQuery": "Apple+Mac+mini+M2+Pro",
    "renewedQuery": "Apple+Mac+mini+M2+Pro+Renewed",
-   "bestLlmPage": "/best-llm/mac-mini-m2-pro-16gb/"
+   "bestLlmPage": "/best-llm/mac-mini-m2-pro-16gb/",
+   "priceRange": [
+    640,
+    660
+   ],
+   "priceSales": 9,
+   "priceSource": "https://gpusold.com/mac/mac-mini-m2-pro",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
   },
   {
    "id": "mac-mini-m2-pro-32gb",
@@ -360,12 +496,20 @@
    "chip": "M2 Pro",
    "ram": 32,
    "bandwidth": 200,
-   "priceUsd": 900,
-   "priceNote": "approximate street price — check retailer",
+   "priceUsd": 1100,
+   "priceNote": "typical used price, December 2026 (median of US used sales, GPU Sold); condition and SSD size move it, check the listing",
    "condition": "refurb",
    "amazonQuery": "Apple+Mac+mini+M2+Pro",
    "renewedQuery": "Apple+Mac+mini+M2+Pro+Renewed",
-   "bestLlmPage": "/best-llm/mac-mini-m2-pro-32gb/"
+   "bestLlmPage": "/best-llm/mac-mini-m2-pro-32gb/",
+   "priceRange": [
+    1000,
+    1300
+   ],
+   "priceSales": 13,
+   "priceSource": "https://gpusold.com/mac/mac-mini-m2-pro",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
   },
   {
    "id": "mac-studio-m2-ultra-128gb",
@@ -373,12 +517,20 @@
    "chip": "M2 Ultra",
    "ram": 128,
    "bandwidth": 800,
-   "priceUsd": 2800,
-   "priceNote": "approximate street price — check retailer",
+   "priceUsd": 5000,
+   "priceNote": "typical used price, December 2026 (median of US used sales, GPU Sold); condition and SSD size move it, check the listing",
    "condition": "refurb",
    "amazonQuery": "Apple+Mac+Studio+M2+Ultra",
    "renewedQuery": "Apple+Mac+Studio+M2+Ultra+Renewed",
-   "bestLlmPage": "/best-llm/mac-studio-m2-ultra-128gb/"
+   "bestLlmPage": "/best-llm/mac-studio-m2-ultra-128gb/",
+   "priceRange": [
+    4750,
+    5500
+   ],
+   "priceSales": 8,
+   "priceSource": "https://gpusold.com/mac/mac-studio-m2-ultra",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
   },
   {
    "id": "mac-studio-m2-ultra-192gb",
@@ -386,12 +538,20 @@
    "chip": "M2 Ultra",
    "ram": 192,
    "bandwidth": 800,
-   "priceUsd": 3000,
-   "priceNote": "approximate street price — check retailer",
+   "priceUsd": 6300,
+   "priceNote": "typical used price, December 2026 (median of US used sales, GPU Sold); condition and SSD size move it, check the listing",
    "condition": "refurb",
    "amazonQuery": "Apple+Mac+Studio+M2+Ultra",
    "renewedQuery": "Apple+Mac+Studio+M2+Ultra+Renewed",
-   "bestLlmPage": "/best-llm/mac-studio-m2-ultra-192gb/"
+   "bestLlmPage": "/best-llm/mac-studio-m2-ultra-192gb/",
+   "priceRange": [
+    5700,
+    6800
+   ],
+   "priceSales": 12,
+   "priceSource": "https://gpusold.com/mac/mac-studio-m2-ultra",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
   },
   {
    "id": "mac-studio-m1-ultra-64gb",
@@ -399,12 +559,20 @@
    "chip": "M1 Ultra",
    "ram": 64,
    "bandwidth": 800,
-   "priceUsd": 1900,
-   "priceNote": "typical used/refurb price — check retailer",
+   "priceUsd": 2750,
+   "priceNote": "typical used price, December 2026 (median of US used sales, GPU Sold); condition and SSD size move it, check the listing",
    "condition": "refurb",
    "amazonQuery": "Apple+Mac+Studio+M1+Ultra",
    "renewedQuery": "Apple+Mac+Studio+M1+Ultra+Renewed",
-   "bestLlmPage": "/best-llm/mac-studio-m1-ultra-64gb/"
+   "bestLlmPage": "/best-llm/mac-studio-m1-ultra-64gb/",
+   "priceRange": [
+    2500,
+    2800
+   ],
+   "priceSales": 13,
+   "priceSource": "https://gpusold.com/mac/mac-studio-m1-ultra",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
   },
   {
    "id": "mac-studio-m1-ultra-128gb",
@@ -412,12 +580,20 @@
    "chip": "M1 Ultra",
    "ram": 128,
    "bandwidth": 800,
-   "priceUsd": 2400,
-   "priceNote": "typical used/refurb price — check retailer",
+   "priceUsd": 4050,
+   "priceNote": "typical used price, December 2026 (median of US used sales, GPU Sold); condition and SSD size move it, check the listing",
    "condition": "refurb",
    "amazonQuery": "Apple+Mac+Studio+M1+Ultra+128GB",
    "renewedQuery": "Apple+Mac+Studio+M1+Ultra+128GB+Renewed",
-   "bestLlmPage": "/best-llm/mac-studio-m1-ultra-128gb/"
+   "bestLlmPage": "/best-llm/mac-studio-m1-ultra-128gb/",
+   "priceRange": [
+    3950,
+    4200
+   ],
+   "priceSales": 8,
+   "priceSource": "https://gpusold.com/mac/mac-studio-m1-ultra",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
   },
   {
    "id": "mac-studio-m2-max-32gb",
@@ -425,12 +601,20 @@
    "chip": "M2 Max",
    "ram": 32,
    "bandwidth": 400,
-   "priceUsd": 1300,
-   "priceNote": "typical used/refurb price — check retailer",
+   "priceUsd": 1450,
+   "priceNote": "typical used price, December 2026 (median of US used sales, GPU Sold); condition and SSD size move it, check the listing",
    "condition": "refurb",
    "amazonQuery": "Apple+Mac+Studio+M2+Max",
    "renewedQuery": "Apple+Mac+Studio+M2+Max+Renewed",
-   "bestLlmPage": "/best-llm/mac-studio-m2-max-32gb/"
+   "bestLlmPage": "/best-llm/mac-studio-m2-max-32gb/",
+   "priceRange": [
+    1400,
+    1550
+   ],
+   "priceSales": 16,
+   "priceSource": "https://gpusold.com/mac/mac-studio-m2-max",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
   },
   {
    "id": "mac-studio-m2-max-64gb",
@@ -438,12 +622,20 @@
    "chip": "M2 Max",
    "ram": 64,
    "bandwidth": 400,
-   "priceUsd": 1600,
-   "priceNote": "typical used/refurb price — check retailer",
+   "priceUsd": 2300,
+   "priceNote": "typical used price, December 2026 (median of US used sales, GPU Sold); condition and SSD size move it, check the listing",
    "condition": "refurb",
    "amazonQuery": "Apple+Mac+Studio+M2+Max+64GB",
    "renewedQuery": "Apple+Mac+Studio+M2+Max+64GB+Renewed",
-   "bestLlmPage": "/best-llm/mac-studio-m2-max-64gb/"
+   "bestLlmPage": "/best-llm/mac-studio-m2-max-64gb/",
+   "priceRange": [
+    2050,
+    2400
+   ],
+   "priceSales": 16,
+   "priceSource": "https://gpusold.com/mac/mac-studio-m2-max",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
   },
   {
    "id": "mac-studio-m3-ultra-256gb",
@@ -451,12 +643,20 @@
    "chip": "M3 Ultra",
    "ram": 256,
    "bandwidth": 819,
-   "priceUsd": 6999,
-   "priceNote": "no longer sold new (Apple's store redirects since 25 Aug 2026); last list/street price shown, used and refurbished prices vary — check retailer",
+   "priceUsd": 7900,
+   "priceNote": "typical used price, December 2026 (median of US used sales, GPU Sold); condition and SSD size move it, check the listing",
    "condition": "discontinued",
    "amazonQuery": "Apple+Mac+Studio+M3+Ultra+256GB",
    "renewedQuery": "Apple+Mac+Studio+M3+Ultra+Renewed",
-   "bestLlmPage": "/best-llm/mac-studio-m3-ultra-256gb/"
+   "bestLlmPage": "/best-llm/mac-studio-m3-ultra-256gb/",
+   "priceRange": [
+    7800,
+    8400
+   ],
+   "priceSales": 8,
+   "priceSource": "https://gpusold.com/mac/mac-studio-m3-ultra",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
   },
   {
    "id": "mac-studio-m3-ultra-512gb",
@@ -464,12 +664,20 @@
    "chip": "M3 Ultra",
    "ram": 512,
    "bandwidth": 819,
-   "priceUsd": 9499,
-   "priceNote": "used/refurbished only: Apple dropped the 512GB M3 Ultra option around 5 Mar 2026 and the model on 25 Aug 2026; last list price shown, check retailer",
+   "priceUsd": 17200,
+   "priceNote": "typical used price, December 2026 (median of US used sales, GPU Sold); condition and SSD size move it, check the listing",
    "condition": "refurb",
    "amazonQuery": "Apple+Mac+Studio+M3+Ultra+512GB",
    "renewedQuery": "Apple+Mac+Studio+M3+Ultra+512GB+Renewed",
-   "bestLlmPage": "/best-llm/mac-studio-m3-ultra-512gb/"
+   "bestLlmPage": "/best-llm/mac-studio-m3-ultra-512gb/",
+   "priceRange": [
+    16500,
+    18000
+   ],
+   "priceSales": 13,
+   "priceSource": "https://gpusold.com/mac/mac-studio-m3-ultra",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
   },
   {
    "id": "mac-mini-m6-16gb",
@@ -478,9 +686,9 @@
    "ram": 16,
    "bandwidth": 153,
    "priceUsd": 899,
-   "priceNote": "Apple list price (apple.com store, checked 2026-11-14; prices include the June 2026 rise), 256GB",
+   "priceNote": "Apple list price (apple.com store, checked 2026-12-27; prices include the June 2026 rise), 256GB",
    "condition": "current",
-   "amazonQuery": "Apple+Mac+mini+M6",
+   "amazonQuery": "Apple+Mac+mini+M6+16GB",
    "renewedQuery": "Apple+Mac+mini+M6+Renewed",
    "bestLlmPage": "/best-llm/mac-mini-m6-16gb/"
   },
@@ -491,9 +699,9 @@
    "ram": 24,
    "bandwidth": 170,
    "priceUsd": 1099,
-   "priceNote": "Apple list price (apple.com store, checked 2026-11-14; prices include the June 2026 rise), 256GB",
+   "priceNote": "Apple list price (apple.com store, checked 2026-12-27; prices include the June 2026 rise), 256GB",
    "condition": "current",
-   "amazonQuery": "Apple+Mac+mini+M6",
+   "amazonQuery": "Apple+Mac+mini+M6+24GB",
    "renewedQuery": "Apple+Mac+mini+M6+Renewed",
    "bestLlmPage": "/best-llm/mac-mini-m6-24gb/"
   },
@@ -504,7 +712,7 @@
    "ram": 32,
    "bandwidth": 170,
    "priceUsd": 1299,
-   "priceNote": "Apple list price (apple.com store, checked 2026-11-14; prices include the June 2026 rise), 256GB",
+   "priceNote": "Apple list price (apple.com store, checked 2026-12-27; prices include the June 2026 rise), 256GB",
    "condition": "current",
    "amazonQuery": "Apple+Mac+mini+M6",
    "renewedQuery": "Apple+Mac+mini+M6+Renewed",
@@ -517,7 +725,7 @@
    "ram": 96,
    "bandwidth": 1228,
    "priceUsd": 5499,
-   "priceNote": "Apple list price (apple.com store, checked 2026-11-14; prices include the June 2026 rise), 30-core CPU/64-core GPU, 1TB",
+   "priceNote": "Apple list price (apple.com store, checked 2026-12-27; prices include the June 2026 rise), 30-core CPU/64-core GPU, 1TB",
    "condition": "current",
    "amazonQuery": "Apple+Mac+Studio+M5+Ultra",
    "renewedQuery": "Apple+Mac+Studio+M5+Ultra+Renewed",
@@ -530,7 +738,7 @@
    "ram": 256,
    "bandwidth": 1228,
    "priceUsd": 9499,
-   "priceNote": "Apple list price (apple.com store, checked 2026-11-14; prices include the June 2026 rise), 30-core CPU/64-core GPU, 1TB (80-core GPU: $10,799; both 1.2 TB/s)",
+   "priceNote": "Apple list price (apple.com store, checked 2026-12-27; prices include the June 2026 rise), 30-core CPU/64-core GPU, 1TB (80-core GPU: $10,799; both 1.2 TB/s)",
    "condition": "current",
    "amazonQuery": "Apple+Mac+Studio+M5+Ultra",
    "renewedQuery": "Apple+Mac+Studio+M5+Ultra+Renewed",
@@ -543,7 +751,7 @@
    "ram": 512,
    "bandwidth": 1228,
    "priceUsd": 22299,
-   "priceNote": "Apple list price (apple.com store, checked 2026-11-14; prices include the June 2026 rise), 36-core CPU/80-core GPU (512GB requires the 80-core GPU), 1TB; orderable since 2026-10-28, Apple quotes 4-6 business days",
+   "priceNote": "Apple list price (apple.com store, checked 2026-12-27; prices include the June 2026 rise), 36-core CPU/80-core GPU (512GB requires the 80-core GPU), 1TB; orderable since 2026-10-28, Apple quotes 4-6 business days",
    "condition": "current",
    "amazonQuery": "Apple+Mac+Studio+M5+Ultra",
    "renewedQuery": "Apple+Mac+Studio+M5+Ultra+Renewed",
@@ -556,9 +764,9 @@
    "ram": 16,
    "bandwidth": 153,
    "priceUsd": 1999,
-   "priceNote": "Apple list price (apple.com store, checked 2026-11-14; prices include the June 2026 rise), 14-inch, 12-core CPU/GPU, 1TB (announced 2026-10-27, ships Nov 6); Apple specifies 153 GB/s for 16GB",
+   "priceNote": "Apple list price (apple.com store, checked 2026-12-27; prices include the June 2026 rise), 14-inch, 12-core CPU/GPU, 1TB (announced 2026-10-27, ships Nov 6); Apple specifies 153 GB/s for 16GB",
    "condition": "current",
-   "amazonQuery": "Apple+MacBook+Pro+M6",
+   "amazonQuery": "Apple+MacBook+Pro+M6+16GB",
    "renewedQuery": "Apple+MacBook+Pro+M6+Renewed",
    "bestLlmPage": "/best-llm/macbook-pro-m6-16gb/"
   },
@@ -569,9 +777,9 @@
    "ram": 24,
    "bandwidth": 170,
    "priceUsd": 2199,
-   "priceNote": "Apple list price (apple.com store, checked 2026-11-14; prices include the June 2026 rise), 14-inch, 12-core CPU/GPU, 1TB (announced 2026-10-27, ships Nov 6)",
+   "priceNote": "Apple list price (apple.com store, checked 2026-12-27; prices include the June 2026 rise), 14-inch, 12-core CPU/GPU, 1TB (announced 2026-10-27, ships Nov 6)",
    "condition": "current",
-   "amazonQuery": "Apple+MacBook+Pro+M6",
+   "amazonQuery": "Apple+MacBook+Pro+M6+24GB",
    "renewedQuery": "Apple+MacBook+Pro+M6+Renewed",
    "bestLlmPage": "/best-llm/macbook-pro-m6-24gb/"
   },
@@ -582,9 +790,9 @@
    "ram": 32,
    "bandwidth": 170,
    "priceUsd": 2399,
-   "priceNote": "Apple list price (apple.com store, checked 2026-11-14; prices include the June 2026 rise), 14-inch, 12-core CPU/GPU, 1TB (announced 2026-10-27, ships Nov 6)",
+   "priceNote": "Apple list price (apple.com store, checked 2026-12-27; prices include the June 2026 rise), 14-inch, 12-core CPU/GPU, 1TB (announced 2026-10-27, ships Nov 6)",
    "condition": "current",
-   "amazonQuery": "Apple+MacBook+Pro+M6",
+   "amazonQuery": "Apple+MacBook+Pro+M6+32GB",
    "renewedQuery": "Apple+MacBook+Pro+M6+Renewed",
    "bestLlmPage": "/best-llm/macbook-pro-m6-32gb/"
   },
@@ -595,9 +803,9 @@
    "ram": 16,
    "bandwidth": 153,
    "priceUsd": 1499,
-   "priceNote": "Apple list price (apple.com store, checked 2026-11-14; prices include the June 2026 rise), 10-core CPU/GPU, 256GB; 153 GB/s assumed: Apple's iMac pages say only 'up to 170GB/s', and every other M6 with 16GB is a 153 GB/s part",
+   "priceNote": "Apple list price (apple.com store, checked 2026-12-27; prices include the June 2026 rise), 10-core CPU/GPU, 256GB; 153 GB/s assumed: Apple's iMac pages say only 'up to 170GB/s', and every other M6 with 16GB is a 153 GB/s part",
    "condition": "current",
-   "amazonQuery": "Apple+iMac+M6",
+   "amazonQuery": "Apple+iMac+M6+16GB",
    "renewedQuery": "Apple+iMac+M6+Renewed",
    "bestLlmPage": "/best-llm/imac-m6-16gb/"
   },
@@ -608,9 +816,9 @@
    "ram": 24,
    "bandwidth": 170,
    "priceUsd": 1699,
-   "priceNote": "Apple list price (apple.com store, checked 2026-11-14; prices include the June 2026 rise), 10-core CPU/GPU, 256GB",
+   "priceNote": "Apple list price (apple.com store, checked 2026-12-27; prices include the June 2026 rise), 10-core CPU/GPU, 256GB",
    "condition": "current",
-   "amazonQuery": "Apple+iMac+M6",
+   "amazonQuery": "Apple+iMac+M6+24GB",
    "renewedQuery": "Apple+iMac+M6+Renewed",
    "bestLlmPage": "/best-llm/imac-m6-24gb/"
   },
@@ -621,7 +829,7 @@
    "ram": 32,
    "bandwidth": 170,
    "priceUsd": 2299,
-   "priceNote": "Apple list price (apple.com store, checked 2026-11-14; prices include the June 2026 rise), 12-core CPU/GPU, 512GB (32GB requires the 12-core model and 512GB)",
+   "priceNote": "Apple list price (apple.com store, checked 2026-12-27; prices include the June 2026 rise), 12-core CPU/GPU, 512GB (32GB requires the 12-core model and 512GB)",
    "condition": "current",
    "amazonQuery": "Apple+iMac+M6",
    "renewedQuery": "Apple+iMac+M6+Renewed",
@@ -634,9 +842,9 @@
    "ram": 16,
    "bandwidth": 153,
    "priceUsd": 1299,
-   "priceNote": "Apple list price (apple.com store, checked 2026-11-14; prices include the June 2026 rise), 13-inch, 8-core GPU, 512GB",
+   "priceNote": "Apple list price (apple.com store, checked 2026-12-27; prices include the June 2026 rise), 13-inch, 8-core GPU, 512GB",
    "condition": "current",
-   "amazonQuery": "Apple+MacBook+Air+M5",
+   "amazonQuery": "Apple+MacBook+Air+M5+16GB",
    "renewedQuery": "Apple+MacBook+Air+M5+Renewed",
    "bestLlmPage": "/best-llm/macbook-air-m5-16gb/"
   },
@@ -647,9 +855,9 @@
    "ram": 24,
    "bandwidth": 153,
    "priceUsd": 1499,
-   "priceNote": "Apple list price (apple.com store, checked 2026-11-14; prices include the June 2026 rise), 13-inch, 10-core GPU, 512GB",
+   "priceNote": "Apple list price (apple.com store, checked 2026-12-27; prices include the June 2026 rise), 13-inch, 10-core GPU, 512GB",
    "condition": "current",
-   "amazonQuery": "Apple+MacBook+Air+M5",
+   "amazonQuery": "Apple+MacBook+Air+M5+24GB",
    "renewedQuery": "Apple+MacBook+Air+M5+Renewed",
    "bestLlmPage": "/best-llm/macbook-air-m5-24gb/"
   },
@@ -660,7 +868,7 @@
    "ram": 32,
    "bandwidth": 153,
    "priceUsd": 1699,
-   "priceNote": "Apple list price (apple.com store, checked 2026-11-14; prices include the June 2026 rise), 13-inch, 10-core GPU, 512GB",
+   "priceNote": "Apple list price (apple.com store, checked 2026-12-27; prices include the June 2026 rise), 13-inch, 10-core GPU, 512GB",
    "condition": "current",
    "amazonQuery": "Apple+MacBook+Air+M5",
    "renewedQuery": "Apple+MacBook+Air+M5+Renewed",
@@ -673,7 +881,7 @@
    "ram": 48,
    "bandwidth": 307,
    "priceUsd": 3099,
-   "priceNote": "Apple list price (apple.com store, checked 2026-11-14; prices include the June 2026 rise), 14-inch 15-core CPU/16-core GPU, 1TB (18c/20g $3,299; 16-inch $3,599)",
+   "priceNote": "Apple list price (apple.com store, checked 2026-12-27; prices include the June 2026 rise), 14-inch 15-core CPU/16-core GPU, 1TB (18c/20g $3,299; 16-inch $3,599)",
    "condition": "current",
    "amazonQuery": "Apple+MacBook+Pro+M5+Pro",
    "renewedQuery": "Apple+MacBook+Pro+M5+Pro+Renewed",
@@ -686,7 +894,7 @@
    "ram": 48,
    "bandwidth": 614,
    "priceUsd": 3099,
-   "priceNote": "Apple list price (apple.com store, checked 2026-11-14; prices include the June 2026 rise), 40-core GPU, 512GB (the cheapest full-bandwidth M5 Max)",
+   "priceNote": "Apple list price (apple.com store, checked 2026-12-27; prices include the June 2026 rise), 40-core GPU, 512GB (the cheapest full-bandwidth M5 Max)",
    "condition": "current",
    "amazonQuery": "Apple+Mac+Studio+M5+Max",
    "renewedQuery": "Apple+Mac+Studio+M5+Max+Renewed",
@@ -698,12 +906,1023 @@
    "chip": "M4 Pro",
    "ram": 48,
    "bandwidth": 273,
-   "priceUsd": 1599,
-   "priceNote": "approximate used/refurbished price, between the 24GB and 64GB entries; check retailer. Apple sold the M4 Pro Mac mini with 24, 48 or 64GB (support.apple.com/en-us/121555) until 25 Aug 2026",
+   "priceUsd": 2000,
+   "priceNote": "typical used price, December 2026 (median of US used sales, GPU Sold); condition and SSD size move it, check the listing",
    "condition": "discontinued",
    "amazonQuery": "Apple+Mac+mini+M4+Pro",
    "renewedQuery": "Apple+Mac+mini+M4+Pro+Renewed",
-   "bestLlmPage": "/best-llm/mac-mini-m4-pro-48gb/"
+   "bestLlmPage": "/best-llm/mac-mini-m4-pro-48gb/",
+   "priceRange": [
+    1950,
+    2100
+   ],
+   "priceSales": 15,
+   "priceSource": "https://gpusold.com/mac/mac-mini-m4-pro",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
+  },
+  {
+   "id": "macbook-pro-m1-max-64gb",
+   "line": "MacBook Pro",
+   "chip": "M1 Max",
+   "ram": 64,
+   "bandwidth": 400,
+   "priceUsd": 1250,
+   "priceNote": "typical used price, December 2026 (median of US used sales, Price Atlas); condition and SSD size move it, check the listing",
+   "condition": "refurb",
+   "amazonQuery": "Apple+MacBook+Pro+M1+Max",
+   "renewedQuery": "Apple+MacBook+Pro+M1+Max+Renewed",
+   "bestLlmPage": "/best-llm/macbook-pro-m1-max-64gb/",
+   "priceRange": [
+    1100,
+    1350
+   ],
+   "priceSales": 32,
+   "priceSource": "https://thepriceatlas.com/computers/apple-laptops/apple/macbook-pro-14-m1-max-2021-64gb-1tb",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
+  },
+  {
+   "id": "macbook-pro-m1-pro-32gb",
+   "line": "MacBook Pro",
+   "chip": "M1 Pro",
+   "ram": 32,
+   "bandwidth": 200,
+   "priceUsd": 780,
+   "priceNote": "typical used price, December 2026 (median of US used sales, Price Atlas); condition and SSD size move it, check the listing",
+   "condition": "refurb",
+   "amazonQuery": "Apple+MacBook+Pro+M1+Pro",
+   "renewedQuery": "Apple+MacBook+Pro+M1+Pro+Renewed",
+   "bestLlmPage": "/best-llm/macbook-pro-m1-pro-32gb/",
+   "priceRange": [
+    780,
+    790
+   ],
+   "priceSales": 4,
+   "priceSource": "https://thepriceatlas.com/computers/apple-laptops/apple/macbook-pro-14",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
+  },
+  {
+   "id": "macbook-pro-m5-max-36gb",
+   "line": "MacBook Pro",
+   "chip": "M5 Max",
+   "ram": 36,
+   "bandwidth": 460,
+   "priceUsd": 4099,
+   "priceNote": "Apple list price (apple.com store, checked 2026-12-27; 14-inch, 32-core GPU)",
+   "condition": "current",
+   "amazonQuery": "Apple+MacBook+Pro+M5+Max+36GB",
+   "bestLlmPage": "/best-llm/macbook-pro-m5-max-36gb/"
+  },
+  {
+   "id": "macbook-pro-m5-max-48gb",
+   "line": "MacBook Pro",
+   "chip": "M5 Max",
+   "ram": 48,
+   "bandwidth": 614,
+   "priceUsd": 4699,
+   "priceNote": "Apple list price (apple.com store, checked 2026-12-27; 14-inch, 40-core GPU)",
+   "condition": "current",
+   "amazonQuery": "Apple+MacBook+Pro+M5+Max",
+   "bestLlmPage": "/best-llm/macbook-pro-m5-max-48gb/"
+  },
+  {
+   "id": "macbook-pro-m5-16gb",
+   "line": "MacBook Pro",
+   "chip": "M5",
+   "ram": 16,
+   "bandwidth": 153,
+   "priceUsd": 1350,
+   "priceNote": "typical used price, December 2026 (asking price, JoshBytes); condition and SSD size move it, check the listing",
+   "condition": "discontinued",
+   "amazonQuery": "Apple+MacBook+Pro+M5",
+   "renewedQuery": "Apple+MacBook+Pro+M5+Renewed",
+   "bestLlmPage": "/best-llm/macbook-pro-m5-16gb/",
+   "priceRange": [
+    1100,
+    1500
+   ],
+   "priceSales": 7,
+   "priceSource": "https://joshbytes.com/buying/mbp-14-m5.html",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "medium"
+  },
+  {
+   "id": "macbook-pro-m5-24gb",
+   "line": "MacBook Pro",
+   "chip": "M5",
+   "ram": 24,
+   "bandwidth": 153,
+   "priceUsd": 1800,
+   "priceNote": "typical used price, December 2026 (refurbished price, Apple Certified Refurbished price history); condition and SSD size move it, check the listing",
+   "condition": "discontinued",
+   "amazonQuery": "Apple+MacBook+Pro+M5",
+   "renewedQuery": "Apple+MacBook+Pro+M5+Renewed",
+   "bestLlmPage": "/best-llm/macbook-pro-m5-24gb/",
+   "priceRange": [
+    1550,
+    2100
+   ],
+   "priceSales": 3,
+   "priceSource": "https://apple-refurb.dantonio.info/product/G1KM2LL/A",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "medium"
+  },
+  {
+   "id": "macbook-pro-m5-32gb",
+   "line": "MacBook Pro",
+   "chip": "M5",
+   "ram": 32,
+   "bandwidth": 153,
+   "priceUsd": 1950,
+   "priceNote": "typical used price, December 2026 (refurbished price, Apple Certified Refurbished price history); condition and SSD size move it, check the listing",
+   "condition": "discontinued",
+   "amazonQuery": "Apple+MacBook+Pro+M5",
+   "renewedQuery": "Apple+MacBook+Pro+M5+Renewed",
+   "bestLlmPage": "/best-llm/macbook-pro-m5-32gb/",
+   "priceRange": [
+    1900,
+    2200
+   ],
+   "priceSales": 3,
+   "priceSource": "https://apple-refurb.dantonio.info/product/G1KM2LL/A",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "medium"
+  },
+  {
+   "id": "macbook-pro-m4-16gb",
+   "line": "MacBook Pro",
+   "chip": "M4",
+   "ram": 16,
+   "bandwidth": 120,
+   "priceUsd": 1100,
+   "priceNote": "typical used price, December 2026 (median of US used sales, Mac Sold); condition and SSD size move it, check the listing",
+   "condition": "discontinued",
+   "amazonQuery": "Apple+MacBook+Pro+M4",
+   "renewedQuery": "Apple+MacBook+Pro+M4+Renewed",
+   "bestLlmPage": "/best-llm/macbook-pro-m4-16gb/",
+   "priceRange": [
+    1000,
+    1150
+   ],
+   "priceSales": 87,
+   "priceSource": "https://bestusedmacbook.com/mac",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
+  },
+  {
+   "id": "macbook-pro-m4-24gb",
+   "line": "MacBook Pro",
+   "chip": "M4",
+   "ram": 24,
+   "bandwidth": 120,
+   "priceUsd": 1400,
+   "priceNote": "typical used price, December 2026 (median of US used sales, Price Atlas); condition and SSD size move it, check the listing",
+   "condition": "discontinued",
+   "amazonQuery": "Apple+MacBook+Pro+M4",
+   "renewedQuery": "Apple+MacBook+Pro+M4+Renewed",
+   "bestLlmPage": "/best-llm/macbook-pro-m4-24gb/",
+   "priceRange": [
+    1200,
+    1500
+   ],
+   "priceSales": 13,
+   "priceSource": "https://thepriceatlas.com/computers/apple-laptops/apple/macbook-pro-14-m4-2024-24gb-1tb",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
+  },
+  {
+   "id": "macbook-pro-m4-32gb",
+   "line": "MacBook Pro",
+   "chip": "M4",
+   "ram": 32,
+   "bandwidth": 120,
+   "priceUsd": 1550,
+   "priceNote": "typical used price, December 2026 (asking price, eBay listing); condition and SSD size move it, check the listing",
+   "condition": "discontinued",
+   "amazonQuery": "Apple+MacBook+Pro+M4",
+   "renewedQuery": "Apple+MacBook+Pro+M4+Renewed",
+   "bestLlmPage": "/best-llm/macbook-pro-m4-32gb/",
+   "priceRange": [
+    1300,
+    1900
+   ],
+   "priceSales": 6,
+   "priceSource": "https://www.ebay.com/itm/147698660680",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "medium"
+  },
+  {
+   "id": "macbook-pro-m4-pro-24gb",
+   "line": "MacBook Pro",
+   "chip": "M4 Pro",
+   "ram": 24,
+   "bandwidth": 273,
+   "priceUsd": 1400,
+   "priceNote": "typical used price, December 2026 (median of US used sales, Price Atlas); condition and SSD size move it, check the listing",
+   "condition": "discontinued",
+   "amazonQuery": "Apple+MacBook+Pro+M4+Pro",
+   "renewedQuery": "Apple+MacBook+Pro+M4+Pro+Renewed",
+   "bestLlmPage": "/best-llm/macbook-pro-m4-pro-24gb/",
+   "priceRange": [
+    1350,
+    1500
+   ],
+   "priceSales": 113,
+   "priceSource": "https://thepriceatlas.com/computers/apple-laptops/apple/macbook-pro-14-m4-pro-2024-24gb-512gb",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
+  },
+  {
+   "id": "macbook-pro-m4-pro-48gb",
+   "line": "MacBook Pro",
+   "chip": "M4 Pro",
+   "ram": 48,
+   "bandwidth": 273,
+   "priceUsd": 1750,
+   "priceNote": "typical used price, December 2026 (median of US used sales, Price Atlas); condition and SSD size move it, check the listing",
+   "condition": "discontinued",
+   "amazonQuery": "Apple+MacBook+Pro+M4+Pro",
+   "renewedQuery": "Apple+MacBook+Pro+M4+Pro+Renewed",
+   "bestLlmPage": "/best-llm/macbook-pro-m4-pro-48gb/",
+   "priceRange": [
+    1700,
+    1900
+   ],
+   "priceSales": 12,
+   "priceSource": "https://thepriceatlas.com/computers/apple-laptops/apple/macbook-pro-14-m4-pro-2024-48gb-512gb",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
+  },
+  {
+   "id": "macbook-pro-m4-max-36gb",
+   "line": "MacBook Pro",
+   "chip": "M4 Max",
+   "ram": 36,
+   "bandwidth": 410,
+   "priceUsd": 2100,
+   "priceNote": "typical used price, December 2026 (median of US used sales, Price Atlas); condition and SSD size move it, check the listing",
+   "condition": "discontinued",
+   "amazonQuery": "Apple+MacBook+Pro+M4+Max",
+   "renewedQuery": "Apple+MacBook+Pro+M4+Max+Renewed",
+   "bestLlmPage": "/best-llm/macbook-pro-m4-max-36gb/",
+   "priceRange": [
+    2000,
+    2200
+   ],
+   "priceSales": 29,
+   "priceSource": "https://thepriceatlas.com/computers/apple-laptops/apple/macbook-pro-14-m4-max-2024-36gb-1tb",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
+  },
+  {
+   "id": "macbook-pro-m4-max-48gb",
+   "line": "MacBook Pro",
+   "chip": "M4 Max",
+   "ram": 48,
+   "bandwidth": 546,
+   "priceUsd": 2600,
+   "priceNote": "typical used price, December 2026 (median of US used sales, Price Atlas); condition and SSD size move it, check the listing",
+   "condition": "discontinued",
+   "amazonQuery": "Apple+MacBook+Pro+M4+Max",
+   "renewedQuery": "Apple+MacBook+Pro+M4+Max+Renewed",
+   "bestLlmPage": "/best-llm/macbook-pro-m4-max-48gb/",
+   "priceRange": [
+    2500,
+    2700
+   ],
+   "priceSales": 32,
+   "priceSource": "https://thepriceatlas.com/computers/apple-laptops/apple/macbook-pro-16-m4-max-2024-48gb-1tb",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
+  },
+  {
+   "id": "macbook-pro-m4-max-64gb",
+   "line": "MacBook Pro",
+   "chip": "M4 Max",
+   "ram": 64,
+   "bandwidth": 546,
+   "priceUsd": 3000,
+   "priceNote": "typical used price, December 2026 (median of US used sales, Price Atlas); condition and SSD size move it, check the listing",
+   "condition": "discontinued",
+   "amazonQuery": "Apple+MacBook+Pro+M4+Max",
+   "renewedQuery": "Apple+MacBook+Pro+M4+Max+Renewed",
+   "bestLlmPage": "/best-llm/macbook-pro-m4-max-64gb/",
+   "priceRange": [
+    2850,
+    3300
+   ],
+   "priceSales": 14,
+   "priceSource": "https://thepriceatlas.com/computers/apple-laptops/apple/macbook-pro-16-m4-max-2024-64gb-1tb",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
+  },
+  {
+   "id": "macbook-pro-m4-max-128gb",
+   "line": "MacBook Pro",
+   "chip": "M4 Max",
+   "ram": 128,
+   "bandwidth": 546,
+   "priceUsd": 3850,
+   "priceNote": "typical used price, December 2026 (median of US used sales, Price Atlas); condition and SSD size move it, check the listing",
+   "condition": "discontinued",
+   "amazonQuery": "Apple+MacBook+Pro+M4+Max",
+   "renewedQuery": "Apple+MacBook+Pro+M4+Max+Renewed",
+   "bestLlmPage": "/best-llm/macbook-pro-m4-max-128gb/",
+   "priceRange": [
+    3400,
+    4400
+   ],
+   "priceSales": 7,
+   "priceSource": "https://thepriceatlas.com/computers/apple-laptops/apple/macbook-pro-16-m4-max-2024-128gb-1tb",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
+  },
+  {
+   "id": "macbook-pro-m3-16gb",
+   "line": "MacBook Pro",
+   "chip": "M3",
+   "ram": 16,
+   "bandwidth": 100,
+   "priceUsd": 870,
+   "priceNote": "typical used price, December 2026 (median of US used sales, Price Atlas); condition and SSD size move it, check the listing",
+   "condition": "refurb",
+   "amazonQuery": "Apple+MacBook+Pro+M3",
+   "renewedQuery": "Apple+MacBook+Pro+M3+Renewed",
+   "bestLlmPage": "/best-llm/macbook-pro-m3-16gb/",
+   "priceRange": [
+    850,
+    920
+   ],
+   "priceSales": 10,
+   "priceSource": "https://thepriceatlas.com/computers/apple-laptops/apple/macbook-pro-14",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
+  },
+  {
+   "id": "macbook-pro-m3-24gb",
+   "line": "MacBook Pro",
+   "chip": "M3",
+   "ram": 24,
+   "bandwidth": 100,
+   "priceUsd": 1150,
+   "priceNote": "typical used price, December 2026 (asking price, eBay listing); condition and SSD size move it, check the listing",
+   "condition": "refurb",
+   "amazonQuery": "Apple+MacBook+Pro+M3",
+   "renewedQuery": "Apple+MacBook+Pro+M3+Renewed",
+   "bestLlmPage": "/best-llm/macbook-pro-m3-24gb/",
+   "priceRange": [
+    930,
+    1400
+   ],
+   "priceSales": 4,
+   "priceSource": "https://www.ebay.com/itm/940159058884",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "medium"
+  },
+  {
+   "id": "macbook-pro-m3-pro-18gb",
+   "line": "MacBook Pro",
+   "chip": "M3 Pro",
+   "ram": 18,
+   "bandwidth": 150,
+   "priceUsd": 1000,
+   "priceNote": "typical used price, December 2026 (median of US used sales, Price Atlas); condition and SSD size move it, check the listing",
+   "condition": "refurb",
+   "amazonQuery": "Apple+MacBook+Pro+M3+Pro",
+   "renewedQuery": "Apple+MacBook+Pro+M3+Pro+Renewed",
+   "bestLlmPage": "/best-llm/macbook-pro-m3-pro-18gb/",
+   "priceRange": [
+    950,
+    1100
+   ],
+   "priceSales": 41,
+   "priceSource": "https://thepriceatlas.com/computers/apple-laptops/apple/macbook-pro-14-m3-pro-2023-18gb-512gb",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
+  },
+  {
+   "id": "macbook-pro-m3-pro-36gb",
+   "line": "MacBook Pro",
+   "chip": "M3 Pro",
+   "ram": 36,
+   "bandwidth": 150,
+   "priceUsd": 1300,
+   "priceNote": "typical used price, December 2026 (median of US used sales, Price Atlas); condition and SSD size move it, check the listing",
+   "condition": "refurb",
+   "amazonQuery": "Apple+MacBook+Pro+M3+Pro",
+   "renewedQuery": "Apple+MacBook+Pro+M3+Pro+Renewed",
+   "bestLlmPage": "/best-llm/macbook-pro-m3-pro-36gb/",
+   "priceRange": [
+    1200,
+    1500
+   ],
+   "priceSales": 20,
+   "priceSource": "https://thepriceatlas.com/computers/apple-laptops/apple/macbook-pro-14-m3-pro-2023-36gb-512gb",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
+  },
+  {
+   "id": "macbook-pro-m3-max-36gb",
+   "line": "MacBook Pro",
+   "chip": "M3 Max",
+   "ram": 36,
+   "bandwidth": 300,
+   "priceUsd": 1700,
+   "priceNote": "typical used price, December 2026 (median of US used sales, Price Atlas); condition and SSD size move it, check the listing",
+   "condition": "refurb",
+   "amazonQuery": "Apple+MacBook+Pro+M3+Max",
+   "renewedQuery": "Apple+MacBook+Pro+M3+Max+Renewed",
+   "bestLlmPage": "/best-llm/macbook-pro-m3-max-36gb/",
+   "priceRange": [
+    1600,
+    1750
+   ],
+   "priceSales": 34,
+   "priceSource": "https://thepriceatlas.com/computers/apple-laptops/apple/macbook-pro-14-m3-max-2023-36gb-1tb",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
+  },
+  {
+   "id": "macbook-pro-m3-max-48gb",
+   "line": "MacBook Pro",
+   "chip": "M3 Max",
+   "ram": 48,
+   "bandwidth": 400,
+   "priceUsd": 2000,
+   "priceNote": "typical used price, December 2026 (median of US used sales, Price Atlas); condition and SSD size move it, check the listing",
+   "condition": "refurb",
+   "amazonQuery": "Apple+MacBook+Pro+M3+Max",
+   "renewedQuery": "Apple+MacBook+Pro+M3+Max+Renewed",
+   "bestLlmPage": "/best-llm/macbook-pro-m3-max-48gb/",
+   "priceRange": [
+    1950,
+    2100
+   ],
+   "priceSales": 37,
+   "priceSource": "https://thepriceatlas.com/computers/apple-laptops/apple/macbook-pro-16-m3-max-2023-48gb-1tb",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
+  },
+  {
+   "id": "macbook-pro-m3-max-96gb",
+   "line": "MacBook Pro",
+   "chip": "M3 Max",
+   "ram": 96,
+   "bandwidth": 300,
+   "priceUsd": 2650,
+   "priceNote": "typical used price, December 2026 (median of US used sales, Price Atlas); condition and SSD size move it, check the listing",
+   "condition": "refurb",
+   "amazonQuery": "Apple+MacBook+Pro+M3+Max",
+   "renewedQuery": "Apple+MacBook+Pro+M3+Max+Renewed",
+   "bestLlmPage": "/best-llm/macbook-pro-m3-max-96gb/",
+   "priceRange": [
+    2500,
+    2900
+   ],
+   "priceSales": 5,
+   "priceSource": "https://thepriceatlas.com/computers/apple-laptops/apple/macbook-pro-16-m3-max-2023-96gb-1tb",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
+  },
+  {
+   "id": "macbook-pro-m2-pro-16gb",
+   "line": "MacBook Pro",
+   "chip": "M2 Pro",
+   "ram": 16,
+   "bandwidth": 200,
+   "priceUsd": 840,
+   "priceNote": "typical used price, December 2026 (median of US used sales, Price Atlas); condition and SSD size move it, check the listing",
+   "condition": "refurb",
+   "amazonQuery": "Apple+MacBook+Pro+M2+Pro",
+   "renewedQuery": "Apple+MacBook+Pro+M2+Pro+Renewed",
+   "bestLlmPage": "/best-llm/macbook-pro-m2-pro-16gb/",
+   "priceRange": [
+    810,
+    890
+   ],
+   "priceSales": 46,
+   "priceSource": "https://thepriceatlas.com/computers/apple-laptops/apple/macbook-pro-14-m2-pro-2023-16gb-512gb",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
+  },
+  {
+   "id": "macbook-pro-m2-pro-32gb",
+   "line": "MacBook Pro",
+   "chip": "M2 Pro",
+   "ram": 32,
+   "bandwidth": 200,
+   "priceUsd": 980,
+   "priceNote": "typical used price, December 2026 (median of US used sales, Price Atlas); condition and SSD size move it, check the listing",
+   "condition": "refurb",
+   "amazonQuery": "Apple+MacBook+Pro+M2+Pro",
+   "renewedQuery": "Apple+MacBook+Pro+M2+Pro+Renewed",
+   "bestLlmPage": "/best-llm/macbook-pro-m2-pro-32gb/",
+   "priceRange": [
+    920,
+    1100
+   ],
+   "priceSales": 12,
+   "priceSource": "https://thepriceatlas.com/computers/apple-laptops/apple/macbook-pro-14-m2-pro-2023-32gb-512gb",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
+  },
+  {
+   "id": "macbook-pro-m2-max-32gb",
+   "line": "MacBook Pro",
+   "chip": "M2 Max",
+   "ram": 32,
+   "bandwidth": 400,
+   "priceUsd": 1300,
+   "priceNote": "typical used price, December 2026 (median of US used sales, Price Atlas); condition and SSD size move it, check the listing",
+   "condition": "refurb",
+   "amazonQuery": "Apple+MacBook+Pro+M2+Max",
+   "renewedQuery": "Apple+MacBook+Pro+M2+Max+Renewed",
+   "bestLlmPage": "/best-llm/macbook-pro-m2-max-32gb/",
+   "priceRange": [
+    1250,
+    1400
+   ],
+   "priceSales": 25,
+   "priceSource": "https://thepriceatlas.com/computers/apple-laptops/apple/macbook-pro-14-m2-max-2023-32gb-1tb",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
+  },
+  {
+   "id": "macbook-pro-m2-max-64gb",
+   "line": "MacBook Pro",
+   "chip": "M2 Max",
+   "ram": 64,
+   "bandwidth": 400,
+   "priceUsd": 1650,
+   "priceNote": "typical used price, December 2026 (median of US used sales, Price Atlas); condition and SSD size move it, check the listing",
+   "condition": "refurb",
+   "amazonQuery": "Apple+MacBook+Pro+M2+Max",
+   "renewedQuery": "Apple+MacBook+Pro+M2+Max+Renewed",
+   "bestLlmPage": "/best-llm/macbook-pro-m2-max-64gb/",
+   "priceRange": [
+    1600,
+    1700
+   ],
+   "priceSales": 9,
+   "priceSource": "https://thepriceatlas.com/computers/apple-laptops/apple/macbook-pro-14-m2-max-2023-64gb-1tb",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
+  },
+  {
+   "id": "macbook-pro-m2-max-96gb",
+   "line": "MacBook Pro",
+   "chip": "M2 Max",
+   "ram": 96,
+   "bandwidth": 400,
+   "priceUsd": 2600,
+   "priceNote": "typical used price, December 2026 (median of US used sales, Price Atlas); condition and SSD size move it, check the listing",
+   "condition": "refurb",
+   "amazonQuery": "Apple+MacBook+Pro+M2+Max",
+   "renewedQuery": "Apple+MacBook+Pro+M2+Max+Renewed",
+   "bestLlmPage": "/best-llm/macbook-pro-m2-max-96gb/",
+   "priceRange": [
+    2500,
+    2900
+   ],
+   "priceSales": 5,
+   "priceSource": "https://thepriceatlas.com/computers/apple-laptops/apple/macbook-pro-16-m2-max-2023-96gb-2tb",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
+  },
+  {
+   "id": "macbook-pro-m1-pro-16gb",
+   "line": "MacBook Pro",
+   "chip": "M1 Pro",
+   "ram": 16,
+   "bandwidth": 200,
+   "priceUsd": 670,
+   "priceNote": "typical used price, December 2026 (median of US used sales, Mac Sold); condition and SSD size move it, check the listing",
+   "condition": "refurb",
+   "amazonQuery": "Apple+MacBook+Pro+M1+Pro",
+   "renewedQuery": "Apple+MacBook+Pro+M1+Pro+Renewed",
+   "bestLlmPage": "/best-llm/macbook-pro-m1-pro-16gb/",
+   "priceRange": [
+    630,
+    700
+   ],
+   "priceSales": 153,
+   "priceSource": "https://bestusedmacbook.com/mac/used-macbook-pro-14-m1-pro",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
+  },
+  {
+   "id": "macbook-pro-m1-max-32gb",
+   "line": "MacBook Pro",
+   "chip": "M1 Max",
+   "ram": 32,
+   "bandwidth": 400,
+   "priceUsd": 1000,
+   "priceNote": "typical used price, December 2026 (median of US used sales, Price Atlas); condition and SSD size move it, check the listing",
+   "condition": "refurb",
+   "amazonQuery": "Apple+MacBook+Pro+M1+Max",
+   "renewedQuery": "Apple+MacBook+Pro+M1+Max+Renewed",
+   "bestLlmPage": "/best-llm/macbook-pro-m1-max-32gb/",
+   "priceRange": [
+    910,
+    1100
+   ],
+   "priceSales": 25,
+   "priceSource": "https://thepriceatlas.com/computers/apple-laptops/apple/macbook-pro-14-m1-max-2021-32gb-1tb",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
+  },
+  {
+   "id": "mac-mini-m4-32gb",
+   "line": "Mac mini",
+   "chip": "M4",
+   "ram": 32,
+   "bandwidth": 120,
+   "priceUsd": 1250,
+   "priceNote": "typical used price, December 2026 (median of US used sales, GPU Sold); condition and SSD size move it, check the listing",
+   "condition": "discontinued",
+   "amazonQuery": "Apple+Mac+mini+M4",
+   "renewedQuery": "Apple+Mac+mini+M4+Renewed",
+   "bestLlmPage": "/best-llm/mac-mini-m4-32gb/",
+   "priceRange": [
+    1200,
+    1350
+   ],
+   "priceSales": 8,
+   "priceSource": "https://gpusold.com/mac/mac-mini-m4",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
+  },
+  {
+   "id": "mac-mini-m2-8gb",
+   "line": "Mac mini",
+   "chip": "M2",
+   "ram": 8,
+   "bandwidth": 100,
+   "priceUsd": 430,
+   "priceNote": "typical used price, December 2026 (median of US used sales, GPU Sold); condition and SSD size move it, check the listing",
+   "condition": "refurb",
+   "amazonQuery": "Apple+Mac+mini+M2",
+   "renewedQuery": "Apple+Mac+mini+M2+Renewed",
+   "bestLlmPage": "/best-llm/mac-mini-m2-8gb/",
+   "priceRange": [
+    420,
+    440
+   ],
+   "priceSales": 24,
+   "priceSource": "https://gpusold.com/mac/mac-mini-m2",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
+  },
+  {
+   "id": "mac-mini-m2-16gb",
+   "line": "Mac mini",
+   "chip": "M2",
+   "ram": 16,
+   "bandwidth": 100,
+   "priceUsd": 610,
+   "priceNote": "typical used price, December 2026 (median of US used sales, GPU Sold); condition and SSD size move it, check the listing",
+   "condition": "refurb",
+   "amazonQuery": "Apple+Mac+mini+M2",
+   "renewedQuery": "Apple+Mac+mini+M2+Renewed",
+   "bestLlmPage": "/best-llm/mac-mini-m2-16gb/",
+   "priceRange": [
+    580,
+    660
+   ],
+   "priceSales": 14,
+   "priceSource": "https://gpusold.com/mac/mac-mini-m2",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
+  },
+  {
+   "id": "mac-mini-m2-24gb",
+   "line": "Mac mini",
+   "chip": "M2",
+   "ram": 24,
+   "bandwidth": 100,
+   "priceUsd": 840,
+   "priceNote": "typical used price, December 2026 (median of US used sales, GPU Sold); condition and SSD size move it, check the listing",
+   "condition": "refurb",
+   "amazonQuery": "Apple+Mac+mini+M2",
+   "renewedQuery": "Apple+Mac+mini+M2+Renewed",
+   "bestLlmPage": "/best-llm/mac-mini-m2-24gb/",
+   "priceRange": [
+    710,
+    1200
+   ],
+   "priceSales": 8,
+   "priceSource": "https://gpusold.com/mac/mac-mini-m2",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
+  },
+  {
+   "id": "mac-mini-m1-8gb",
+   "line": "Mac mini",
+   "chip": "M1",
+   "ram": 8,
+   "bandwidth": 68,
+   "priceUsd": 360,
+   "priceNote": "typical used price, December 2026 (median of US used sales, GPU Sold); condition and SSD size move it, check the listing",
+   "condition": "refurb",
+   "amazonQuery": "Apple+Mac+mini+M1",
+   "renewedQuery": "Apple+Mac+mini+M1+Renewed",
+   "bestLlmPage": "/best-llm/mac-mini-m1-8gb/",
+   "priceRange": [
+    350,
+    380
+   ],
+   "priceSales": 40,
+   "priceSource": "https://gpusold.com/mac/mac-mini-m1",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
+  },
+  {
+   "id": "mac-mini-m1-16gb",
+   "line": "Mac mini",
+   "chip": "M1",
+   "ram": 16,
+   "bandwidth": 68,
+   "priceUsd": 500,
+   "priceNote": "typical used price, December 2026 (median of US used sales, GPU Sold); condition and SSD size move it, check the listing",
+   "condition": "refurb",
+   "amazonQuery": "Apple+Mac+mini+M1",
+   "renewedQuery": "Apple+Mac+mini+M1+Renewed",
+   "bestLlmPage": "/best-llm/mac-mini-m1-16gb/",
+   "priceRange": [
+    440,
+    560
+   ],
+   "priceSales": 24,
+   "priceSource": "https://gpusold.com/mac/mac-mini-m1",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
+  },
+  {
+   "id": "mac-studio-m4-max-36gb",
+   "line": "Mac Studio",
+   "chip": "M4 Max",
+   "ram": 36,
+   "bandwidth": 410,
+   "priceUsd": 1800,
+   "priceNote": "typical used price, December 2026 (median of US used sales, GPU Sold); condition and SSD size move it, check the listing",
+   "condition": "discontinued",
+   "amazonQuery": "Apple+Mac+Studio+M4+Max",
+   "renewedQuery": "Apple+Mac+Studio+M4+Max+Renewed",
+   "bestLlmPage": "/best-llm/mac-studio-m4-max-36gb/",
+   "priceRange": [
+    1750,
+    1850
+   ],
+   "priceSales": 48,
+   "priceSource": "https://gpusold.com/mac/mac-studio-m4-max",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
+  },
+  {
+   "id": "mac-studio-m4-max-48gb",
+   "line": "Mac Studio",
+   "chip": "M4 Max",
+   "ram": 48,
+   "bandwidth": 546,
+   "priceUsd": 2500,
+   "priceNote": "typical used price, December 2026 (median of US used sales, GPU Sold); condition and SSD size move it, check the listing",
+   "condition": "discontinued",
+   "amazonQuery": "Apple+Mac+Studio+M4+Max",
+   "renewedQuery": "Apple+Mac+Studio+M4+Max+Renewed",
+   "bestLlmPage": "/best-llm/mac-studio-m4-max-48gb/",
+   "priceRange": [
+    2400,
+    2650
+   ],
+   "priceSales": 8,
+   "priceSource": "https://gpusold.com/mac/mac-studio-m4-max",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
+  },
+  {
+   "id": "mac-studio-m3-ultra-96gb",
+   "line": "Mac Studio",
+   "chip": "M3 Ultra",
+   "ram": 96,
+   "bandwidth": 819,
+   "priceUsd": 4300,
+   "priceNote": "typical used price, December 2026 (median of US used sales, GPU Sold); condition and SSD size move it, check the listing",
+   "condition": "discontinued",
+   "amazonQuery": "Apple+Mac+Studio+M3+Ultra",
+   "renewedQuery": "Apple+Mac+Studio+M3+Ultra+Renewed",
+   "bestLlmPage": "/best-llm/mac-studio-m3-ultra-96gb/",
+   "priceRange": [
+    4200,
+    4450
+   ],
+   "priceSales": 15,
+   "priceSource": "https://gpusold.com/mac/mac-studio-m3-ultra",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
+  },
+  {
+   "id": "mac-studio-m2-ultra-64gb",
+   "line": "Mac Studio",
+   "chip": "M2 Ultra",
+   "ram": 64,
+   "bandwidth": 800,
+   "priceUsd": 3100,
+   "priceNote": "typical used price, December 2026 (median of US used sales, GPU Sold); condition and SSD size move it, check the listing",
+   "condition": "refurb",
+   "amazonQuery": "Apple+Mac+Studio+M2+Ultra",
+   "renewedQuery": "Apple+Mac+Studio+M2+Ultra+Renewed",
+   "bestLlmPage": "/best-llm/mac-studio-m2-ultra-64gb/",
+   "priceRange": [
+    3000,
+    3250
+   ],
+   "priceSales": 11,
+   "priceSource": "https://gpusold.com/mac/mac-studio-m2-ultra",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
+  },
+  {
+   "id": "mac-studio-m2-max-96gb",
+   "line": "Mac Studio",
+   "chip": "M2 Max",
+   "ram": 96,
+   "bandwidth": 400,
+   "priceUsd": 2900,
+   "priceNote": "typical used price, December 2026 (median of US used sales, GPU Sold); condition and SSD size move it, check the listing",
+   "condition": "refurb",
+   "amazonQuery": "Apple+Mac+Studio+M2+Max",
+   "renewedQuery": "Apple+Mac+Studio+M2+Max+Renewed",
+   "bestLlmPage": "/best-llm/mac-studio-m2-max-96gb/",
+   "priceRange": [
+    2000,
+    3350
+   ],
+   "priceSales": 8,
+   "priceSource": "https://gpusold.com/mac/mac-studio-m2-max",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
+  },
+  {
+   "id": "mac-studio-m1-max-32gb",
+   "line": "Mac Studio",
+   "chip": "M1 Max",
+   "ram": 32,
+   "bandwidth": 400,
+   "priceUsd": 1200,
+   "priceNote": "typical used price, December 2026 (median of US used sales, GPU Sold); condition and SSD size move it, check the listing",
+   "condition": "refurb",
+   "amazonQuery": "Apple+Mac+Studio+M1+Max",
+   "renewedQuery": "Apple+Mac+Studio+M1+Max+Renewed",
+   "bestLlmPage": "/best-llm/mac-studio-m1-max-32gb/",
+   "priceRange": [
+    1150,
+    1300
+   ],
+   "priceSales": 16,
+   "priceSource": "https://gpusold.com/mac/mac-studio-m1-max",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
+  },
+  {
+   "id": "mac-studio-m1-max-64gb",
+   "line": "Mac Studio",
+   "chip": "M1 Max",
+   "ram": 64,
+   "bandwidth": 400,
+   "priceUsd": 1900,
+   "priceNote": "typical used price, December 2026 (median of US used sales, GPU Sold); condition and SSD size move it, check the listing",
+   "condition": "refurb",
+   "amazonQuery": "Apple+Mac+Studio+M1+Max",
+   "renewedQuery": "Apple+Mac+Studio+M1+Max+Renewed",
+   "bestLlmPage": "/best-llm/mac-studio-m1-max-64gb/",
+   "priceRange": [
+    1800,
+    2000
+   ],
+   "priceSales": 13,
+   "priceSource": "https://gpusold.com/mac/mac-studio-m1-max",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
+  },
+  {
+   "id": "macbook-air-m4-32gb",
+   "line": "MacBook Air",
+   "chip": "M4",
+   "ram": 32,
+   "bandwidth": 120,
+   "priceUsd": 1250,
+   "priceNote": "typical used price, December 2026 (refurbished price, Apple Certified Refurbished price history); condition and SSD size move it, check the listing",
+   "condition": "discontinued",
+   "amazonQuery": "Apple+MacBook+Air+M4",
+   "renewedQuery": "Apple+MacBook+Air+M4+Renewed",
+   "bestLlmPage": "/best-llm/macbook-air-m4-32gb/",
+   "priceRange": [
+    1100,
+    1550
+   ],
+   "priceSales": 6,
+   "priceSource": "https://apple-refurb.dantonio.info/product/G1GS4LL/A",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "medium"
+  },
+  {
+   "id": "macbook-air-m3-8gb",
+   "line": "MacBook Air",
+   "chip": "M3",
+   "ram": 8,
+   "bandwidth": 100,
+   "priceUsd": 630,
+   "priceNote": "typical used price, December 2026 (median of US used sales, Price Atlas); condition and SSD size move it, check the listing",
+   "condition": "refurb",
+   "amazonQuery": "Apple+MacBook+Air+M3",
+   "renewedQuery": "Apple+MacBook+Air+M3+Renewed",
+   "bestLlmPage": "/best-llm/macbook-air-m3-8gb/",
+   "priceRange": [
+    600,
+    660
+   ],
+   "priceSales": 25,
+   "priceSource": "https://thepriceatlas.com/computers/apple-laptops/apple/macbook-air-13",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
+  },
+  {
+   "id": "macbook-air-m2-8gb",
+   "line": "MacBook Air",
+   "chip": "M2",
+   "ram": 8,
+   "bandwidth": 100,
+   "priceUsd": 500,
+   "priceNote": "typical used price, December 2026 (median of US used sales, Mac Sold); condition and SSD size move it, check the listing",
+   "condition": "refurb",
+   "amazonQuery": "Apple+MacBook+Air+M2",
+   "renewedQuery": "Apple+MacBook+Air+M2+Renewed",
+   "bestLlmPage": "/best-llm/macbook-air-m2-8gb/",
+   "priceRange": [
+    450,
+    530
+   ],
+   "priceSales": 209,
+   "priceSource": "https://bestusedmacbook.com/mac/used-macbook-air-m2-13",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
+  },
+  {
+   "id": "imac-m4-16gb",
+   "line": "iMac",
+   "chip": "M4",
+   "ram": 16,
+   "bandwidth": 120,
+   "priceUsd": 900,
+   "priceNote": "typical used price, December 2026 (median of US used sales, Price Atlas); condition and SSD size move it, check the listing",
+   "condition": "discontinued",
+   "amazonQuery": "Apple+iMac+M4",
+   "renewedQuery": "Apple+iMac+M4+Renewed",
+   "bestLlmPage": "/best-llm/imac-m4-16gb/",
+   "priceRange": [
+    700,
+    980
+   ],
+   "priceSales": 60,
+   "priceSource": "https://thepriceatlas.com/computers/all-in-ones/apple/imac-24-m4-2024-16gb-256gb",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "high"
+  },
+  {
+   "id": "imac-m4-24gb",
+   "line": "iMac",
+   "chip": "M4",
+   "ram": 24,
+   "bandwidth": 120,
+   "priceUsd": 1150,
+   "priceNote": "typical used price, December 2026 (refurbished price, eBay Refurbished listing, ended); condition and SSD size move it, check the listing",
+   "condition": "discontinued",
+   "amazonQuery": "Apple+iMac+M4",
+   "renewedQuery": "Apple+iMac+M4+Renewed",
+   "bestLlmPage": "/best-llm/imac-m4-24gb/",
+   "priceRange": [
+    770,
+    1350
+   ],
+   "priceSales": 3,
+   "priceSource": "https://www.ebay.com/itm/287549507496",
+   "priceChecked": "2026-12-27",
+   "priceConfidence": "medium"
+  },
+  {
+   "id": "imac-m4-32gb",
+   "line": "iMac",
+   "chip": "M4",
+   "ram": 32,
+   "bandwidth": 120,
+   "priceUsd": null,
+   "priceNote": "no sourced used price yet; memory options and bandwidth from support.apple.com/en-us/121557",
+   "condition": "discontinued",
+   "amazonQuery": "Apple+iMac+M4",
+   "renewedQuery": "Apple+iMac+M4+Renewed",
+   "bestLlmPage": "/best-llm/imac-m4-32gb/"
   }
  ]
 }

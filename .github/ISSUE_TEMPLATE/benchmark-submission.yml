@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for contributing. Accepted results join the LLMCheck index as **community** rows, credited to your GitHub handle, at the next data release.
+        Thanks for contributing. An accepted run becomes a **community** row in the LLMCheck index, with a link to this issue, in a later data release. This issue is public.
 
         **Shortcut:** [`tools/llmcheck-bench.sh`](https://github.com/Humanoid-Intel/llmcheck-data/blob/main/tools/llmcheck-bench.sh) runs llama-bench or mlx_lm.benchmark, detects your chip, GPU cores and RAM, and prints a link that fills in most of this form. It makes no network calls.
 
@@ -84,7 +84,7 @@ body:
     attributes:
       label: Runtime + exact version
       description: "`ollama --version`, the build number llama-bench prints, `pip show mlx-lm`, or LM Studio's version plus its engine version."
-      placeholder: "llama.cpp b12521 / Ollama 0.40.16 / mlx-lm 0.32.2 / LM Studio 0.4.24 (MLX engine 1.13.1)"
+      placeholder: "llama.cpp b13688 / Ollama 0.40.26 / mlx-lm 0.32.2 / LM Studio 0.4.32 plus its engine version"
     validations:
       required: true
   - type: input

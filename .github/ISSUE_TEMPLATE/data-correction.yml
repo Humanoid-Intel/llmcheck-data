@@ -1,0 +1,37 @@
+name: Data correction
+description: Report a wrong figure, model, Mac, licence or sentence in the LLMCheck data or on llmcheck.net.
+title: "[Correction] "
+labels: ["data-correction"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for checking. This issue is public. Corrections made so far are listed at [llmcheck.net/corrections](https://llmcheck.net/corrections).
+  - type: input
+    id: where
+    attributes:
+      label: Where is it?
+      description: The address of the page, or the file and the row (model, chip, quant).
+      placeholder: "https://llmcheck.net/... or data/benchmarks.json: <model>, M4 Pro, Q4_K_M"
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What does it say now?
+      description: Copy the sentence or the number that is wrong.
+    validations:
+      required: true
+  - type: textarea
+    id: right
+    attributes:
+      label: What should it say?
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Link that shows it
+      description: A model card, a release note, a specification page or a benchmark run. A correction needs a source that anyone can open.
+    validations:
+      required: true

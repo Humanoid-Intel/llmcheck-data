@@ -2,6 +2,33 @@
 
 Dataset syncs, newest first. The site's own changelog: [llmcheck.net/changelog](https://llmcheck.net/changelog).
 
+## Data 2026-12-28 (released 28 December 2026)
+
+Replaces the 18 November 2026 files. Every file is as published on llmcheck.net.
+
+**Read this first**
+- **Used-Mac prices corrected.** Two in three of the 29 used prices in `macs.json` were more than 15% off, most of the high-memory ones far too low. They are now typical US sale prices with a range, a source and a check date.
+- **Estimates refitted.** Small mixture-of-experts estimates for M1, M2 and M3 chips were too high and fell by up to about a third ([methodology](https://llmcheck.net/methodology#refit-december)). Measured rows are unchanged.
+- **GLM 5.2 corrected.** Its capability score had leaned on a SWE-bench Pro figure we could not trace to a source.
+- All corrections to the index: [llmcheck.net/corrections](https://llmcheck.net/corrections).
+
+**Catalog** (130 → 143 models).
+- 18 added: Muse Glimmer 1.5 30B, Nanbeige4.3-3B, Nemotron-Labs Cascade-3, Amazon Ergo, Ternary Bonsai 2.5 27B, Ling-3.2-flash, Ling-3.3-flash, Mistral 5 Nano Preview, Mistral 5 Flash Preview, Raon-1 mini, Ling-3.2-air, ERNIE 5.5 Flash Preview, Inkling 2 Mini, Hy4.1 flash, Hy4, Qwen4-35B-A3B, Aion 1.0 Instruct 2.3B, GLM-5.4.
+- 5 from the old file are gone:
+  - KAT-Coder-V2.5, Bonsai 27B, Hermes 4 70B, Ternary Bonsai 2 27B, Nemotron 3.5 Bolt E4B: removed, or replaced by a newer version (reasons in the [site changelog](https://llmcheck.net/changelog)).
+
+**Benchmarks** (620 → 802 rows).
+- Now: 74 sourced, 422 community and 306 estimated rows; 496 measured rows cover 77 models on 19 chips. Every row carries its provenance and, if measured, its source URL.
+- New model fields: `capEvidence` (34), `fileChecked` (134), `fileGB` (134), `fileSrc` (134), `loops` (4), `minRamSrc` (10), `ngramSSD` (2), `totalNote` (6), `totalParams` (138) (see README > Fields).
+- New Mac fields: `priceChecked` (73), `priceConfidence` (73), `priceRange` (73), `priceSales` (73), `priceSource` (73) (see README > Fields).
+
+**Macs** (54 → 103 configurations).
+- By condition: 44 refurb, 30 discontinued, 29 current.
+
+**Repository**
+- New files: `LICENSE`, `.github/ISSUE_TEMPLATE/data-correction.yml`.
+- The previous files remain in this repository's git history (last commit before this sync: 4e573a6, 18 Nov 2026).
+
 ## Data 2026-11-18 (released 19 November 2026)
 
 First sync since the 11 July 2026 files, which no longer matched llmcheck.net. Every file is now as published on the site.

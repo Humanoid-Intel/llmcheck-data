@@ -5,11 +5,11 @@ LLMCheck runs no benchmarks of its own. Every measured row in this dataset is ei
 ## How a benchmark gets into the index
 
 1. **Measure.** Run [`tools/llmcheck-bench.sh`](tools/llmcheck-bench.sh) on a GGUF file (llama.cpp) or an MLX model you already have, or follow the manual steps at [llmcheck.net/contribute](https://llmcheck.net/contribute) (Ollama, LM Studio, llama.cpp, mlx-lm).
-2. **Submit** through the [Benchmark submission form](../../issues/new?template=benchmark-submission.yml). The raw output paste is required: it is how a number gets checked. No GitHub account? Email the same details to llmcheck@protonmail.com.
-3. **Review.** A maintainer checks the paste against the figures, checks the run against the memory-bandwidth ceiling for that chip and model, and compares it with the index's estimate. A result far from the estimate gets a question, not an automatic rejection.
-4. **Merge.** An accepted run becomes one `community` row in `data/benchmarks.json` and `data/benchmarks.csv`, with the issue as its source, and is published on llmcheck.net at the next data release. The issue is then closed with a link to the row.
+2. **Submit** through the [Benchmark submission form](../../issues/new?template=benchmark-submission.yml). The raw output paste is required: it is how a number gets checked. No GitHub account? Email the same details to llmcheck@protonmail.com and say whether we may post them as a public issue, because every community row needs a public link.
+3. **Review.** The paste is checked against the figures, and the run against the memory-bandwidth ceiling for that chip and model and against the index's estimate. A result far from the estimate gets a question, not an automatic rejection.
+4. **Publication.** An accepted run becomes one `community` row on llmcheck.net, with the issue as its source, in a data release. The issue is then closed with a link to the row. This repository is synced from the site, so the row reaches `data/benchmarks.json` and `data/benchmarks.csv` here a little later.
 
-Turnaround is best effort: this is a solo-maintained index, and rows are merged at data releases, which ship every few weeks.
+There is no fixed turnaround: one person maintains the index. The [site changelog](https://llmcheck.net/changelog) lists every data release.
 
 ## What makes a row usable
 
@@ -27,7 +27,7 @@ A row needs all of these:
 
 Drafting can make generation much faster, but how much depends on the text: code drafts well, prose less so. The index therefore ranks and estimates on plain decode only. A drafted figure is recorded next to a plain figure **from the same sitting**, with its method (MTP / DFlash / EAGLE-3 / draft model / n-gram) and workload (code or chat), and it never sets a leaderboard figure.
 
-- **Ollama:** `/set parameter draft_num_predict 0` turns drafting off on Ollama's llama.cpp engine, which runs tags that name a GGUF quant (`qwen3.6:35b-a3b-q4_K_M`): use one of those. Tags with no quant in the name run on Ollama's MLX engine on Apple Silicon (since 0.40.0), which as of 0.40.16 drafts whenever the model ships a draft head and ignores `draft_num_predict`. Ollama has drafted Gemma 4 with MTP by default on Apple Silicon since 0.31.1, and its `-mtp` tags carry draft heads (their Modelfile sets `draft_num_predict 2`).
+- **Ollama:** `/set parameter draft_num_predict 0` turns drafting off on Ollama's llama.cpp engine, which runs tags that name a GGUF quant (`qwen3.6:35b-a3b-q4_K_M`): use one of those. Tags with no quant in the name run on Ollama's MLX engine on Apple Silicon (since 0.40.0), which as of 0.40.26 drafts whenever the model ships a draft head and ignores `draft_num_predict`. Ollama has drafted Gemma 4 with MTP by default on Apple Silicon since 0.31.1, and its `-mtp` tags carry draft heads (their Modelfile sets `draft_num_predict 2`).
 - **llama.cpp:** llama-bench never drafts. For a drafted figure, run `llama-server` with `--spec-type draft-mtp` (models with MTP heads) or `-md draft.gguf --spec-type draft-simple` (a draft model alone does not draft: `--spec-type` defaults to none), and copy its `eval time` and `draft acceptance` log lines.
 - **mlx-lm:** `mlx_lm.benchmark` never drafts; `mlx_lm.generate --draft-model <repo>` does.
 - **LM Studio:** leave Speculative Decoding (the draft model setting) off for the plain figure.
@@ -44,8 +44,10 @@ A sitting is one Mac, one runtime build and one model checkpoint, however many r
 
 ## Provenance and credit
 
-Every row is labelled `estimated`, `sourced` or `community`. Community rows carry the submission's URL as their source and credit your GitHub handle. By submitting, you agree to contribute your result under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), the licence of the whole dataset. The code in `tools/` is MIT-licensed.
+Every row is labelled `sourced` (published by a vendor, or by a press review that documents its setup), `community` (one person's run) or `estimated` (calculated with the [published formula](https://llmcheck.net/methodology#estimation)). A community row carries the submission's URL as its source. That link is your credit; the data files do not name you. By submitting, you agree to contribute your result under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), the licence of the whole dataset. The code in `tools/` is MIT-licensed.
 
-## Everything else
+## Report a mistake
 
-Data corrections, methodology questions, or anything that is not a benchmark: [llmcheck.net/contribute](https://llmcheck.net/contribute) or llmcheck@protonmail.com.
+Use the [Data correction form](../../issues/new?template=data-correction.yml) or email llmcheck@protonmail.com. Say which row, field or page is wrong, what it should say, and link the source that shows it. What we have corrected so far is listed at [llmcheck.net/corrections](https://llmcheck.net/corrections).
+
+For anything else, see [llmcheck.net/about](https://llmcheck.net/about#contact).
