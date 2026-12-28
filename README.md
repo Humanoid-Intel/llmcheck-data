@@ -20,7 +20,7 @@ Data version **2026-12-28** (published on llmcheck.net on 28 December 2026). The
 
 LLMCheck is an index, not a lab: it runs no benchmarks of its own. Every row carries one of three labels. The policy, as it ships inside `benchmarks.json`:
 
-> Each row carries provenance: 'sourced' (a published figure from an accountable source — a vendor's model card or announcement, or an independent press review that documents its setup — source URL attached), 'community' (one person's run: a blog post, forum thread or benchmark submission — source URL attached), or 'estimated' (derived from the LLMCheck estimation model — memory-bandwidth scaling + quantization math; see https://llmcheck.net/methodology#estimation). No figure is claimed as first-party measured.
+> Each row carries provenance: 'sourced' (a published figure from an accountable source — a vendor's model card or announcement, or an independent press review that documents its setup — source URL attached), 'community' (one person's run, posted in public: a blog, a forum or a benchmark board — source URL attached), or 'estimated' (derived from the LLMCheck estimation model — memory-bandwidth scaling + quantization math; see https://llmcheck.net/methodology#estimation). No figure is claimed as first-party measured.
 
 Three rules follow from it:
 
@@ -41,7 +41,6 @@ How the leaderboard picks the one figure it quotes for each model, and how estim
 | [`data/benchmarks.csv`](data/benchmarks.csv) | The same 802 rows as CSV (24 columns, provenance and source included). |
 | [`data/macs.json`](data/macs.json) | 103 Mac configurations: chip, RAM, per-configuration memory bandwidth, condition, and a US price with its check date (Apple's list price, or a typical used price for older Macs). |
 | [`data/v1/`](data/v1) | `benchmarks.json`, `models.json`: the July 2026 field set (stable schema), filled from the current data. The main files may gain fields; these will not. |
-| [`tools/llmcheck-bench.sh`](tools/llmcheck-bench.sh) | Contributor benchmark script (MIT): plain decode + prefill on your Mac, prints a filled submission. |
 | [`CHANGELOG.md`](CHANGELOG.md) | What changed in each sync. |
 
 ## Fields
@@ -130,34 +129,13 @@ How the leaderboard picks the one figure it quotes for each model, and how estim
 | `priceSales` | number of sales or listings behind the used price | 73 |
 | `priceSource` | URL of the used price | 73 |
 
-## Measure your Mac
-
-[`tools/llmcheck-bench.sh`](tools/llmcheck-bench.sh) is a short, readable bash script (MIT) for Apple Silicon. It detects your chip, GPU cores, RAM and macOS version, runs **llama-bench** on a GGUF file or **mlx_lm.benchmark** on an MLX model you already have (prefill at 512 and 8,192 tokens; 128-token plain decode at the shortest context and at 8K; 3 timed runs each, medians), and prints a filled submission plus a link that fills in the issue form.
-
-```sh
-git clone https://github.com/Humanoid-Intel/llmcheck-data.git && cd llmcheck-data
-tools/llmcheck-bench.sh --dry-run ~/models/Qwen3.6-35B-A3B-Q4_K_M.gguf   # shows what it would run
-tools/llmcheck-bench.sh ~/models/Qwen3.6-35B-A3B-Q4_K_M.gguf             # llama.cpp (brew install llama.cpp)
-tools/llmcheck-bench.sh mlx-community/<an MLX repo you have downloaded>   # mlx-lm (pip install mlx-lm)
-```
-
-It never downloads a model, uploads anything, calls a network service or sends telemetry (MLX runs with `HF_HUB_OFFLINE=1`), and its output carries no user name, path or serial number. Speculative decoding is off by construction: neither tool drafts tokens. Read it before you run it: it is 285 lines.
-
-## Submit a benchmark
-
-1. Open a [**Benchmark submission**](../../issues/new?template=benchmark-submission.yml) issue (or use the link the script prints).
-2. Fill in the hardware, the exact model build and quant, the runtime version, the plain-decode speed and its prompt depth, and paste the raw output.
-3. The run is checked against its raw output and the chip's memory bandwidth. An accepted run becomes a `community` row that links to your issue, in a later data release.
-
-Guidelines, including how to report a speculative-decoding figure: [CONTRIBUTING.md](CONTRIBUTING.md) and [llmcheck.net/contribute](https://llmcheck.net/contribute). No GitHub account? Email llmcheck@protonmail.com.
-
 ## Report a mistake
 
 Open a [**Data correction**](../../issues/new?template=data-correction.yml) issue or email llmcheck@protonmail.com, with the row or field that is wrong and a link that shows the right value. Corrections made so far: [llmcheck.net/corrections](https://llmcheck.net/corrections). Copies made from this repository before 18 November 2026, or from the site before 18 October 2026, contain models that were never released and rows for an "M4 Ultra", a chip Apple never made: please replace them.
 
 ## License
 
-The data is released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (full text: [LICENSE](LICENSE)): use it for anything, including commercial work, and attribute "LLMCheck (llmcheck.net)". Community-submitted rows are contributed under the same licence. The code in `tools/` is MIT-licensed ([tools/LICENSE](tools/LICENSE)).
+The data is released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (full text: [LICENSE](LICENSE)): use it for anything, including commercial work, and attribute "LLMCheck (llmcheck.net)".
 
 ## How to cite
 

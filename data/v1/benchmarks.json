@@ -10431,5 +10431,5 @@
       "source": null
     }
   ],
-  "provenance_policy": "Each row carries provenance: 'sourced' (a published figure from an accountable source — a vendor's model card or announcement, or an independent press review that documents its setup — source URL attached), 'community' (one person's run: a blog post, forum thread or benchmark submission — source URL attached), or 'estimated' (derived from the LLMCheck estimation model — memory-bandwidth scaling + quantization math; see https://llmcheck.net/methodology#estimation). No figure is claimed as first-party measured."
+  "provenance_policy": "Each row carries provenance: 'sourced' (a published figure from an accountable source — a vendor's model card or announcement, or an independent press review that documents its setup — source URL attached), 'community' (one person's run, posted in public: a blog, a forum or a benchmark board — source URL attached), or 'estimated' (derived from the LLMCheck estimation model — memory-bandwidth scaling + quantization math; see https://llmcheck.net/methodology#estimation). No figure is claimed as first-party measured."
 }

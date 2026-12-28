@@ -2,6 +2,12 @@
 
 Dataset syncs, newest first. The site's own changelog: [llmcheck.net/changelog](https://llmcheck.net/changelog).
 
+## 28 December 2026: benchmark form removed
+
+- This repository no longer takes benchmark submissions. The form, `CONTRIBUTING.md` and the script in `tools/` are gone. LLMCheck collects runs that are already published and links each one.
+- No row changed. The one run sent in here ([#1](https://github.com/Humanoid-Intel/llmcheck-data/issues/1)) stays in the data.
+- Mistakes can still be reported with the data correction form.
+
 ## Data 2026-12-28 (released 28 December 2026)
 
 Replaces the 18 November 2026 files. Every file is as published on llmcheck.net.

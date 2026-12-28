@@ -2,4 +2,4 @@ blank_issues_enabled: false
 contact_links:
   - name: Other questions
     url: https://llmcheck.net/about#contact
-    about: For anything that is neither a benchmark nor a correction, such as questions about the method.
+    about: For anything that is not a correction, such as questions about the method.
