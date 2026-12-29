@@ -11,11 +11,12 @@ Replaces the 28 December 2026 files. Every file is as published on llmcheck.net.
 - **Three estimates were far too low** on the M5 Max: Mistral Small 4 (now 88 tok/s), GLM-4.5-Air (50) and Laguna S 2.1 (69, still an estimate).
 - **Lookup table on the SSD.** Qwen4-35B-A3B runs on Macs with 24 to 36 GB carry `ssdStreamed: true`. Leave them out when you compare chips.
 - **Three rows credit the person who ran the test** instead of a blog that quoted it: DeepSeek V4 Flash on the M5 Max and M3 Max (ds4 README) and GLM 5.2 on the M3 Ultra (oMLX pull request 1984). GLM 5.2 moves from 14.5 to 15.6 tok/s: the old figure came from a 32K-token prompt.
+- **Eight runs from the [Local AI Registry](https://github.com/sybil-solutions/local-ai-registry)** (MIT), the first with LFM3-1.7B on the M5 Max and Qwen 3.5 9B on the M3.
 
 **Catalog** (143 → 143 models).
 
-**Benchmarks** (802 → 1242 rows).
-- Now: 74 sourced, 862 community and 306 estimated rows; 936 measured rows cover 104 models on 20 chips. Every row carries its provenance and, if measured, its source URL.
+**Benchmarks** (802 → 1250 rows).
+- Now: 74 sourced, 870 community and 306 estimated rows; 944 measured rows cover 104 models on 20 chips. Every row carries its provenance and, if measured, its source URL.
 
 **Macs** (103 → 103 configurations).
 - By condition: 44 refurb, 30 discontinued, 29 current.

@@ -7302,8 +7302,8 @@
    "license": "LFM Open",
    "capScore": 17,
    "minRam": 3,
-   "tps": 307,
-   "tpsProvenance": "estimated",
+   "tps": 227,
+   "tpsProvenance": "community",
    "tags": [
     "chat",
     "agentic",
@@ -7312,7 +7312,7 @@
    "desc": "Liquid AI's 1.7B tri-hybrid model (27 Oct 2026, LFM Open License v1.0), ~1 GB at 4-bit, reasoning on by default. Card: SWE-bench Verified 43.4 (OpenCode), IFEval 96.7, GPQA Diamond 63.4. llama.cpp b11960+ and Ollama (lfm3:1.7b) run it, and on MLX it runs through mlx-vlm 0.7.11+; community oMLX runs measured ~117 tok/s on a base M5 and ~93 on an M4 (4-bit).",
    "dl": "https://ollama.com/library/lfm3",
    "hf": "https://huggingface.co/LiquidAI/LFM3-1.7B",
-   "tpsQuant": "Q4_K_M",
+   "tpsQuant": "Q4_0",
    "kv": {
     "bytesPerToken": 12288,
     "slidingBytesPerToken": 10240,

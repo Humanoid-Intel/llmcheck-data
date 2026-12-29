@@ -2869,8 +2869,8 @@
       "license": "LFM Open",
       "capScore": 17,
       "minRam": 3,
-      "tps": 307,
-      "tpsProvenance": "estimated",
+      "tps": 227,
+      "tpsProvenance": "community",
       "tags": [
         "chat",
         "agentic",
