@@ -1,0 +1,32 @@
+{
+  "title": "LLMCheck: local LLM index for Apple Silicon",
+  "upload_type": "dataset",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "description": "<p>Which open-weight language models run on which Apple Silicon Mac, how fast and in how much memory. An index of published runs and estimates. Every speed names its provenance (published, community or estimated), and every published run links to its source. LLMCheck does not run its own tests.</p><p>Files: models.json, benchmarks.json, benchmarks.csv and macs.json. The field reference is in README.md. The current version is at <a href=\"https://llmcheck.net/data/\">llmcheck.net/data</a>.</p>",
+  "creators": [
+    {
+      "name": "LLMCheck"
+    }
+  ],
+  "keywords": [
+    "local LLM",
+    "Apple Silicon",
+    "large language models",
+    "benchmarks",
+    "tokens per second",
+    "MLX",
+    "llama.cpp"
+  ],
+  "language": "eng",
+  "related_identifiers": [
+    {
+      "identifier": "https://llmcheck.net/methodology",
+      "relation": "isDocumentedBy"
+    },
+    {
+      "identifier": "https://llmcheck.net/data/",
+      "relation": "isAlternateIdentifier"
+    }
+  ]
+}

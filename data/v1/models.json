@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-28",
+  "version": "2026-12-29",
   "count": 143,
   "models": [
     {
@@ -84,7 +84,7 @@
       "license": "Apache 2.0",
       "capScore": 46,
       "minRam": 19,
-      "tps": 31,
+      "tps": 32,
       "tpsProvenance": "community",
       "tags": [
         "chat",
@@ -131,7 +131,7 @@
       "license": "Apache 2.0",
       "capScore": 44,
       "minRam": 18,
-      "tps": 32,
+      "tps": 30,
       "tpsProvenance": "estimated",
       "tags": [
         "chat",
@@ -140,7 +140,7 @@
         "agentic",
         "multimodal"
       ],
-      "desc": "Alibaba's 27B model, ~32 tok/s on M5 Max. Apache 2.0 license, LLMCheck capability 44/50. Low-bit build: PrismML's Bonsai 27B is a 1-bit rebuild of this model that runs only on PrismML's llama.cpp and MLX forks, so the index lists it as a build of Qwen 3.6-27B, not a separate model.",
+      "desc": "Alibaba's 27B model, ~30 tok/s on M5 Max. Apache 2.0 license, LLMCheck capability 44/50. Low-bit build: PrismML's Bonsai 27B is a 1-bit rebuild of this model that runs only on PrismML's llama.cpp and MLX forks, so the index lists it as a build of Qwen 3.6-27B, not a separate model.",
       "dl": "https://ollama.com/library/qwen3.6",
       "hf": "https://huggingface.co/Qwen/Qwen3.6-27B"
     },
@@ -155,14 +155,14 @@
       "license": "OpenMDW",
       "capScore": 43,
       "minRam": 96,
-      "tps": 46,
+      "tps": 69,
       "tpsProvenance": "estimated",
       "tags": [
         "code",
         "agentic",
         "reasoning"
       ],
-      "desc": "Poolside's 118B MoE model, ~46 tok/s on M5 Max. OpenMDW license, LLMCheck capability 43/50.",
+      "desc": "Poolside's 118B MoE model, ~69 tok/s on M5 Max. OpenMDW license, LLMCheck capability 43/50.",
       "dl": "https://ollama.com/search?q=Laguna+S+2.1",
       "hf": "https://huggingface.co/poolside/Laguna-S-2.1"
     },
@@ -200,7 +200,7 @@
       "license": "Apache 2.0",
       "capScore": 48,
       "minRam": 15,
-      "tps": 31,
+      "tps": 32,
       "tpsProvenance": "community",
       "tags": [
         "chat",
@@ -311,13 +311,13 @@
       "license": "OpenMDW",
       "capScore": 33,
       "minRam": 24,
-      "tps": 130,
+      "tps": 129,
       "tpsProvenance": "estimated",
       "tags": [
         "code",
         "agentic"
       ],
-      "desc": "Poolside's 33B MoE model, ~130 tok/s on M5 Max. OpenMDW license, LLMCheck capability 33/50.",
+      "desc": "Poolside's 33B MoE model, ~129 tok/s on M5 Max. OpenMDW license, LLMCheck capability 33/50.",
       "dl": "https://ollama.com/search?q=Laguna+XS+2.1",
       "hf": "https://huggingface.co/poolside/Laguna-XS-2.1"
     },
@@ -375,7 +375,7 @@
       "license": "Apache 2.0",
       "capScore": 20,
       "minRam": 4,
-      "tps": 100,
+      "tps": 97,
       "tpsProvenance": "estimated",
       "tags": [
         "chat",
@@ -383,7 +383,7 @@
         "agentic",
         "small"
       ],
-      "desc": "Nanbeige's 3B model, ~100 tok/s on M5 Max. Apache 2.0 license, LLMCheck capability 20/50. Superseded by Nanbeige4.3-3B (8 Dec 2026).",
+      "desc": "Nanbeige's 3B model, ~97 tok/s on M5 Max. Apache 2.0 license, LLMCheck capability 20/50. Superseded by Nanbeige4.3-3B (8 Dec 2026).",
       "dl": "https://ollama.com/search?q=Nanbeige4.2-3B",
       "hf": "https://huggingface.co/Nanbeige/Nanbeige4.2-3B"
     },
@@ -514,8 +514,8 @@
       "license": "MIT",
       "capScore": 33,
       "minRam": 56,
-      "tps": 32,
-      "tpsProvenance": "estimated",
+      "tps": 50,
+      "tpsProvenance": "community",
       "tags": [
         "chat",
         "reasoning",
@@ -584,7 +584,7 @@
       "license": "Apache 2.0",
       "capScore": 24,
       "minRam": 14,
-      "tps": 33,
+      "tps": 34,
       "tpsProvenance": "estimated",
       "tags": [
         "code",
@@ -629,7 +629,7 @@
       "license": "Apache 2.0",
       "capScore": 29,
       "minRam": 14,
-      "tps": 33,
+      "tps": 35,
       "tpsProvenance": "estimated",
       "tags": [
         "chat",
@@ -637,7 +637,7 @@
         "reasoning",
         "multimodal"
       ],
-      "desc": "Mistral's 24B model, ~33 tok/s on M5 Max. Apache 2.0 license, LLMCheck capability 29/50.",
+      "desc": "Mistral's 24B model, ~35 tok/s on M5 Max. Apache 2.0 license, LLMCheck capability 29/50.",
       "dl": "https://ollama.com/library/mistral-small3.2",
       "hf": "https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506"
     },
@@ -652,7 +652,7 @@
       "license": "Apache 2.0",
       "capScore": 10,
       "minRam": 2,
-      "tps": 199,
+      "tps": 191,
       "tpsProvenance": "estimated",
       "tags": [
         "chat",
@@ -1024,8 +1024,8 @@
       "license": "Apache 2.0",
       "capScore": 34,
       "minRam": 64,
-      "tps": 55,
-      "tpsProvenance": "estimated",
+      "tps": 88,
+      "tpsProvenance": "community",
       "tags": [
         "chat",
         "code",
@@ -1136,13 +1136,13 @@
       "license": "MIT",
       "capScore": 30,
       "minRam": 44,
-      "tps": 12,
+      "tps": 13,
       "tpsProvenance": "estimated",
       "tags": [
         "reasoning",
         "code"
       ],
-      "desc": "DeepSeek's 70B model, ~12 tok/s on M5 Max. MIT license, LLMCheck capability 30/50.",
+      "desc": "DeepSeek's 70B model, ~13 tok/s on M5 Max. MIT license, LLMCheck capability 30/50.",
       "dl": "https://ollama.com/library/deepseek-r1",
       "hf": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-70B"
     },
@@ -1201,8 +1201,8 @@
       "license": "Apache 2.0",
       "capScore": 35,
       "minRam": 48,
-      "tps": 100,
-      "tpsProvenance": "estimated",
+      "tps": 93,
+      "tpsProvenance": "community",
       "tags": [
         "code",
         "agentic",
@@ -1223,7 +1223,7 @@
       "license": "Apache 2.0",
       "capScore": 38,
       "minRam": 24,
-      "tps": 130,
+      "tps": 140,
       "tpsProvenance": "community",
       "tags": [
         "chat",
@@ -1231,7 +1231,7 @@
         "reasoning",
         "multimodal"
       ],
-      "desc": "Alibaba's Apache 2.0 35B MoE with 3B active, the most-run local coding model of 2026 (73.4% SWE-bench Verified). About 20 GB at 4-bit, so it fits a 24 GB Mac. On an M5 Max, community runs measured 122–153 tok/s (4-bit MLX, MTP off; Liquid AI's published llama.cpp Q4_K_M baseline is 118), and a 32 GB Mac mini M6 runs it at ~59–64 (community). Kwaipilot's KAT-Coder-V2.5 is an agentic-coding fine-tune of this model; it is not listed separately because its repository carries no licence file (methodology#derivatives).",
+      "desc": "Alibaba's Apache 2.0 35B MoE with 3B active, one of the most-run local coding models (73.4% SWE-bench Verified). About 20 GB at 4-bit, so it fits a 24 GB Mac. On an M5 Max, community runs measured 122–153 tok/s (4-bit MLX, MTP off; Liquid AI's published llama.cpp Q4_K_M baseline is 118), and a 32 GB Mac mini M6 runs it at ~59–64 (community). Kwaipilot's KAT-Coder-V2.5 is an agentic-coding fine-tune of this model; it is not listed separately because its repository carries no licence file (methodology#derivatives).",
       "dl": "https://ollama.com/library/qwen3.6",
       "hf": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B"
     },
@@ -1246,7 +1246,7 @@
       "license": "Apache 2.0",
       "capScore": 37,
       "minRam": 24,
-      "tps": 122,
+      "tps": 116,
       "tpsProvenance": "estimated",
       "tags": [
         "chat",
@@ -1255,7 +1255,7 @@
         "creative",
         "multimodal"
       ],
-      "desc": "Alibaba's 35B MoE model, ~122 tok/s on M5 Max. Apache 2.0 license, LLMCheck capability 37/50.",
+      "desc": "Alibaba's 35B MoE model, ~116 tok/s on M5 Max. Apache 2.0 license, LLMCheck capability 37/50.",
       "dl": "https://ollama.com/library/qwen3.5",
       "hf": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B"
     },
@@ -1312,8 +1312,8 @@
       "license": "MIT",
       "capScore": 24,
       "minRam": 22,
-      "tps": 25,
-      "tpsProvenance": "estimated",
+      "tps": 26,
+      "tpsProvenance": "community",
       "tags": [
         "reasoning",
         "code"
@@ -1355,7 +1355,7 @@
       "license": "Apache 2.0",
       "capScore": 38,
       "minRam": 18,
-      "tps": 29,
+      "tps": 30,
       "tpsProvenance": "estimated",
       "tags": [
         "chat",
@@ -1364,7 +1364,7 @@
         "creative",
         "multimodal"
       ],
-      "desc": "Alibaba's 27B model, ~29 tok/s on M5 Max. Apache 2.0 license, LLMCheck capability 38/50.",
+      "desc": "Alibaba's 27B model, ~30 tok/s on M5 Max. Apache 2.0 license, LLMCheck capability 38/50.",
       "dl": "https://ollama.com/library/qwen3.5",
       "hf": "https://huggingface.co/Qwen/Qwen3.5-27B"
     },
@@ -1425,8 +1425,8 @@
       "license": "Apache 2.0",
       "capScore": 20,
       "minRam": 6,
-      "tps": 133,
-      "tpsProvenance": "estimated",
+      "tps": 119,
+      "tpsProvenance": "community",
       "tags": [
         "chat",
         "reasoning",
@@ -1449,7 +1449,7 @@
       "license": "Apache 2.0",
       "capScore": 13,
       "minRam": 5,
-      "tps": 261,
+      "tps": 213,
       "tpsProvenance": "estimated",
       "tags": [
         "chat",
@@ -1493,14 +1493,14 @@
       "license": "Apache 2.0",
       "capScore": 27,
       "minRam": 10,
-      "tps": 53,
+      "tps": 52,
       "tpsProvenance": "estimated",
       "tags": [
         "chat",
         "code",
         "reasoning"
       ],
-      "desc": "Alibaba's 14B model, ~53 tok/s on M5 Max. Apache 2.0 license, LLMCheck capability 27/50.",
+      "desc": "Alibaba's 14B model, ~52 tok/s on M5 Max. Apache 2.0 license, LLMCheck capability 27/50.",
       "dl": "https://ollama.com/library/qwen3",
       "hf": "https://huggingface.co/Qwen/Qwen3-14B"
     },
@@ -1515,7 +1515,7 @@
       "license": "Gemma",
       "capScore": 23,
       "minRam": 9,
-      "tps": 64,
+      "tps": 59,
       "tpsProvenance": "estimated",
       "tags": [
         "chat",
@@ -1523,7 +1523,7 @@
         "creative",
         "multimodal"
       ],
-      "desc": "Google's 12B model, ~64 tok/s on M5 Max. Gemma license, LLMCheck capability 23/50.",
+      "desc": "Google's 12B model, ~59 tok/s on M5 Max. Gemma license, LLMCheck capability 23/50.",
       "dl": "https://ollama.com/library/gemma3",
       "hf": "https://huggingface.co/google/gemma-3-12b-it"
     },
@@ -1538,13 +1538,13 @@
       "license": "Apache 2.0",
       "capScore": 18,
       "minRam": 10,
-      "tps": 53,
+      "tps": 56,
       "tpsProvenance": "estimated",
       "tags": [
         "chat",
         "code"
       ],
-      "desc": "Alibaba's 14B model, ~53 tok/s on M5 Max. Apache 2.0 license, LLMCheck capability 18/50.",
+      "desc": "Alibaba's 14B model, ~56 tok/s on M5 Max. Apache 2.0 license, LLMCheck capability 18/50.",
       "dl": "https://ollama.com/library/qwen2.5",
       "hf": "https://huggingface.co/Qwen/Qwen2.5-14B-Instruct"
     },
@@ -1559,14 +1559,14 @@
       "license": "MIT",
       "capScore": 25,
       "minRam": 10,
-      "tps": 53,
+      "tps": 52,
       "tpsProvenance": "estimated",
       "tags": [
         "chat",
         "reasoning",
         "code"
       ],
-      "desc": "Microsoft's 14B model, ~53 tok/s on M5 Max. MIT license, LLMCheck capability 25/50.",
+      "desc": "Microsoft's 14B model, ~52 tok/s on M5 Max. MIT license, LLMCheck capability 25/50.",
       "dl": "https://ollama.com/library/phi4",
       "hf": "https://huggingface.co/microsoft/phi-4"
     },
@@ -1603,15 +1603,15 @@
       "license": "Apache 2.0",
       "capScore": 30,
       "minRam": 7,
-      "tps": 86,
-      "tpsProvenance": "estimated",
+      "tps": 97,
+      "tpsProvenance": "community",
       "tags": [
         "chat",
         "code",
         "reasoning",
         "multimodal"
       ],
-      "desc": "Alibaba's 9B model, ~86 tok/s on M5 Max. Apache 2.0 license, LLMCheck capability 30/50.",
+      "desc": "Alibaba's 9B model, ~84 tok/s on M5 Max. Apache 2.0 license, LLMCheck capability 30/50.",
       "dl": "https://ollama.com/library/qwen3.5",
       "hf": "https://huggingface.co/Qwen/Qwen3.5-9B"
     },
@@ -1626,14 +1626,14 @@
       "license": "Apache 2.0",
       "capScore": 24,
       "minRam": 6,
-      "tps": 92,
+      "tps": 94,
       "tpsProvenance": "estimated",
       "tags": [
         "chat",
         "code",
         "reasoning"
       ],
-      "desc": "Alibaba's 8B model, ~92 tok/s on M5 Max. Apache 2.0 license, LLMCheck capability 24/50.",
+      "desc": "Alibaba's 8B model, ~94 tok/s on M5 Max. Apache 2.0 license, LLMCheck capability 24/50.",
       "dl": "https://ollama.com/library/qwen3",
       "hf": "https://huggingface.co/Qwen/Qwen3-8B"
     },
@@ -1669,13 +1669,13 @@
       "license": "MIT",
       "capScore": 24,
       "minRam": 6,
-      "tps": 91,
+      "tps": 92,
       "tpsProvenance": "estimated",
       "tags": [
         "reasoning",
         "code"
       ],
-      "desc": "DeepSeek's 8B model, ~91 tok/s on M5 Max. MIT license, LLMCheck capability 24/50.",
+      "desc": "DeepSeek's 8B model, ~92 tok/s on M5 Max. MIT license, LLMCheck capability 24/50.",
       "dl": "https://ollama.com/library/deepseek-r1",
       "hf": "https://huggingface.co/deepseek-ai/DeepSeek-R1-0528-Qwen3-8B"
     },
@@ -1732,7 +1732,7 @@
       "license": "MIT",
       "capScore": 14,
       "minRam": 3,
-      "tps": 168,
+      "tps": 150,
       "tpsProvenance": "estimated",
       "tags": [
         "chat",
@@ -1753,15 +1753,15 @@
       "license": "Apache 2.0",
       "capScore": 20,
       "minRam": 3,
-      "tps": 159,
-      "tpsProvenance": "estimated",
+      "tps": 161,
+      "tpsProvenance": "community",
       "tags": [
         "chat",
         "code",
         "reasoning",
         "multimodal"
       ],
-      "desc": "Alibaba's 4B model, ~159 tok/s on M5 Max. Apache 2.0 license, LLMCheck capability 20/50.",
+      "desc": "Alibaba's 4B model, ~129 tok/s on M5 Max. Apache 2.0 license, LLMCheck capability 20/50.",
       "dl": "https://ollama.com/library/qwen3.5",
       "hf": "https://huggingface.co/Qwen/Qwen3.5-4B"
     },
@@ -1776,13 +1776,13 @@
       "license": "Gemma",
       "capScore": 16,
       "minRam": 3,
-      "tps": 161,
+      "tps": 157,
       "tpsProvenance": "estimated",
       "tags": [
         "chat",
         "multimodal"
       ],
-      "desc": "Google's 4B model, ~161 tok/s on M5 Max. Gemma license, LLMCheck capability 16/50.",
+      "desc": "Google's 4B model, ~157 tok/s on M5 Max. Gemma license, LLMCheck capability 16/50.",
       "dl": "https://ollama.com/library/gemma3",
       "hf": "https://huggingface.co/google/gemma-3-4b-it"
     },
@@ -1797,14 +1797,14 @@
       "license": "Apache 2.0",
       "capScore": 19,
       "minRam": 3,
-      "tps": 165,
+      "tps": 167,
       "tpsProvenance": "estimated",
       "tags": [
         "chat",
         "code",
         "reasoning"
       ],
-      "desc": "Alibaba's 4B model, ~165 tok/s on M5 Max. Apache 2.0 license, LLMCheck capability 19/50.",
+      "desc": "Alibaba's 4B model, ~167 tok/s on M5 Max. Apache 2.0 license, LLMCheck capability 19/50.",
       "dl": "https://ollama.com/library/qwen3",
       "hf": "https://huggingface.co/Qwen/Qwen3-4B"
     },
@@ -1819,7 +1819,7 @@
       "license": "MIT",
       "capScore": 48,
       "minRam": 128,
-      "tps": 32,
+      "tps": 40,
       "tpsProvenance": "estimated",
       "tags": [
         "chat",
@@ -1829,7 +1829,7 @@
         "multimodal",
         "frontier"
       ],
-      "desc": "Zhipu's 320B MoE with 18B active — the model that ran anonymously as 'Ox Alpha' until 2026-08-26. MIT, natively multimodal, hybrid sparse + linear attention, 1M context. Terminal-Bench 2.1 84.3 (model card). 3-bit is 120 GB and just fits a 128 GB Mac; 4-bit needs 192 GB+. ~32 tok/s estimated on M5 Max at 3-bit, ~35 on M5 Ultra, using the index's MoE factor. Supported in upstream llama.cpp since 30 Sep 2026 (glm5-next, with Metal), and through MLX community builds.",
+      "desc": "Zhipu's 320B MoE with 18B active — the model that ran anonymously as 'Ox Alpha' until 2026-08-26. MIT, natively multimodal, hybrid sparse + linear attention, 1M context. Terminal-Bench 2.1 84.3 (model card). 3-bit is 120 GB and just fits a 128 GB Mac; 4-bit needs 192 GB+. ~40 tok/s estimated on M5 Max at 3-bit, ~35 on M5 Ultra, using the index's MoE factor. Supported in upstream llama.cpp since 30 Sep 2026 (glm5-next, with Metal), and through MLX community builds.",
       "dl": "https://ollama.com/search?q=GLM-5.3-Flash",
       "hf": "https://huggingface.co/zai-org/GLM-5.3-Flash"
     },
@@ -1894,8 +1894,8 @@
       "license": "GLM-5.3",
       "capScore": 50,
       "minRam": 284,
-      "tps": 20,
-      "tpsProvenance": "estimated",
+      "tps": 27,
+      "tpsProvenance": "community",
       "tags": [
         "chat",
         "code",
@@ -1903,7 +1903,7 @@
         "agentic",
         "frontier"
       ],
-      "desc": "Zhipu's post-training upgrade of GLM 5.2 on the same 753B MoE base (~40B active): Terminal-Bench 2.1 88.2, DeepSWE v1.1 66.9 (model card). Released 14 August; weights public 25 August 2026 under the custom GLM-5.3 License — MIT-like for everyone except model-as-a-service operators above US$10B revenue, who need Z.AI's security review. The smallest 3-bit build is 281.7 GB and Q4_K_M about 455 GB, so it needs the 512 GB Mac Studio; a 2-bit build (239 GB) leaves a 256 GB Mac no room for macOS and a context. Where GLM 5.2 stays MIT, 5.3 does not. Followed on 23 December 2026 by GLM-5.4, a looped version of the same base.",
+      "desc": "Zhipu's post-training upgrade of GLM 5.2 on the same 753B MoE base (~40B active): Terminal-Bench 2.1 88.2, DeepSWE v1.1 66.9 (model card). Released 14 August; weights public 25 August 2026 under the custom GLM-5.3 License — MIT-like for everyone except model-as-a-service operators above US$10B revenue, who need Z.AI's security review. The smallest 3-bit build is 281.7 GB and Q4_K_M about 455 GB, so it needs the 512 GB Mac Studio; a 2-bit build (239 GB) leaves a 256 GB Mac no room for macOS and a context. A published run reached 27 tok/s on an M5 Ultra at 4-bit (oMLX 0.8, no drafting). Where GLM 5.2 stays MIT, 5.3 does not. Followed on 23 December 2026 by GLM-5.4, a looped version of the same base.",
       "dl": "https://ollama.com/search?q=GLM-5.3",
       "hf": "https://huggingface.co/zai-org/GLM-5.3"
     },
@@ -2017,7 +2017,7 @@
       "license": "Apache 2.0",
       "capScore": 26,
       "minRam": 13,
-      "tps": 141,
+      "tps": 134,
       "tpsProvenance": "community",
       "tags": [
         "chat",
@@ -2039,8 +2039,8 @@
       "license": "Apache 2.0",
       "capScore": 32,
       "minRam": 9,
-      "tps": 61,
-      "tpsProvenance": "estimated",
+      "tps": 63,
+      "tpsProvenance": "community",
       "tags": [
         "chat",
         "reasoning",
@@ -2273,8 +2273,8 @@
       "license": "Apache 2.0",
       "capScore": 43,
       "minRam": 9,
-      "tps": 47,
-      "tpsProvenance": "sourced",
+      "tps": 57,
+      "tpsProvenance": "community",
       "tags": [
         "chat",
         "reasoning",
@@ -2369,8 +2369,8 @@
       "license": "MIT",
       "capScore": 50,
       "minRam": 258,
-      "tps": 31,
-      "tpsProvenance": "estimated",
+      "tps": 22,
+      "tpsProvenance": "community",
       "tags": [
         "chat",
         "code",
@@ -2379,7 +2379,7 @@
         "multimodal",
         "frontier"
       ],
-      "desc": "Ant Group's update of Ling-3.2-flash (weights public 25 Dec 2026), at the same size: 560B total, 25B active, text, image and video in. Nine of its 72 layers now use compressed sparse attention instead of plain MLA, and native context grows from 262K to 1M tokens. Artificial Analysis scores it 41 on Intelligence Index v5.1.1, level with the strongest open models (DeepSeek V4.1 Flash 40, GLM-5.4 37); Ling-3.2-flash has 30 there, per the card. MIT tag, but no licence file in the repository. The smallest builds of about 3 bits are 255 GB (GGUF) and 257 GB (MLX), and 4-bit is 326 to 337 GB, so it needs a 512 GB Mac Studio; 2-bit GGUFs start at 171 GB. No Mac speed has been published. Its attention differs from Ling-3.2-flash's, so runs of that model are not counted for it.",
+      "desc": "Ant Group's update of Ling-3.2-flash (weights public 25 Dec 2026), at the same size: 560B total, 25B active, text, image and video in. Nine of its 72 layers now use compressed sparse attention instead of plain MLA, and native context grows from 262K to 1M tokens. Artificial Analysis scores it 41 on Intelligence Index v5.1.1, level with the strongest open models (DeepSeek V4.1 Flash 40, GLM-5.4 37); Ling-3.2-flash has 30 there, per the card. MIT tag, but no licence file in the repository. The smallest builds of about 3 bits are 255 GB (GGUF) and 257 GB (MLX), and 4-bit is 326 to 337 GB, so it needs a 512 GB Mac Studio; 2-bit GGUFs start at 171 GB. A community run reached 22.3 tok/s on a 512 GB M5 Ultra at 4-bit (oMLX 0.8.9, no drafting) and still 17.7 with a 128K context. Its attention differs from Ling-3.2-flash's, so runs of that model are not counted for it.",
       "dl": "https://huggingface.co/Xylolabs/Ling-3.3-flash-MLX-4bit",
       "hf": "https://huggingface.co/inclusionAI/Ling-3.3-flash"
     },
@@ -2442,7 +2442,7 @@
       "license": "Apache 2.0",
       "capScore": 24,
       "minRam": 8,
-      "tps": 84,
+      "tps": 87,
       "tpsProvenance": "estimated",
       "tags": [
         "chat",
@@ -2869,7 +2869,7 @@
       "license": "LFM Open",
       "capScore": 17,
       "minRam": 3,
-      "tps": 310,
+      "tps": 307,
       "tpsProvenance": "estimated",
       "tags": [
         "chat",
@@ -2891,7 +2891,7 @@
       "license": "Apache 2.0",
       "capScore": 21,
       "minRam": 3,
-      "tps": 233,
+      "tps": 237,
       "tpsProvenance": "estimated",
       "tags": [
         "chat",
@@ -3146,7 +3146,7 @@
       "license": "Apache 2.0",
       "capScore": 39,
       "minRam": 14,
-      "tps": 72,
+      "tps": 89,
       "tpsProvenance": "community",
       "tags": [
         "chat",
@@ -3179,7 +3179,7 @@
         "agentic",
         "multimodal"
       ],
-      "desc": "Tencent's update of Hy4 flash (weights 22 Dec 2026), which it replaces here: the same 220B MoE with more post-training for office work, frontend and computer use, and a new built-in drafter. 155.5B backbone plus a 63.5B 'Engram' n-gram table, 12B active, text and image in, 1M context, under the Tencent Hy License (Apache-derived; Model-as-a-Service operators above US$50M revenue or 100M monthly users need a separate licence). Card: OSWorld 2.1 74.9, up 6.8 points on Hy4 flash; with no third-party evaluation yet, its capScore is held at Hy4 flash's 43. The IQ3_XXS GGUF is 100.5 GB in total, so it fits a 128 GB Mac at about 3 bits; Q4_K_M is 133.5 GB, though llama.cpp can leave the 35.6 GB Engram file on the SSD (about 100 GB in memory). Its own first plain-decode Mac runs are 24.4 tok/s on a 192 GB M2 Ultra (4-bit, 124.7 GB peak) and 28.9 on a 128 GB M5 Max with the Engram table on the SSD. Its model configuration is identical to Hy4 flash's, so that checkpoint's 40.6 tok/s on a 256 GB M5 Ultra (4-bit, MTP off) counts here too. oMLX has no build of the new drafter yet, and there is no Ollama tag.",
+      "desc": "Tencent's update of Hy4 flash (weights 22 Dec 2026), which it replaces here: the same 220B MoE with more post-training for office work, frontend and computer use, and a new built-in drafter. 155.5B backbone plus a 63.5B 'Engram' n-gram table, 12B active, text and image in, 1M context, under the Tencent Hy License (Apache-derived; Model-as-a-Service operators above US$50M revenue or 100M monthly users need a separate licence). Card: OSWorld 2.1 74.9, up 6.8 points on Hy4 flash; on Arena's WebDev board it scores 1,632 against 1,584 for Hy4 flash (28 Dec 2026), but with no Arena text rating or Epoch score yet, its capScore is held at Hy4 flash's 43. The IQ3_XXS GGUF is 100.5 GB in total, so it fits a 128 GB Mac at about 3 bits; Q4_K_M is 133.5 GB, though llama.cpp can leave the 35.6 GB Engram file on the SSD (about 100 GB in memory). Its own first plain-decode Mac runs are 24.4 tok/s on a 192 GB M2 Ultra (4-bit, 124.7 GB peak) and 28.9 on a 128 GB M5 Max with the Engram table on the SSD. Its model configuration is identical to Hy4 flash's, so that checkpoint's 40.6 tok/s on a 256 GB M5 Ultra (4-bit, MTP off) counts here too. oMLX has no build of the new drafter yet, and there is no Ollama tag.",
       "dl": "https://huggingface.co/Xylolabs/Hy4.1-flash-GGUF",
       "hf": "https://huggingface.co/tencent/Hy4.1-flash"
     },
@@ -3219,7 +3219,7 @@
       "license": "Apache 2.0",
       "capScore": 43,
       "minRam": 27,
-      "tps": 130,
+      "tps": 163,
       "tpsProvenance": "community",
       "tags": [
         "chat",
@@ -3274,7 +3274,7 @@
         "multimodal",
         "frontier"
       ],
-      "desc": "Zhipu's flagship (weights public 23 Dec 2026) and its first Loop Transformer: the 754B GLM-5 base (~40B active) runs 28 of its 78 layers twice per token, so it decodes about a quarter slower than GLM-5.3 at the same size. It now takes images and video, with a 1M context. Artificial Analysis scores it 37 on Intelligence Index v5.1.1 (DeepSeek V4.1 Flash 40, Hy4 32). The new GLM-5.4 License is MIT-like, except that model-as-a-service operators above US$1B revenue must pass a Z.AI security review (US$10B for GLM-5.3). The smallest ~3-bit GGUF is 331 GB and a 4-bit MLX build 422 GB, so it needs a 512 GB Mac Studio. A community run reached 13.9 tok/s on an M5 Ultra at 4-bit (oMLX 0.8.9, no drafting); Inferencer's developers measured 10.8 on an M3 Ultra, and a second M3 Ultra run reports 11–13. Ollama offers it cloud-only.",
+      "desc": "Zhipu's flagship (weights public 23 Dec 2026) and its first Loop Transformer: the 754B GLM-5 base (~40B active) runs 28 of its 78 layers twice per token, so each token takes about a third more work than on GLM-5.3 at the same size. It now takes images and video, with a 1M context. Artificial Analysis scores it 37 on Intelligence Index v5.1.1 (DeepSeek V4.1 Flash 40, Hy4 32). The new GLM-5.4 License is MIT-like, except that model-as-a-service operators above US$1B revenue must pass a Z.AI security review (US$10B for GLM-5.3). The smallest ~3-bit GGUF is 331 GB and a 4-bit MLX build 422 GB, so it needs a 512 GB Mac Studio. A community run reached 13.9 tok/s on an M5 Ultra at 4-bit (oMLX 0.8.9, no drafting); Inferencer's developers measured 10.8 on an M3 Ultra, and a second M3 Ultra run reports 11–13. Ollama offers it cloud-only.",
       "dl": "https://huggingface.co/nativ-community/GLM-5.4-4bit",
       "hf": "https://huggingface.co/zai-org/GLM-5.4"
     }

@@ -1,6 +1,9 @@
 {
  "version": "2026-12-27",
  "count": 103,
+ "url": "https://llmcheck.net/best-llm/",
+ "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "Source: LLMCheck, https://llmcheck.net/best-llm/ (an index of published runs and estimates; LLMCheck runs no tests itself)",
  "note": "Canonical Mac configs for the Advisor. Current Macs carry Apple's list prices (apple.com, checked 2026-12-27). 'discontinued' = no longer sold new, 'refurb' = older, used or refurbished only: their priceUsd is a typical used price (US, December 2026, rounded), with priceRange, priceSales (sales or listings read) and priceSource. A null price means no sourced figure.",
  "macs": [
   {

@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this data, please credit it as below and name the data version you used (the version field in each file)."
+type: dataset
+title: "Local LLM index for Apple Silicon"
+abstract: "Which open-weight language models run on which Apple Silicon Mac, how fast and in how much memory. An index of published runs and estimates; every speed names its provenance."
+authors:
+  - name: "LLMCheck"
+    website: "https://llmcheck.net"
+url: "https://llmcheck.net/data/"
+repository-code: "https://github.com/Humanoid-Intel/llmcheck-data"
+license: CC-BY-4.0
+keywords:
+  - local LLM
+  - Apple Silicon
+  - benchmarks
+  - tokens per second

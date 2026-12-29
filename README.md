@@ -2,17 +2,17 @@
 
 **Open dataset of local-LLM speed on Apple Silicon Macs: the model catalog, every benchmark row with its provenance, and the Mac configurations behind [llmcheck.net](https://llmcheck.net).**
 
-![license](https://img.shields.io/badge/license-CC%20BY%204.0-lightgrey.svg) ![data version](https://img.shields.io/badge/data%20version-2026--12--28-blue.svg) ![models](https://img.shields.io/badge/models-143-blue.svg) ![benchmark rows](https://img.shields.io/badge/benchmark%20rows-802-blue.svg)
+![license](https://img.shields.io/badge/license-CC%20BY%204.0-lightgrey.svg) ![data version](https://img.shields.io/badge/data%20version-2026--12--29-blue.svg) ![models](https://img.shields.io/badge/models-143-blue.svg) ![benchmark rows](https://img.shields.io/badge/benchmark%20rows-1240-blue.svg)
 
-Data version **2026-12-28** (published on llmcheck.net on 28 December 2026). The canonical copies live at [llmcheck.net/data](https://llmcheck.net/data/) and are updated first; this repository is synced after each data release. The `version` field inside each JSON file is the dataset date. What changed: [CHANGELOG.md](CHANGELOG.md).
+Data version **2026-12-29** (published on llmcheck.net on 29 December 2026). The canonical copies live at [llmcheck.net/data](https://llmcheck.net/data/) and are updated first; this repository is synced after each data release. The `version` field inside each JSON file is the dataset date. What changed: [CHANGELOG.md](CHANGELOG.md).
 
 ## What is in it
 
 | | |
 |---|---|
 | Catalog | 143 open-weight models, each traceable to a primary source (a Hugging Face model card or the lab's own announcement) |
-| Benchmark rows | 802 rows for 136 models on 19 Apple chips, across 12 runtimes |
-| Measured | 496 rows (74 sourced + 422 community) covering 77 models |
+| Benchmark rows | 1240 rows for 136 models on 20 Apple chips, across 12 runtimes |
+| Measured | 934 rows (74 sourced + 860 community) covering 104 models |
 | Estimated | 306 rows from the published formula ([methodology](https://llmcheck.net/methodology#estimation)) |
 | Mac configurations | 103 |
 
@@ -28,7 +28,7 @@ Three rules follow from it:
 - One sitting (one Mac, one runtime build, one checkpoint) is one row, entered at its shortest context ([methodology](https://llmcheck.net/methodology#sessions)).
 - Speculative-decoding speeds (MTP heads, draft models) are a different workload and are never entered as plain-decode rows. Where a source gives both, the drafted figure sits in the row's `spec` field (30 rows) and is never used for rankings, scores or estimates.
 
-One source stands out: 190 of the 496 measured rows come from [omlx.ai](https://omlx.ai/), the public board of the oMLX runtime. Each row links to its run.
+One source stands out: 554 of the 934 measured rows come from [omlx.ai](https://omlx.ai/), the public board of the oMLX runtime. Each row links to its run.
 
 How the leaderboard picks the one figure it quotes for each model, and how estimates are computed: [llmcheck.net/methodology](https://llmcheck.net/methodology).
 
@@ -37,8 +37,8 @@ How the leaderboard picks the one figure it quotes for each model, and how estim
 | File | Contents |
 |---|---|
 | [`data/models.json`](data/models.json) | The catalog: 143 open-weight models with LLMCheck Score components, minimum unified memory, licence, tags, and the speed the leaderboard quotes with its provenance. |
-| [`data/benchmarks.json`](data/benchmarks.json) | 802 model × chip × quant speed rows, each with provenance and source; the estimation methodology and provenance policy ship inside the file. |
-| [`data/benchmarks.csv`](data/benchmarks.csv) | The same 802 rows as CSV (24 columns, provenance and source included). |
+| [`data/benchmarks.json`](data/benchmarks.json) | 1240 model × chip × quant speed rows, each with provenance and source; the estimation methodology and provenance policy ship inside the file. |
+| [`data/benchmarks.csv`](data/benchmarks.csv) | The same 1240 rows as CSV (24 columns, provenance and source included). |
 | [`data/macs.json`](data/macs.json) | 103 Mac configurations: chip, RAM, per-configuration memory bandwidth, condition, and a US price with its check date (Apple's list price, or a typical used price for older Macs). |
 | [`data/v1/`](data/v1) | `benchmarks.json`, `models.json`: the July 2026 field set (stable schema), filled from the current data. The main files may gain fields; these will not. |
 | [`CHANGELOG.md`](CHANGELOG.md) | What changed in each sync. |
@@ -49,27 +49,27 @@ How the leaderboard picks the one figure it quotes for each model, and how estim
 
 | Field | Meaning | Rows |
 |---|---|---|
-| `chip` | Apple chip | 802 |
-| `date` | when the figure was published or estimated | 802 |
-| `model` | model name, as in models.json | 802 |
-| `params` | parameter count as published | 802 |
-| `provenance` | `sourced`, `community` or `estimated` | 802 |
-| `quant` | quantization as the source names it (`unstated` when it did not say) | 802 |
-| `tps` | plain-decode tokens per second | 802 |
-| `ram` | unified memory of the Mac in GB (null when the source did not say) | 770 |
-| `engine` | runtime | 496 |
-| `source` | URL of the source (null for estimates) | 496 |
-| `note` | free-text note (setup details, caveats) | 489 |
-| `context` | prompt context of the run, as the source describes it | 407 |
-| `prefillCtx` | prompt depth of `prefillTps`, e.g. `8k` | 302 |
-| `prefillTps` | prompt-processing tok/s (same session) | 302 |
-| `ctxTps` | plain-decode tok/s at deeper prompt depths, keyed `4k`, `8k`, `16k`, `32k`, `64k`, `128k` (same session as `tps`) | 218 |
-| `ttft` | time to first token in seconds (measured rows only; estimates carry none) | 195 |
-| `anchor` | `false` = displayed, but never used for estimates or rankings (unreleased code, custom loader or engine, stalled, approximate or anonymous run) | 97 |
-| `bpw` | bits per weight the source states; beats the quant label when costing the row | 56 |
+| `chip` | Apple chip | 1240 |
+| `date` | when the figure was published or estimated | 1240 |
+| `model` | model name, as in models.json | 1240 |
+| `params` | parameter count as published | 1240 |
+| `provenance` | `sourced`, `community` or `estimated` | 1240 |
+| `quant` | quantization as the source names it (`unstated` when it did not say) | 1240 |
+| `tps` | plain-decode tokens per second | 1240 |
+| `ram` | unified memory of the Mac in GB (null when the source did not say) | 1208 |
+| `engine` | runtime | 934 |
+| `source` | URL of the source (null for estimates) | 934 |
+| `note` | free-text note (setup details, caveats) | 927 |
+| `context` | prompt context of the run, as the source describes it | 841 |
+| `prefillCtx` | prompt depth of `prefillTps`, e.g. `8k` | 690 |
+| `prefillTps` | prompt-processing tok/s (same session) | 690 |
+| `ctxTps` | plain-decode tok/s at deeper prompt depths, keyed `4k`, `8k`, `16k`, `32k`, `64k`, `128k` (same session as `tps`) | 259 |
+| `ttft` | time to first token in seconds (measured rows only; estimates carry none) | 237 |
+| `anchor` | `false` = displayed, but never used for estimates or rankings (unreleased code, custom loader or engine, stalled, approximate or anonymous run) | 108 |
+| `bpw` | bits per weight the source states; beats the quant label when costing the row | 58 |
+| `binned` | `true` = a configuration with less memory bandwidth than the full chip, such as the 36 GB M5 Max or the 16 GB M6; never an anchor | 30 |
 | `spec` | same-session speculative-decoding figure `{tps, method, workload}`; never used for rankings, scores or estimates | 30 |
-| `ssdStreamed` | `true` = weights streamed from SSD; displayed, never an anchor | 9 |
-| `binned` | `true` = a configuration with less memory bandwidth than the full chip, such as the 36 GB M5 Max or the 16 GB M6; never an anchor | 6 |
+| `ssdStreamed` | `true` = weights streamed from SSD; displayed, never an anchor | 26 |
 
 `data/models.json` models:
 
@@ -131,15 +131,21 @@ How the leaderboard picks the one figure it quotes for each model, and how estim
 
 ## Report a mistake
 
-Open a [**Data correction**](../../issues/new?template=data-correction.yml) issue or email llmcheck@protonmail.com, with the row or field that is wrong and a link that shows the right value. Corrections made so far: [llmcheck.net/corrections](https://llmcheck.net/corrections). Copies made from this repository before 18 November 2026, or from the site before 18 October 2026, contain models that were never released and rows for an "M4 Ultra", a chip Apple never made: please replace them.
+Open a [**Data correction**](../../issues/new?template=data-correction.yml) issue or email hello@llmcheck.net, with the row or field that is wrong and a link that shows the right value. Corrections made so far: [llmcheck.net/corrections](https://llmcheck.net/corrections). Copies made from this repository before 18 November 2026, or from the site before 18 October 2026, contain models that were never released and rows for an "M4 Ultra", a chip Apple never made: please replace them.
 
 ## License
 
-The data is released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (full text: [LICENSE](LICENSE)): use it for anything, including commercial work, and attribute "LLMCheck (llmcheck.net)".
+The data is released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (full text: [LICENSE](LICENSE)): use it for anything, including commercial work, and credit it. The line to copy:
+
+```markdown
+Source: [LLMCheck](https://llmcheck.net/data/), Local LLM index for Apple Silicon, version 2026-12-29
+```
+
+LLMCheck collects published runs and adds estimates; it runs no tests itself. So write "according to the LLMCheck index", not "LLMCheck measured".
 
 ## How to cite
 
-LLMCheck. (2026). *Local LLM index for Apple Silicon* (Version 2026-12-28) [Data set]. https://llmcheck.net/data/
+LLMCheck. (2026). *Local LLM index for Apple Silicon* (Version 2026-12-29) [Data set]. https://llmcheck.net/data/
 
 BibTeX and quotable statistics: [llmcheck.net/cite](https://llmcheck.net/cite).
 
