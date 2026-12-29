@@ -1,6 +1,6 @@
 {
   "version": "2026-12-29",
-  "count": 1240,
+  "count": 1242,
   "methodology": "LLMCheck index — normalized estimates and sourced benchmarks for local LLMs on Apple Silicon. See https://llmcheck.net/methodology. Provenance: 'sourced' = a published figure from an accountable source (vendor model card or announcement, or a press review that documents its setup); 'community' = one person's linked run; 'estimated' = the formula below. Dense estimates: tok/s = 1 / (GB / (bandwidth x 0.7828) + 1.46 ms), where GB = parameters x GB-per-billion at the row's own quant (Q4_K_M 0.57, Q8_0 1.06, BF16 2.0, or 0.1175 x the bits-per-weight the source states); a looped model, whose layers run more than once per token (Nanbeige 4.x: twice), pays both terms once per loop. MoE estimates (refit 27 Dec 2026): small MoEs (<= 40B total) use the same model on ACTIVE-parameter bytes with a 4.16 ms per-token overhead on M4, M5 and M6 chips and 6.83 ms on M1, M2 and M3, the medians of 114 measured runs; large MoEs (> 40B) use 0.5 x the dense formula on active bytes, the median of the measured large MoEs. A model with its own measured rows is corrected by its measured/formula ratio: the same chip's runs when it has any, otherwise the median over its measured chips pulled toward 1 (weight n / (n + 1) for n chips); rows flagged anchor:false, SSD-streamed or binned never anchor, and a row whose quant the source did not state anchors only when the model has no stated-quant measured row, except for a model that ships natively quantized (e.g. MXFP4 for gpt-oss): its quant-unstated runs are runs of that native format, anchor alongside its stated ones and are costed at it (any other unstated anchor is costed at the target's quant). Estimated rows describe full-bandwidth chips: a row's RAM is never a binned-only configuration (16 GB M6, 36 GB M5 Max / M4 Max, 36 or 96 GB M3 Max). An estimate is never above a measured figure or another estimate of the same model on a faster chip of any generation running the same or a lighter build (within a chip generation, a faster configuration of the family), and, within one chip generation (M5 = M5, M5 Pro, M5 Max, M5 Ultra), never below a measured plain-decode run on a slower configuration (a binned part of the same chip included) at equal or more bits; where the two conflict the generation floor wins. Sub-2-bit formats (1-bit, IQ1_M, IQ1_S, PQ2_0, PTQ1_0, Q1_0_g128, Ternary) are kernel-bound and never estimated. Reference figure (leaderboard): on the M5 Max, or the M5 Ultra for models above 128 GB, the lower-median measured plain-decode row at <= 5 bits (a quant-unstated run counts only when no stated-quant run qualifies on that chip); otherwise the Q4_K_M estimate, or the estimate at the quant that sets minRam when Q4_K_M does not fit that chip's largest config. Every reference figure is a row of this dataset. MTP / speculative-decoding and long-prompt figures are a different workload and are never entered as rows. Estimated rows carry no time-to-first-token: the estimator models decode only, so TTFT appears only where a source published it.",
   "reference_hardware": "M5 Max 128GB Unified Memory",
   "benchmarks": [
@@ -1549,7 +1549,7 @@
       "ttft": null,
       "date": "2026-08",
       "provenance": "community",
-      "source": "https://modelfit.io/blog/deepseek-v4-flash-0731-128gb-macbook/"
+      "source": "https://github.com/antirez/ds4/blob/42033ee3f45678b71c82c6ac11e9cd9ffe3d4f59/README.md#speed"
     },
     {
       "model": "DeepSeek V4 Flash",
@@ -1562,7 +1562,33 @@
       "ttft": null,
       "date": "2026-08",
       "provenance": "community",
-      "source": "https://modelfit.io/blog/deepseek-v4-flash-0731-128gb-macbook/"
+      "source": "https://github.com/antirez/ds4/blob/42033ee3f45678b71c82c6ac11e9cd9ffe3d4f59/README.md#speed"
+    },
+    {
+      "model": "DeepSeek V4 Flash",
+      "params": "284B-A13B",
+      "quant": "Q2_K",
+      "chip": "M3 Ultra",
+      "ram": 512,
+      "engine": "ds4",
+      "tps": 36.86,
+      "ttft": null,
+      "date": "2026-08",
+      "provenance": "community",
+      "source": "https://github.com/antirez/ds4/blob/42033ee3f45678b71c82c6ac11e9cd9ffe3d4f59/README.md#speed"
+    },
+    {
+      "model": "DeepSeek V4 Flash",
+      "params": "284B-A13B",
+      "quant": "4-bit",
+      "chip": "M3 Ultra",
+      "ram": 512,
+      "engine": "ds4",
+      "tps": 35.5,
+      "ttft": null,
+      "date": "2026-08",
+      "provenance": "community",
+      "source": "https://github.com/antirez/ds4/blob/42033ee3f45678b71c82c6ac11e9cd9ffe3d4f59/README.md#speed"
     },
     {
       "model": "GLM 5.2",
@@ -1571,11 +1597,11 @@
       "chip": "M3 Ultra",
       "ram": 512,
       "engine": "MLX",
-      "tps": 14.5,
+      "tps": 15.6,
       "ttft": null,
-      "date": "2026-07",
+      "date": "2026-06-23",
       "provenance": "community",
-      "source": "https://kingy.ai/blog/glm-5-2-256gb-mac-studio-local/"
+      "source": "https://github.com/jundot/omlx/pull/1984"
     },
     {
       "model": "Muse Glimmer 30B",
@@ -2104,7 +2130,7 @@
       "chip": "M3 Ultra",
       "ram": 256,
       "engine": null,
-      "tps": 33,
+      "tps": 36,
       "ttft": null,
       "date": "2026-08",
       "provenance": "estimated",

@@ -1,6 +1,6 @@
 {
  "version": "2026-12-29",
- "count": 1240,
+ "count": 1242,
  "url": "https://llmcheck.net/benchmarks",
  "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
  "attribution": "Source: LLMCheck, https://llmcheck.net/benchmarks (an index of published runs and estimates; LLMCheck runs no tests itself)",
@@ -1561,8 +1561,16 @@
    "ttft": null,
    "date": "2026-08",
    "provenance": "community",
-   "source": "https://modelfit.io/blog/deepseek-v4-flash-0731-128gb-macbook/",
-   "note": "Run in ds4 (DwarfStar), antirez's Metal engine for this model."
+   "source": "https://github.com/antirez/ds4/blob/42033ee3f45678b71c82c6ac11e9cd9ffe3d4f59/README.md#speed",
+   "note": "MacBook Pro. Run by the author of ds4 (DwarfStar), a Metal engine for this model: ds4-bench, 128 greedy tokens, no speculation. Until 29 December 2026 this row credited a blog that quotes it.",
+   "context": "2k",
+   "prefillTps": 790.18,
+   "prefillCtx": "2k",
+   "ctxTps": {
+    "16k": 36.14,
+    "32k": 34.36,
+    "64k": 27.64
+   }
   },
   {
    "model": "DeepSeek V4 Flash",
@@ -1575,8 +1583,45 @@
    "ttft": null,
    "date": "2026-08",
    "provenance": "community",
-   "source": "https://modelfit.io/blog/deepseek-v4-flash-0731-128gb-macbook/",
-   "note": "Run in ds4 (DwarfStar), antirez's Metal engine for this model."
+   "source": "https://github.com/antirez/ds4/blob/42033ee3f45678b71c82c6ac11e9cd9ffe3d4f59/README.md#speed",
+   "note": "MacBook Pro. Run by the author of ds4 (DwarfStar), a Metal engine for this model, with an earlier procedure than the M5 Max run. 21.5 tok/s after an 11,709-token prompt. Until 29 December 2026 this row credited a blog that quotes it.",
+   "context": "short",
+   "prefillTps": 250.11,
+   "prefillCtx": "12k"
+  },
+  {
+   "model": "DeepSeek V4 Flash",
+   "params": "284B-A13B",
+   "quant": "Q2_K",
+   "chip": "M3 Ultra",
+   "ram": 512,
+   "engine": "ds4",
+   "tps": 36.86,
+   "ttft": null,
+   "date": "2026-08",
+   "provenance": "community",
+   "source": "https://github.com/antirez/ds4/blob/42033ee3f45678b71c82c6ac11e9cd9ffe3d4f59/README.md#speed",
+   "note": "Mac Studio. Run by the author of ds4 (DwarfStar), a Metal engine for this model. 27.4 tok/s after an 11,709-token prompt.",
+   "context": "short",
+   "prefillTps": 468.03,
+   "prefillCtx": "12k"
+  },
+  {
+   "model": "DeepSeek V4 Flash",
+   "params": "284B-A13B",
+   "quant": "4-bit",
+   "chip": "M3 Ultra",
+   "ram": 512,
+   "engine": "ds4",
+   "tps": 35.5,
+   "ttft": null,
+   "date": "2026-08",
+   "provenance": "community",
+   "source": "https://github.com/antirez/ds4/blob/42033ee3f45678b71c82c6ac11e9cd9ffe3d4f59/README.md#speed",
+   "note": "Mac Studio, ds4's own 4-bit file. Run by the author of ds4 (DwarfStar), a Metal engine for this model. 26.6 tok/s after a 12,018-token prompt.",
+   "context": "short",
+   "prefillTps": 448.82,
+   "prefillCtx": "12k"
   },
   {
    "model": "GLM 5.2",
@@ -1585,14 +1630,20 @@
    "chip": "M3 Ultra",
    "ram": 512,
    "engine": "MLX",
-   "tps": 14.5,
+   "tps": 15.6,
    "ttft": null,
-   "date": "2026-07",
+   "date": "2026-06-23",
    "provenance": "community",
-   "source": "https://kingy.ai/blog/glm-5-2-256gb-mac-studio-local/",
-   "context": "32k",
-   "prefillTps": 174.4,
-   "prefillCtx": "32k"
+   "source": "https://github.com/jundot/omlx/pull/1984",
+   "context": "1k",
+   "prefillTps": 186.8,
+   "prefillCtx": "1k",
+   "ctxTps": {
+    "4k": 14.7,
+    "16k": 14.4,
+    "32k": 14.1
+   },
+   "note": "Mac Studio, stock MLX path, 128 tokens, 399.5 GB peak. Run by the oMLX maintainer. Until 29 December 2026 this row gave the 32k figure of a patched build (14.5) as the short-prompt speed and credited a blog that quotes it."
   },
   {
    "model": "Muse Glimmer 30B",
@@ -2138,7 +2189,7 @@
    "chip": "M3 Ultra",
    "ram": 256,
    "engine": null,
-   "tps": 33,
+   "tps": 36,
    "ttft": null,
    "date": "2026-08",
    "provenance": "estimated",
