@@ -2,7 +2,7 @@
 
 **Open dataset of local-LLM speed on Apple Silicon Macs: the model catalog, every benchmark row with its provenance, and the Mac configurations behind [llmcheck.net](https://llmcheck.net).**
 
-![license](https://img.shields.io/badge/license-CC%20BY%204.0-lightgrey.svg) ![data version](https://img.shields.io/badge/data%20version-2026--12--29-blue.svg) ![models](https://img.shields.io/badge/models-143-blue.svg) ![benchmark rows](https://img.shields.io/badge/benchmark%20rows-1250-blue.svg)
+![license](https://img.shields.io/badge/license-CC%20BY%204.0-lightgrey.svg) ![data version](https://img.shields.io/badge/data%20version-2026--12--29-blue.svg) ![models](https://img.shields.io/badge/models-143-blue.svg) ![benchmark rows](https://img.shields.io/badge/benchmark%20rows-1250-blue.svg) [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25770909-blue.svg)](https://doi.org/10.5281/zenodo.25770909)
 
 Data version **2026-12-29** (published on llmcheck.net on 29 December 2026). The canonical copies live at [llmcheck.net/data](https://llmcheck.net/data/) and are updated first; this repository is synced after each data release. The `version` field inside each JSON file is the dataset date. What changed: [CHANGELOG.md](CHANGELOG.md).
 
@@ -145,7 +145,7 @@ LLMCheck collects published runs and adds estimates; it runs no tests itself. So
 
 ## How to cite
 
-LLMCheck. (2026). *Local LLM index for Apple Silicon* (Version 2026-12-29) [Data set]. https://llmcheck.net/data/
+LLMCheck. (2026). *Local LLM index for Apple Silicon* (Version 2026-12-29) [Data set]. https://doi.org/10.5281/zenodo.25770909 (current data: https://llmcheck.net/data/)
 
 BibTeX and quotable statistics: [llmcheck.net/cite](https://llmcheck.net/cite).
 

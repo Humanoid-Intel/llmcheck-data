@@ -6,6 +6,7 @@ abstract: "Which open-weight language models run on which Apple Silicon Mac, how
 authors:
   - name: "LLMCheck"
     website: "https://llmcheck.net"
+doi: "10.5281/zenodo.25770909"
 url: "https://llmcheck.net/data/"
 repository-code: "https://github.com/Humanoid-Intel/llmcheck-data"
 license: CC-BY-4.0
