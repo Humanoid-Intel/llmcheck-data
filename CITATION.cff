@@ -8,7 +8,7 @@ authors:
     website: "https://llmcheck.net"
 doi: "10.5281/zenodo.25770909"
 url: "https://llmcheck.net/data/"
-repository-code: "https://github.com/Humanoid-Intel/llmcheck-data"
+repository-code: "https://github.com/llmcheck/llmcheck-data"
 license: CC-BY-4.0
 keywords:
   - local LLM

@@ -8842,7 +8842,7 @@
       "ttft": 1.355,
       "date": "2026-10-08",
       "provenance": "community",
-      "source": "https://github.com/Humanoid-Intel/llmcheck-data/issues/1"
+      "source": "https://github.com/llmcheck/llmcheck-data/issues/1"
     },
     {
       "model": "Qwen3.8-27B",

@@ -28,7 +28,7 @@ Replaces the 28 December 2026 files. Every file is as published on llmcheck.net.
 ## 28 December 2026: benchmark form removed
 
 - This repository no longer takes benchmark submissions. The form, `CONTRIBUTING.md` and the script in `tools/` are gone. LLMCheck collects runs that are already published and links each one.
-- No row changed. The one run sent in here ([#1](https://github.com/Humanoid-Intel/llmcheck-data/issues/1)) stays in the data.
+- No row changed. The one run sent in here ([#1](https://github.com/llmcheck/llmcheck-data/issues/1)) stays in the data.
 - Mistakes can still be reported with the data correction form.
 
 ## Data 2026-12-28 (released 28 December 2026)
@@ -73,7 +73,7 @@ First sync since the 11 July 2026 files, which no longer matched llmcheck.net. E
 - Now: 73 sourced, 247 community and 300 estimated rows; 320 measured rows cover 61 models on 18 chips. Every row carries its provenance and, if measured, its source URL.
 - New optional row fields: `ctxTps` (165 rows), `prefillTps` (193 rows), `spec` (16 rows) (see README > Fields).
 - New optional model field: `kv`, KV-cache bytes per token from config.json (119 models).
-- Community submissions from this repository merged: [#1](https://github.com/Humanoid-Intel/llmcheck-data/issues/1).
+- Community submissions from this repository merged: [#1](https://github.com/llmcheck/llmcheck-data/issues/1).
 
 **Macs** (26 → 54 configurations).
 - The fictional configurations are gone: mac-studio-m4-ultra-96gb, mac-studio-m4-ultra-192gb.

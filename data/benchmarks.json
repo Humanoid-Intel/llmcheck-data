@@ -10917,7 +10917,7 @@
    "ttft": 1.355,
    "date": "2026-10-08",
    "provenance": "community",
-   "source": "https://github.com/Humanoid-Intel/llmcheck-data/issues/1",
+   "source": "https://github.com/llmcheck/llmcheck-data/issues/1",
    "context": "41-token chat prompt, 541 generated, thinking on (medium)",
    "note": "MacBook Pro, M1 Max (10-core CPU, 32-core GPU), 64 GB, macOS 27.0.1, plugged in. LM Studio 0.4.24 (lms chat --stats), MLX runtime 1.13.1; Qwen3.8-27B-MLX-8bit (the submission does not name the uploader); single run, 30,000-token context allocated, reasoning effort medium. Submitted as GitHub issue #1 on 8 Oct 2026."
   },
